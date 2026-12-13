@@ -1,0 +1,172 @@
+{
+  "schema_name": "Arcane & Sovereign Armor Pieces (Polygenic & Linked)",
+  "base_subject": "ornate fantasy plate armor piece artifact",
+  "style_prefix": "3D game asset render of a single isolated",
+  "style_suffix": "floating upright in clean front-three-quarter studio view, entire armor piece completely visible inside frame with clean margins, solid uniform neutral mid-gray background, crisp metallic and leather reflections, even studio lighting, 8k resolution",
+  "negative_prompt": "mannequin, human body, face, skin, hands, wearing, character, shield, sword, stand, rack, ground, background scenery, text, watermark, multiple items, cropped, blurry",
+  "epistasis_rules": [
+    {
+      "trigger_locus": "RELIC",
+      "trigger_genotype": "rr",
+      "masks_loci": ["MAT", "WARD", "CHARGE"],
+      "forced_prompt": "ancient weathered dragon-bone and tarnished celestial gold relic armor piece carved with glowing eldritch runes"
+    }
+  ],
+  "loci": {
+    "PIECE": {
+      "type": "codominant",
+      "linkage_group": "armor_structure",
+      "default": "CP",
+      "alleles": {
+        "CC": "sculpted anatomical plate-armor cuirass chestplate with layered abdominal lames and flanged waist tassets",
+        "HH": "visored gothic knight greathelm with pointed snout-visor, breathing slits, and articulated gorget",
+        "PP": "asymmetrical heavy layered shoulder pauldron armor piece with sweeping sword-breaker haute-piece",
+        "GG": "articulated gothic armored gauntlet with fluted finger lames, spiked knuckle-guard, and flared cuff",
+        "LL": "sculpted armored shin-and-knee greave with winged poleyn knee-cop and articulated sabaton foot-guard",
+        "CH": "high-collared gothic cuirass chestplate integrated with a fixed sculpted knightly gorget-helm",
+        "CP": "plate-armor breastplate fitted with oversized swept-wing layered shoulder pauldrons",
+        "CG": "heavy vanguard cuirass chestplate paired with a matching floating articulated gauntlet",
+        "CL": "sculpted breastplate cuirass paired with matching articulated knee-and-shin greaves",
+        "HP": "horned gothic greathelm flanked by wide sweeping layered shoulder-guard mantles",
+        "HG": "visored knightly helm paired with a matching spiked gothic gauntlet",
+        "HL": "crowned gothic greathelm paired with matching winged knee-and-shin greaves",
+        "PG": "dragon-wing layered shoulder pauldron extending into an articulated armored gauntlet",
+        "PL": "swept-wing shoulder pauldron paired with a matching fluted knee-and-shin greave",
+        "GL": "matching pair of articulated gothic gauntlet and winged knee-and-shin greave"
+      }
+    },
+    "MAT": {
+      "type": "codominant",
+      "linkage_group": "armor_metallurgy",
+      "default": "DO",
+      "alleles": {
+        "DD": "overlapping sculpted crimson-and-charcoal dragonscale plates with natural keratin ridges",
+        "MM": "mirror-bright silvery mithril-titanium plate armor with delicate elven fluting",
+        "BB": "engraved celestial brass and antique bronze clockwork armor plating with precision rivets",
+        "OO": "knapped jet-black volcanic obsidian and blackened Damascus steel plates",
+        "II": "carved fossilized dragon-bone ivory plates bound with heavy dark leather straps",
+        "DO": "blackened Damascus steel plate chassis layered with overlapping volcanic obsidian dragonscales",
+        "DM": "silvery mithril-titanium frame inlaid with sculpted crimson-and-obsidian dragonscale panels",
+        "DB": "ornate celestial brass filigree framing overlapping dark dragonscale armor plates",
+        "DI": "carved dragon-bone ivory armor reinforced with dark overlapping dragonscale lames",
+        "MO": "contrasting bright silvery mithril trim edging jet-black volcanic obsidian plate armor",
+        "MB": "two-tone silvery mithril and burnished celestial gold-brass royal ceremonial plate",
+        "MI": "bright mithril-silver armor inlaid with scrimshaw-carved bone-ivory relief panels",
+        "BO": "jet-black volcanic obsidian armor framed in intricate golden-brass clockwork filigree",
+        "BI": "scrimshaw-carved bone-ivory plates riveted into an antique celestial bronze frame",
+        "OI": "alternating blackened Damascus steel and pale carved bone-ivory articulated lames"
+      }
+    },
+    "LINING": {
+      "type": "lookup",
+      "linkage_group": "armor_structure",
+      "default": "chainmail",
+      "options": {
+        "none": "clean bare articulated steel lames without visible under-padding",
+        "chainmail": "backed with dense blackened-steel riveted chainmail mesh at the joints",
+        "quilted_gambeson": "lined with thick dark crimson quilted leather gambeson padding and brass buckles",
+        "fur_mantle": "trimmed along the collar and edges with thick dark wolf-fur pelts",
+        "scale_skirt": "bordered with flexible overlapping metallic scale-mail fringes"
+      }
+    },
+    "WEIGHT": {
+      "type": "polygenic",
+      "linkage_group": "armor_structure",
+      "min": 0.50,
+      "max": 2.50,
+      "decimals": 2,
+      "default": "1.30",
+      "tiers": [
+        {
+          "max_val": 0.85,
+          "label": "Agile Scout Plate",
+          "prompt": "sleek lightweight duelist scout-armor proportions with streamlined thin articulated plates"
+        },
+        {
+          "max_val": 1.45,
+          "label": "Standard Knight Plate",
+          "prompt": "balanced classic knightly tournament plate proportions with crisp fluted ridges"
+        },
+        {
+          "max_val": 2.05,
+          "label": "Heavy Paladin Plate",
+          "prompt": "broad heavy-gauge paladin war-plate proportions with reinforced multi-layered lames"
+        },
+        {
+          "max_val": 2.50,
+          "label": "Titanic Siege Dreadnought",
+          "prompt": "massive extra-thick siege-juggernaut dreadnought armor proportions with monumental bolted plates and oversized flanges"
+        }
+      ]
+    },
+    "CREST": {
+      "type": "lookup",
+      "linkage_group": "heraldic_ward",
+      "default": "dragon_emblem",
+      "options": {
+        "none": "clean fluted armor surface without heraldic relief emblems",
+        "dragon_emblem": "embossed with a high-relief roaring winged dragon heraldic crest",
+        "sunburst": "centered around a spiked radiant celestial sunburst medallion",
+        "horned_skull": "mounted with a sculpted gothic horned-skull relief boss",
+        "griffin_wings": "flanked by sweeping sculpted griffin-wing relief engravings"
+      }
+    },
+    "WARD": {
+      "type": "lookup",
+      "linkage_group": "heraldic_ward",
+      "default": "cyan_runes",
+      "options": {
+        "none": "clean unenchanted masterwork armor finish",
+        "cyan_runes": "etched with glowing electric-cyan protective ward runes along the borders",
+        "amber_core": "set with a luminous faceted golden-amber sunstone power gem",
+        "violet_sigil": "inlaid with glowing royal-amethyst arcane sigil lines",
+        "frost_crystals": "encrusted along the upper ridges with sharp translucent frost-crystal spurs"
+      }
+    },
+    "CHARGE": {
+      "type": "polygenic",
+      "linkage_group": "heraldic_ward",
+      "min": 0,
+      "max": 100,
+      "decimals": 0,
+      "default": "50",
+      "tiers": [
+        {
+          "max_val": 25,
+          "label": "Dormant Steel",
+          "prompt": "dormant unlit surface with natural metallic reflections and zero glowing energy"
+        },
+        {
+          "max_val": 70,
+          "label": "Active Ward Glow",
+          "prompt": "steady inner ward luminescence casting soft colored reflections across the surrounding steel"
+        },
+        {
+          "max_val": 100,
+          "label": "Overcharged Conduit",
+          "prompt": "hyper-luminous overcharged arcane energy glowing intensely through every etched rune, joint seam, and gem socket"
+        }
+      ]
+    },
+    "TRIM": {
+      "type": "mendelian",
+      "linkage_group": "armor_metallurgy",
+      "default": "Gg",
+      "dominant_allele": "G",
+      "dominant_label": "Gilded Filigree & Rivets",
+      "dominant_prompt": "bordered with raised gilded filigree trim and precision-spaced brass rivets",
+      "recessive_label": "Beveled Raw Forged Edge",
+      "recessive_prompt": "finished with thick beveled forged-steel edges and darkened recessed grooves"
+    },
+    "WEAR": {
+      "type": "mendelian",
+      "linkage_group": "armor_metallurgy",
+      "default": "Pp",
+      "dominant_allele": "P",
+      "dominant_label": "Royal Armory Polish",
+      "dominant_prompt": "immaculate royal armory polish with crisp metallic reflections",
+      "recessive_label": "Battle-Scarred Veteran Plate",
+      "recessive_prompt": "battle-scarred veteran armor showing sword-nicks, dents, and weathered patina"
+    }
+  }
+}

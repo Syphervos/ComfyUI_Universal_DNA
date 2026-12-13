@@ -1,5 +1,5 @@
 {
-  "schema_name": "Masterwork & Arcane Melee Weapons",
+  "schema_name": "Masterwork & Arcane Melee Weapons (Polygenic & Linked)",
   "base_subject": "fantasy melee weapon artifact",
   "style_prefix": "3D game asset render of a single isolated",
   "style_suffix": "floating upright in vertical orientation, entire weapon from pommel to blade tip completely visible inside frame with clean margins, solid uniform neutral mid-gray background, crisp metallic reflections, studio lighting, 8k resolution",
@@ -8,13 +8,14 @@
     {
       "trigger_locus": "RELIC",
       "trigger_genotype": "rr",
-      "masks_loci": ["MAT", "INF"],
+      "masks_loci": ["MAT", "INF", "CHARGE"],
       "forced_prompt": "ancient weathered dragon-bone and tarnished celestial gold relic weapon carved with glowing eldritch runes"
     }
   ],
   "loci": {
     "TYPE": {
       "type": "codominant",
+      "linkage_group": "weapon_chassis",
       "default": "SA",
       "alleles": {
         "SS": "double-edged broad greatsword with a deep central fuller and acute spear-point tip",
@@ -36,6 +37,7 @@
     },
     "MAT": {
       "type": "codominant",
+      "linkage_group": "forge_metallurgy",
       "default": "DO",
       "alleles": {
         "DD": "folded pattern-welded dark Damascus steel with intricate rippling grain",
@@ -57,6 +59,7 @@
     },
     "GUARD": {
       "type": "lookup",
+      "linkage_group": "weapon_chassis",
       "default": "swept_wings",
       "options": {
         "swept_wings": "fitted with an ornate swept-wing crossguard curving forward toward the blade",
@@ -68,6 +71,7 @@
     },
     "GRIP": {
       "type": "mendelian",
+      "linkage_group": "weapon_chassis",
       "default": "Ww",
       "dominant_allele": "W",
       "dominant_label": "Wire-Wrapped Leather Grip",
@@ -77,6 +81,7 @@
     },
     "POMMEL": {
       "type": "lookup",
+      "linkage_group": "weapon_chassis",
       "default": "gem_wheel",
       "options": {
         "gem_wheel": "balanced by a heavy wheel-pommel set with a faceted glowing gemstone",
@@ -85,8 +90,39 @@
         "fishtail": "counterweighted with a flared gothic fishtail steel pommel"
       }
     },
+    "SCALE": {
+      "type": "polygenic",
+      "linkage_group": "weapon_chassis",
+      "min": 0.50,
+      "max": 2.50,
+      "decimals": 2,
+      "default": "1.40",
+      "tiers": [
+        {
+          "max_val": 0.85,
+          "label": "Agile Duelist Sidearm",
+          "prompt": "compact lightweight one-handed duelist proportions with a short nimble grip and slender profile"
+        },
+        {
+          "max_val": 1.45,
+          "label": "Standard Arming Weapon",
+          "prompt": "balanced single-handed knightly arming proportions with well-proportioned blade and hilt"
+        },
+        {
+          "max_val": 2.05,
+          "label": "Heavy Two-Handed Bastard",
+          "prompt": "broad two-handed greatsword proportions with an elongated grip and heavy reinforced head"
+        },
+        {
+          "max_val": 2.50,
+          "label": "Colossal Siege Executioner",
+          "prompt": "massive colossal two-handed siege-breaker proportions with an extra-broad heavy slab head and thick reinforced shaft"
+        }
+      ]
+    },
     "INF": {
       "type": "lookup",
+      "linkage_group": "arcane_infusion",
       "default": "none",
       "options": {
         "none": "clean unenchanted forged metal finish",
@@ -96,17 +132,34 @@
         "lightning_coil": "wired with copper-and-brass conductor coils pulsing with bright cyan energy"
       }
     },
-    "SCALE": {
-      "type": "mendelian",
-      "default": "Tt",
-      "dominant_allele": "T",
-      "dominant_label": "Two-Handed Heavy Proportions",
-      "dominant_prompt": "massive two-handed heavy executioner proportions with elongated grip",
-      "recessive_label": "Agile One-Handed Proportions",
-      "recessive_prompt": "sleek agile one-handed duelist proportions"
+    "CHARGE": {
+      "type": "polygenic",
+      "linkage_group": "arcane_infusion",
+      "min": 0,
+      "max": 100,
+      "decimals": 0,
+      "default": "50",
+      "tiers": [
+        {
+          "max_val": 25,
+          "label": "Dormant Steel",
+          "prompt": "dormant unlit fuller and channels with natural metallic reflections and zero glowing energy"
+        },
+        {
+          "max_val": 70,
+          "label": "Steady Rune Infusion",
+          "prompt": "steady inner infusion luminescence casting soft colored reflections along the beveled fuller"
+        },
+        {
+          "max_val": 100,
+          "label": "Overcharged Conduit",
+          "prompt": "hyper-luminous overcharged arcane energy blazing brightly along the entire fuller, rune channels, and crossguard core"
+        }
+      ]
     },
     "WEAR": {
       "type": "lookup",
+      "linkage_group": "forge_metallurgy",
       "default": "pristine",
       "options": {
         "pristine": "freshly forged masterwork finish with razor-clean bevels",
@@ -116,4 +169,3 @@
     }
   }
 }
-

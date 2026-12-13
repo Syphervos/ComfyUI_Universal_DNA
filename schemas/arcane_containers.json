@@ -1,93 +1,152 @@
 {
-  "schema_name": "Arcane Game Asset Containers",
-  "base_subject": "arcane container (crate, box, sack, vase, urn, or pot)",
-  "style_prefix": "photorealistic 3D game asset of a",
-  "style_suffix": "isolated on a solid neutral light-gray background, even studio lighting, no ground, no base, sharp focus, 8k resolution",
-  "negative_prompt": "ground, floor, shadow, blurry, cartoon, anime, deformed, text, watermark, cropped, low quality, messy background",
+  "schema_name": "Arcane Game Asset Containers (Polygenic & Linked)",
+  "base_subject": "ornate fantasy storage container artifact",
+  "style_prefix": "3D game asset render of a single isolated",
+  "style_suffix": "standing upright in centered three-quarter view completely visible inside frame with clean margins, solid uniform neutral mid-gray background, even studio lighting, no ground plane, sharp focus, 8k resolution",
+  "negative_prompt": "ground, floor, pedestal, shadow, blurry, cartoon, anime, deformed, text, watermark, multiple objects, cropped, low quality",
   "epistasis_rules": [
     {
       "trigger_locus": "GLO",
       "trigger_genotype": "blue",
       "masks_loci": [
-        "MAT"
+        "MAT",
+        "FIN"
       ],
-      "forced_prompt": "luminescent blue magical energy coursing through the surface material"
+      "forced_prompt": "sculpted translucent sapphire-blue arcane crystal vessel with glowing cyan energy veins coursing through solid faceted mineral walls"
     }
   ],
   "loci": {
     "SHP": {
-      "type": "mendelian",
-      "default": "Dd",
-      "dominant_allele": "D",
-      "dominant_label": "Boxy",
-      "dominant_prompt": "sharp 90-degree corners and flat faces",
-      "recessive_label": "Rounded",
-      "recessive_prompt": "curved edges and spherical contours"
-    },
-    "MAT": {
       "type": "codominant",
-      "default": "AB",
+      "linkage_group": "vessel_architecture",
+      "default": "CU",
       "alleles": {
-        "AA": "grainy oak wood texture with visible knots",
-        "BB": "brushed steel surface with metallic sheen",
-        "AB": "wood-paneled metal frame with iron rivets"
-      }
-    },
-    "DEC": {
-      "type": "lookup",
-      "default": "none",
-      "options": {
-        "none": "",
-        "runes": "glowing blue etched magical runes",
-        "filigree": "delicate gold wire filigree patterns",
-        "vines": "overgrown green ivy and thorny vines"
-      }
-    },
-    "AGE": {
-      "type": "mendelian",
-      "default": "Dd",
-      "dominant_allele": "D",
-      "dominant_label": "Pristine",
-      "dominant_prompt": "clean surface with no scratches or chips",
-      "recessive_label": "Weathered",
-      "recessive_prompt": "chipped edges, cracked surface, and mossy stains"
-    },
-    "GLO": {
-      "type": "lookup",
-      "default": "none",
-      "options": {
-        "none": "",
-        "blue": "pulsing blue magical aura",
-        "gold": "flickering gold ember sparks",
-        "green": "swirling green ethereal mist"
+        "CC": "heavy rectangular ironbound treasure chest with a vaulted lid and sharp 90-degree corners",
+        "UU": "tall wide-shouldered ceremonial apothecary urn with curved amphora contours and a flared rim",
+        "CU": "octagonal faceted reliquary coffer blending crisp geometric bevels with a domed amphora lid"
       }
     },
     "STR": {
       "type": "mendelian",
+      "linkage_group": "vessel_architecture",
       "default": "Dd",
       "dominant_allele": "D",
-      "dominant_label": "Reinforced",
-      "dominant_prompt": "heavy iron bands and thick support beams",
-      "recessive_label": "Fragile",
-      "recessive_prompt": "thin ceramic walls and delicate porcelain finish"
+      "dominant_label": "Heavy Iron Reinforcement",
+      "dominant_prompt": "armored with thick riveted iron corner brackets, heavy strapping bands, and a central lockplate",
+      "recessive_label": "Delicate Fluted Trim",
+      "recessive_prompt": "sleek unarmored walls sculpted with delicate raised vertical fluting and thin trim rings"
     },
     "HND": {
       "type": "lookup",
-      "default": "none",
+      "linkage_group": "vessel_architecture",
+      "default": "ring",
       "options": {
-        "none": "",
-        "ring": "heavy iron ring handle",
-        "rope": "thick braided hemp rope handle",
-        "chain": "interlocking rusted iron chain handle"
+        "none": "clean seamless side profile without external handles",
+        "ring": "fitted on both sides with heavy forged iron drop-ring handles",
+        "rope": "fitted on both sides with thick braided hemp rope loop handles through brass eyelets",
+        "chain": "bound with interlocking rusted iron chain handles draped across the side lugs"
+      }
+    },
+    "MAT": {
+      "type": "codominant",
+      "linkage_group": "surface_craft",
+      "default": "AB",
+      "alleles": {
+        "AA": "rich dark oak wood planks with deep natural woodgrain and visible knots",
+        "BB": "forged brushed steel hull plates with subtle hammer marks and metallic sheen",
+        "AB": "dark oak wood body framed inside a riveted brushed-steel structural skeleton"
       }
     },
     "FIN": {
       "type": "codominant",
+      "linkage_group": "surface_craft",
       "default": "AB",
       "alleles": {
-        "AA": "highly reflective mirror-like finish",
-        "BB": "dull non-reflective flat surface",
-        "AB": "satin finish with localized high-gloss highlights"
+        "AA": "highly polished mirror-gloss lacquered and burnished finish",
+        "BB": "matte weathered non-reflective chalky mineral finish",
+        "AB": "satin oiled wood and brushed metal finish with crisp edge highlights"
+      }
+    },
+    "AGE": {
+      "type": "mendelian",
+      "linkage_group": "surface_craft",
+      "default": "Dd",
+      "dominant_allele": "D",
+      "dominant_label": "Pristine Vault Condition",
+      "dominant_prompt": "immaculate mint vault condition with clean sharp edges and zero wear",
+      "recessive_label": "Ancient Battle-Worn Relic",
+      "recessive_prompt": "heavily weathered relic with chipped corners, deep battle scratches, and tarnished patina"
+    },
+    "CAP": {
+      "type": "polygenic",
+      "linkage_group": "vessel_proportions",
+      "min": 0.50,
+      "max": 2.50,
+      "decimals": 2,
+      "default": "1.25",
+      "tiers": [
+        {
+          "max_val": 0.90,
+          "label": "Compact Lockbox",
+          "prompt": "compact low-profile miniature lockbox proportions, squat wide stance"
+        },
+        {
+          "max_val": 1.65,
+          "label": "Standard Supply Vessel",
+          "prompt": "balanced medium storage container proportions with sturdy symmetrical geometry"
+        },
+        {
+          "max_val": 2.50,
+          "label": "Grand Vault Reliquary",
+          "prompt": "massive oversized grand vault reliquary proportions, heavy monumental stature"
+        }
+      ]
+    },
+    "CHRG": {
+      "type": "polygenic",
+      "linkage_group": "arcane_enchantment",
+      "min": 0,
+      "max": 100,
+      "decimals": 0,
+      "default": "45",
+      "tiers": [
+        {
+          "max_val": 25,
+          "label": "Dormant Mundane",
+          "prompt": "unlit mundane storage vessel with zero glowing energy"
+        },
+        {
+          "max_val": 70,
+          "label": "Subtle Seam Glow",
+          "prompt": "faint luminescent turquoise light leaking softly from the lid seam and lockplate"
+        },
+        {
+          "max_val": 100,
+          "label": "Overcharged Arcane Core",
+          "prompt": "intense radiant cyan-gold arcane energy glowing brightly through every seam, keyhole, and carved glyph"
+        }
+      ]
+    },
+    "DEC": {
+      "type": "lookup",
+      "linkage_group": "arcane_enchantment",
+      "default": "runes",
+      "options": {
+        "none": "",
+        "runes": "carved across the front with glowing cyan etched arcane runes",
+        "filigree": "inlaid with intricate antique gold wire filigree scrollwork",
+        "vines": "wrapped in sculpted dark green thorny ivy vines clinging to the corners"
+      }
+    },
+    "GLO": {
+      "type": "lookup",
+      "linkage_group": "arcane_enchantment",
+      "default": "none",
+      "options": {
+        "none": "",
+        "blue": "inlaid with glowing sapphire-blue crystal conduits",
+        "gold": "inlaid with glowing molten-gold ember mineral seams",
+        "green": "inlaid with luminous emerald-jade alchemical crystal veins"
       }
     }
   }

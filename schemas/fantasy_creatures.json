@@ -1,65 +1,143 @@
 {
-    "schema_name": "Arcane Bloodline Hybrids",
-    "base_subject": "fantasy humanoid character, full body portrait",
-    "style_prefix": "photorealistic dark fantasy concept art of a",
-    "style_suffix": "dramatic rim lighting, intricate skin and fabric textures, sharp focus, atmospheric dark environment, 8k resolution",
-    "negative_prompt": "cartoon, anime, 2D illustration, blurry, deformed hands, extra fingers, extra limbs, text, watermark, cropped, low quality",
-    "epistasis_rules": [
-      {
-        "trigger_locus": "VOID",
-        "trigger_genotype": "zz",
-        "masks_loci": ["SKN", "WNG", "ATR"],
-        "forced_prompt": "ethereal shadow-wraith form composed of swirling black smoke, drifting ash, and dying embers"
+  "schema_name": "Fantasy Creatures (Wingless - Polygenic & Linked)",
+  "base_subject": "wingless fantasy humanoid creature character",
+  "style_prefix": "photorealistic dark-fantasy character concept art of a",
+  "style_suffix": "dramatic rim lighting, intricate anatomical and material textures, sharp focus, 8k resolution",
+  "negative_prompt": "wings, feathered wings, bat wings, dragon wings, angel wings, cropped limbs, cut off at bottom, extra arms, extra heads, blurry, watermark, text, low quality",
+  "epistasis_rules": [
+    {
+      "trigger_locus": "EPI",
+      "trigger_genotype": "zz",
+      "masks_loci": ["SKN", "ATR", "AURA"],
+      "forced_prompt": "body completely transformed into carved black obsidian armor plates inlaid with glowing orange magma mineral seams and jagged volcanic crystal pauldrons"
+    }
+  ],
+  "loci": {
+    "SKN": {
+      "type": "codominant",
+      "default": "VP",
+      "alleles": {
+        "VV": "pale obsidian-veined vampiric skin with sharp angular bone ridges and dark clawed fingers",
+        "PP": "overlapping iridescent dragon-scale plating in deep crimson and burnished bronze",
+        "VP": "pale slate-gray skin armored along the shoulders, forearms, and shins with dark overlapping dragon scales"
       }
-    ],
-    "loci": {
-      "WNG": {
-        "type": "codominant",
-        "default": "BF",
-        "alleles": {
-          "BB": "large leathery obsidian bat wings with sharp clawed wing-joints",
-          "FF": "delicate translucent dragonfly fairy wings glowing like molten orange embers",
-          "BF": "skeletal obsidian bat-wing frames spanned by translucent glowing magma-veined gossamer membranes"
+    },
+    "HRN": {
+      "type": "mendelian",
+      "linkage_group": "cranial_weapons",
+      "default": "Hh",
+      "dominant_allele": "H",
+      "dominant_label": "Swept Draconic Horns",
+      "dominant_prompt": "crowned with long swept-back ridged obsidian horns and pointed cranial crest fins",
+      "recessive_label": "Curled Ram Horns",
+      "recessive_prompt": "crowned with heavy forward-curled ribbed ram horns framing the temples"
+    },
+    "FNG": {
+      "type": "mendelian",
+      "linkage_group": "cranial_weapons",
+      "default": "Vv",
+      "dominant_allele": "V",
+      "dominant_label": "Elongated Predator Fangs",
+      "dominant_prompt": "sharp elongated canine fangs and glowing amber slit-pupil predator eyes",
+      "recessive_label": "Armored Jaw Tusks",
+      "recessive_prompt": "prominent upturned lower jaw tusks and heavily ridged brow plates"
+    },
+    "DORS": {
+      "type": "codominant",
+      "linkage_group": "dorsal_spine",
+      "default": "CS",
+      "alleles": {
+        "CC": "segmented overlapping chitinous carapace plates and sharp dorsal bone spikes running down the spine",
+        "SS": "thick wild mane of dark charcoal and silver-streaked fur draping across the upper back and shoulders",
+        "CS": "hybrid upper back combining a thick silver-streaked fur mantle over ridged chitinous spine plates"
+      }
+    },
+    "TAIL": {
+      "type": "mendelian",
+      "linkage_group": "dorsal_spine",
+      "default": "Tt",
+      "dominant_allele": "T",
+      "dominant_label": "Spaded Dragon Tail",
+      "dominant_prompt": "long muscular scaled tail ending in a sharp twin-bladed bone spade",
+      "recessive_label": "Tufted Beast Tail",
+      "recessive_prompt": "long agile feline-like tail tipped with a thick tuft of dark silver-tipped fur"
+    },
+    "BLD": {
+      "type": "polygenic",
+      "linkage_group": "somatic_mass",
+      "min": 0.50,
+      "max": 2.50,
+      "decimals": 2,
+      "default": "1.25",
+      "tiers": [
+        {
+          "max_val": 0.85,
+          "label": "Lean Sprinter",
+          "prompt": "slender elongated agile acrobat build, narrow waist, long wiry limbs"
+        },
+        {
+          "max_val": 1.45,
+          "label": "Balanced Warrior",
+          "prompt": "athletic well-proportioned warrior physique with defined musculature"
+        },
+        {
+          "max_val": 2.05,
+          "label": "Heavy Brute",
+          "prompt": "wide broad-shouldered muscular brute build, thick heavy torso and powerful limbs"
+        },
+        {
+          "max_val": 2.50,
+          "label": "Titanic Juggernaut",
+          "prompt": "massive hulking juggernaut proportions, colossal wide chest, thick pillar-like legs and oversized gauntlets"
         }
-      },
-      "SKN": {
-        "type": "codominant",
-        "default": "VP",
-        "alleles": {
-          "VV": "porcelain-pale vampire skin surrounded by drifting black shadow mist",
-          "PP": "warm sun-bronzed fae skin radiating tiny golden fire sparks",
-          "VP": "ashen alabaster skin traced with glowing ember cracks and rising wisps of smoke"
+      ]
+    },
+    "AURA": {
+      "type": "polygenic",
+      "linkage_group": "somatic_mass",
+      "min": 0,
+      "max": 100,
+      "decimals": 0,
+      "default": "50",
+      "tiers": [
+        {
+          "max_val": 25,
+          "label": "Dormant Matte",
+          "prompt": "matte unlit natural textures with zero glowing runes"
+        },
+        {
+          "max_val": 70,
+          "label": "Arcane Runes",
+          "prompt": "subtle glowing cyan arcane runes etched along the forearms and collarbone"
+        },
+        {
+          "max_val": 100,
+          "label": "Overcharged Conduit",
+          "prompt": "intense radiant orange-gold energy veins pulsing brightly across the chest, horns, and dorsal plates"
         }
-      },
-      "FNG": {
-        "type": "mendelian",
-        "default": "Vv",
-        "dominant_allele": "V",
-        "dominant_label": "Vampire Fangs & Crimson Eyes",
-        "dominant_prompt": "sharp elongated vampire fangs and glowing crimson irises",
-        "recessive_label": "Solar Fae Eyes",
-        "recessive_prompt": "luminous golden pupils flickering with inner solar flame"
-      },
-      "ATR": {
-        "type": "codominant",
-        "default": "gothic_ember",
-        "options": {
-          "gothic_ember": "wearing ornate Victorian dark velvet and blackened iron filigree armor with smoldering ruby inlays",
-          "ash_cloak": "draped in tattered charred silk robes woven with glowing gold thread",
-          "obsidian_plate": "clad in sleek hammered obsidian plate armor with glowing magma seams",
-          "none": "wearing minimalist dark fantasy leather attire"
-        }
-      },
-      "MUT": {
-        "type": "lookup",
-        "default": "solar_eclipse",
-        "options": {
-          "none": "",
-          "solar_eclipse": "crowned with a floating halo of black eclipse fire",
-          "blood_horns": "curved obsidian horns glowing bright red at the tips",
-          "ember_wings": "leaving a trail of floating fireflies and burning cinders"
-        }
+      ]
+    },
+    "ATR": {
+      "type": "lookup",
+      "default": "gothic_ember",
+      "options": {
+        "none": "",
+        "gothic_ember": "wearing fitted dark charcoal plate-reinforced leather armor with crimson trim and a layered waist tasset",
+        "ash_cloak": "wearing weathered dark gray ranger tunic, heavy buckled pauldrons, and a draped asymmetric shoulder mantle",
+        "obsidian_plate": "wearing articulated matte black knight cuirass with engraved gold filigree and heavy greaves",
+        "alchemist_vest": "wearing studded brown leather brigandine vest, brass bandolier vials, and reinforced boots"
+      }
+    },
+    "MUT": {
+      "type": "lookup",
+      "default": "none",
+      "options": {
+        "none": "",
+        "cyborg_arm": "left arm replaced with an intricate brass and blackened-steel clockwork prosthetic limb",
+        "crystal_spines": "clusters of sharp translucent amethyst crystals erupting from the upper back and shoulders",
+        "crown_halo": "ornate floating segmented bronze and obsidian geometric crown behind the head",
+        "bone_mask": "wearing a sculpted white bone half-skull visor across the lower face"
       }
     }
   }
-  
+}

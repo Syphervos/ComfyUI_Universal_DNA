@@ -1,0 +1,143 @@
+{
+  "schema_name": "Expanded Fantasy Creatures (Polygenic & Linked)",
+  "base_subject": "fantasy humanoid creature character",
+  "style_prefix": "photorealistic dark-fantasy character concept art of a",
+  "style_suffix": "dramatic rim lighting, intricate anatomical and material textures, sharp focus, 8k resolution",
+  "negative_prompt": "cropped limbs, cropped wings, cut off at bottom, extra arms, extra heads, blurry, watermark, text, low quality",
+  "epistasis_rules": [
+    {
+      "trigger_locus": "EPI",
+      "trigger_genotype": "zz",
+      "masks_loci": ["SKN", "ATR", "AURA"],
+      "forced_prompt": "body completely transformed into carved black obsidian armor plates inlaid with glowing orange magma mineral seams and jagged volcanic crystal pauldrons"
+    }
+  ],
+  "loci": {
+    "SKN": {
+      "type": "codominant",
+      "default": "VP",
+      "alleles": {
+        "VV": "pale obsidian-veined vampiric skin with sharp angular bone ridges and dark clawed fingers",
+        "PP": "overlapping iridescent dragon-scale plating in deep crimson and burnished bronze",
+        "VP": "pale slate-gray skin armored along the shoulders, forearms, and shins with dark overlapping dragon scales"
+      }
+    },
+    "HRN": {
+      "type": "mendelian",
+      "linkage_group": "cranial_weapons",
+      "default": "Hh",
+      "dominant_allele": "H",
+      "dominant_label": "Swept Draconic Horns",
+      "dominant_prompt": "crowned with long swept-back ridged obsidian horns and pointed cranial crest fins",
+      "recessive_label": "Curled Ram Horns",
+      "recessive_prompt": "crowned with heavy forward-curled ribbed ram horns framing the temples"
+    },
+    "FNG": {
+      "type": "mendelian",
+      "linkage_group": "cranial_weapons",
+      "default": "Vv",
+      "dominant_allele": "V",
+      "dominant_label": "Elongated Predator Fangs",
+      "dominant_prompt": "sharp elongated canine fangs and glowing amber slit-pupil predator eyes",
+      "recessive_label": "Armored Jaw Tusks",
+      "recessive_prompt": "prominent upturned lower jaw tusks and heavily ridged brow plates"
+    },
+    "WNG": {
+      "type": "codominant",
+      "linkage_group": "aerial_appendages",
+      "default": "BF",
+      "alleles": {
+        "BB": "large leathery bat-like dragon wings with clawed wing-joints and taut dark crimson membranes",
+        "FF": "broad layered raptor wings with metallic charcoal and bronze-tipped primary feathers",
+        "BF": "asymmetrical hybrid wings blending clawed leather wing-frames with layered metallic charcoal feathers"
+      }
+    },
+    "TAIL": {
+      "type": "mendelian",
+      "linkage_group": "aerial_appendages",
+      "default": "Tt",
+      "dominant_allele": "T",
+      "dominant_label": "Spaded Dragon Tail",
+      "dominant_prompt": "long muscular scaled tail ending in a sharp twin-bladed bone spade",
+      "recessive_label": "Plumed Whip Tail",
+      "recessive_prompt": "long slender prehensile tail tipped with a fan of stiff bronze-edged tail feathers"
+    },
+    "BLD": {
+      "type": "polygenic",
+      "linkage_group": "somatic_mass",
+      "min": 0.50,
+      "max": 2.50,
+      "decimals": 2,
+      "default": "1.25",
+      "tiers": [
+        {
+          "max_val": 0.85,
+          "label": "Lean Sprinter",
+          "prompt": "slender elongated agile acrobat build, narrow waist, long wiry limbs"
+        },
+        {
+          "max_val": 1.45,
+          "label": "Balanced Warrior",
+          "prompt": "athletic well-proportioned warrior physique with defined musculature"
+        },
+        {
+          "max_val": 2.05,
+          "label": "Heavy Brute",
+          "prompt": "wide broad-shouldered muscular brute build, thick heavy torso and powerful limbs"
+        },
+        {
+          "max_val": 2.50,
+          "label": "Titanic Juggernaut",
+          "prompt": "massive hulking juggernaut proportions, colossal wide chest, thick pillar-like legs and oversized gauntlets"
+        }
+      ]
+    },
+    "AURA": {
+      "type": "polygenic",
+      "linkage_group": "somatic_mass",
+      "min": 0,
+      "max": 100,
+      "decimals": 0,
+      "default": "50",
+      "tiers": [
+        {
+          "max_val": 25,
+          "label": "Dormant Matte",
+          "prompt": "matte unlit natural textures with zero glowing runes"
+        },
+        {
+          "max_val": 70,
+          "label": "Arcane Runes",
+          "prompt": "subtle glowing cyan arcane runes etched along the forearms and collarbone"
+        },
+        {
+          "max_val": 100,
+          "label": "Overcharged Conduit",
+          "prompt": "intense radiant orange-gold energy veins pulsing brightly across the chest, horns, and wing edges"
+        }
+      ]
+    },
+    "ATR": {
+      "type": "lookup",
+      "default": "gothic_ember",
+      "options": {
+        "none": "",
+        "gothic_ember": "wearing fitted dark charcoal plate-reinforced leather armor with crimson trim and a layered waist tasset",
+        "ash_cloak": "wearing weathered dark gray ranger tunic, heavy buckled pauldrons, and a draped asymmetric shoulder mantle",
+        "obsidian_plate": "wearing articulated matte black knight cuirass with engraved gold filigree and heavy greaves",
+        "alchemist_vest": "wearing studded brown leather brigandine vest, brass bandolier vials, and reinforced boots"
+      }
+    },
+    "MUT": {
+      "type": "lookup",
+      "default": "none",
+      "options": {
+        "none": "",
+        "cyborg_arm": "left arm replaced with an intricate brass and blackened-steel clockwork prosthetic limb",
+        "crystal_spines": "clusters of sharp translucent amethyst crystals erupting from the upper back and shoulders",
+        "crown_halo": "ornate floating segmented bronze and obsidian geometric crown behind the head",
+        "bone_mask": "wearing a sculpted white bone half-skull visor across the lower face"
+      }
+    }
+  }
+}

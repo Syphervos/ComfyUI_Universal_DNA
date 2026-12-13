@@ -1,0 +1,159 @@
+{
+  "schema_name": "Airships & Sailing Vessels (Polygenic & Linked)",
+  "base_subject": "fantasy sailing ship or clockwork airship vessel artifact",
+  "style_prefix": "3D game asset render of a single isolated",
+  "style_suffix": "floating in clean elevated three-quarter profile view, entire vessel from keel and rudder to top masthead or dirigible envelope completely visible inside frame with generous margins, solid uniform neutral mid-gray background, crisp wood, canvas, and metallic reflections, even studio lighting, 8k resolution",
+  "negative_prompt": "water, ocean waves, sea, clouds, sky, dock, harbor, crew, sailors, smoke, steam clouds, floating sparks, text, watermark, multiple ships, cropped masts, cut off keel, blurry",
+  "epistasis_rules": [
+    {
+      "trigger_locus": "GHOST",
+      "trigger_genotype": "zz",
+      "masks_loci": ["MAT", "CORE", "CHARGE"],
+      "forced_prompt": "petrified charred volcanic-obsidian ghost vessel with tattered bone-ivory rigid sails and glowing emerald-cyan mineral veins across the hull"
+    }
+  ],
+  "loci": {
+    "HULL": {
+      "type": "codominant",
+      "linkage_group": "ship_architecture",
+      "default": "GD",
+      "alleles": {
+        "GG": "tall multi-deck wooden royal galleon with a high tiered stern castle, bowsprit, and full square-rigged masts",
+        "DD": "armored clockwork zeppelin airship suspending a wooden-and-brass gondola beneath a ribbed dirigible gasbag envelope",
+        "LL": "sleek low-slung Viking dragon-longship with clinker-built hull strakes, side shield-rack, and sweeping high stemposts",
+        "II": "heavy riveted ironclad steam-frigate warship with an armored sloped casemate hull and reinforced ramming bow",
+        "EE": "graceful curved elven swan-ship sky-skiff with sweeping wing-like outrigger fins and slender crescent hull",
+        "GD": "flying sky-galleon airship combining a multi-deck royal galleon hull and masts beneath a ribbed dirigible envelope",
+        "GL": "raider dragon-galleon warship blending a high-sterned multi-mast hull with a sweeping Viking dragon-ship prow",
+        "GI": "armored ironclad galleon flagship with heavy riveted metal hull plating supporting tall rigged masts",
+        "GE": "celestial elven sky-clipper combining a multi-mast galleon hull with sweeping curved swan-wing outrigger fins",
+        "DL": "clockwork Viking sky-raider suspending a shield-lined dragon-longship hull beneath an armored dirigible balloon",
+        "DI": "heavy armored dreadnought zeppelin featuring a riveted ironclad warship hull slung under a steel-ribbed airship envelope",
+        "DE": "ornate elven-clockwork sky-yacht suspending a sleek curved swan-skiff beneath a filigree-framed dirigible envelope",
+        "LI": "armored iron-ramming Viking war-galley with riveted steel strakes, side shields, and heavy dragon prow",
+        "LE": "swift elven-Viking sea-serpent skiff with sweeping curved hull lines and delicate wing-like stern fins",
+        "IE": "sleek armored elven-ironclad interceptor with swept metallic wing-blades and a sharp ramming prow"
+      }
+    },
+    "MAT": {
+      "type": "codominant",
+      "linkage_group": "hull_shipwright",
+      "default": "WB",
+      "alleles": {
+        "WW": "weathered dark oak and mahogany shipwright timber planks with visible caulked seams",
+        "BB": "engraved celestial brass and burnished antique bronze hull plates with precision rivets",
+        "II": "forged blackened-iron and brushed gunmetal steel armor plates with heavy bolts",
+        "VV": "pale carved ivory-ash elven timber inlaid with gleaming gold filigree trim",
+        "OO": "carved jet-black volcanic obsidian and dark charcoal ironwood hull strakes",
+        "WB": "dark mahogany timber hull reinforced with ornate engraved celestial brass strapping and trim",
+        "WI": "heavy oak ship planks armored along the waterline and bow with riveted blackened-iron plates",
+        "WV": "two-tone rich mahogany and pale ivory-ash timber hull with gilded trim lines",
+        "WO": "dark ironwood and jet-black volcanic obsidian hull strakes with bronze fittings",
+        "BI": "blackened gunmetal steel armor plating accented with gleaming celestial brass gears and trim",
+        "BV": "pale ivory-ash elven hull framed in intricate engraved celestial brass filigree",
+        "BO": "jet-black volcanic obsidian hull encased in golden-brass clockwork ribs and brackets",
+        "IV": "contrasting pale carved ivory-ash hull with heavy riveted blackened-iron armor prow",
+        "IO": "brutal blackened-iron and volcanic obsidian warship hull with heavy bolted plates",
+        "VO": "high-contrast white ivory-ash and jet-black obsidian hull fused along gold kintsugi seams"
+      }
+    },
+    "TONNAGE": {
+      "type": "polygenic",
+      "linkage_group": "ship_architecture",
+      "min": 0.50,
+      "max": 3.50,
+      "decimals": 2,
+      "default": "1.65",
+      "tiers": [
+        {
+          "max_val": 0.90,
+          "label": "Nimble Scout Sloop / Skiff",
+          "prompt": "compact lightweight single-mast scout sloop proportions with sleek agile hull and crisp silhouette"
+        },
+        {
+          "max_val": 1.80,
+          "label": "Standard War-Frigate",
+          "prompt": "balanced mid-sized frigate vessel proportions with well-proportioned masts, rigging, and deckhouse"
+        },
+        {
+          "max_val": 2.75,
+          "label": "Heavy Man-of-War Cruiser",
+          "prompt": "broad heavy multi-deck cruiser proportions with reinforced gunports, multiple masts, and sturdy hull"
+        },
+        {
+          "max_val": 3.50,
+          "label": "Colossal Flagship Dreadnought",
+          "prompt": "massive towering multi-tiered flagship dreadnought proportions with colossal hull bulk, grand stern castle, and towering rigging"
+        }
+      ]
+    },
+    "PROP": {
+      "type": "lookup",
+      "linkage_group": "ship_architecture",
+      "default": "canvas_sails",
+      "options": {
+        "canvas_sails": "rigged with crisp cream-and-crimson woven canvas sails, taut rope shrouds, and wooden yards",
+        "brass_rotors": "propelled by twin side-mounted brass clockwork paddle-wheels and rear multi-blade propellers",
+        "aether_fins": "fitted with sweeping translucent stained-glass crystal wing-sails veined with copper filigree",
+        "hybrid_rig": "combining rigged canvas sails on the mainmast with articulated brass clockwork side-propellers"
+      }
+    },
+    "PROW": {
+      "type": "lookup",
+      "linkage_group": "ship_architecture",
+      "default": "dragon_figurehead",
+      "options": {
+        "clean_bow": "clean sharp-angled naval cutwater bow without a sculpted figurehead",
+        "dragon_figurehead": "crowned at the bow with a sculpted roaring dragon-head figurehead",
+        "iron_ram": "armed at the waterline with a heavy spiked bronze-and-iron naval battering ram",
+        "swan_crest": "sweeping upward at the bow into an elegant sculpted metallic swan-neck finial"
+      }
+    },
+    "CORE": {
+      "type": "lookup",
+      "linkage_group": "propulsion_core",
+      "default": "cyan_aether",
+      "options": {
+        "none": "pure wind-and-mechanical propulsion without glowing arcane crystals",
+        "cyan_aether": "powered by glowing electric-cyan aether-crystal levitation rings and stern thrusters",
+        "amber_boiler": "driven by a glowing golden-amber sunstone furnace core visible through brass stern vents",
+        "violet_rift": "inlaid along the keel and rigging with luminous royal-amethyst arcane runes"
+      }
+    },
+    "CHARGE": {
+      "type": "polygenic",
+      "linkage_group": "propulsion_core",
+      "min": 0,
+      "max": 100,
+      "decimals": 0,
+      "default": "55",
+      "tiers": [
+        {
+          "max_val": 25,
+          "label": "Dormant Wind-Rigged",
+          "prompt": "dormant unlit hull and propulsion hardware with natural metallic and wood reflections and zero glowing energy"
+        },
+        {
+          "max_val": 70,
+          "label": "Steady Cruise Output",
+          "prompt": "steady inner propulsion luminescence casting soft colored reflections along the keel, lanterns, and rigging"
+        },
+        {
+          "max_val": 100,
+          "label": "Overcharged Full-Burn Surge",
+          "prompt": "hyper-luminous overcharged arcane propulsion blazing brightly across the keel conduits, stern thrusters, and masthead beacons"
+        }
+      ]
+    },
+    "WEAR": {
+      "type": "mendelian",
+      "linkage_group": "hull_shipwright",
+      "default": "Vv",
+      "dominant_allele": "V",
+      "dominant_label": "Seasoned Sky-Corsair Veteran",
+      "dominant_prompt": "seasoned veteran hull patina with weathered wood grain, salt-stained trim, and tarnished brass",
+      "recessive_label": "Royal Armada Dry-Dock Mint",
+      "recessive_prompt": "immaculate royal armada shipyard finish with freshly painted trim and gleaming polished brass"
+    }
+  }
+}

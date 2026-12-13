@@ -1,5 +1,5 @@
 {
-  "schema_name": "Arcane & Clockwork Ranged Weapons",
+  "schema_name": "Arcane & Clockwork Ranged Weapons (Polygenic & Linked)",
   "base_subject": "fantasy ranged weapon artifact",
   "style_prefix": "3D game asset render of a single isolated",
   "style_suffix": "floating upright in clean diagonal or vertical presentation, entire weapon from stock or butt-cap to muzzle or upper limb tip completely visible inside frame with clean margins, solid uniform neutral mid-gray background, crisp metallic and wood reflections, even studio lighting, 8k resolution",
@@ -8,13 +8,14 @@
     {
       "trigger_locus": "RELIC",
       "trigger_genotype": "rr",
-      "masks_loci": ["MAT", "AMP"],
+      "masks_loci": ["MAT", "AMP", "CHARGE"],
       "forced_prompt": "ancient fossilized dragon-spine and tarnished celestial gold relic ranged weapon strung with glowing astral sinew"
     }
   ],
   "loci": {
     "CHASSIS": {
       "type": "codominant",
+      "linkage_group": "weapon_frame",
       "default": "BC",
       "alleles": {
         "BB": "tall asymmetrical recurve war-bow with gracefully swept laminated limbs and taut bowstring",
@@ -36,6 +37,7 @@
     },
     "MAT": {
       "type": "codominant",
+      "linkage_group": "stock_metallurgy",
       "default": "WB",
       "alleles": {
         "WW": "carved dark ironwood and burl walnut timber with rich natural grain",
@@ -55,8 +57,39 @@
         "TI": "brushed gunmetal titanium frame inlaid with carved bone-ivory grip and cheek-rest"
       }
     },
+    "DRAW": {
+      "type": "polygenic",
+      "linkage_group": "weapon_frame",
+      "min": 0.50,
+      "max": 2.50,
+      "decimals": 2,
+      "default": "1.30",
+      "tiers": [
+        {
+          "max_val": 0.85,
+          "label": "Agile Scout Carbine",
+          "prompt": "sleek compact lightweight scout-skirmisher proportions with slender limbs and streamlined frame"
+        },
+        {
+          "max_val": 1.45,
+          "label": "Standard Marksman Rig",
+          "prompt": "balanced precision marksman proportions with well-proportioned stock and limbs"
+        },
+        {
+          "max_val": 2.05,
+          "label": "Heavy Arbalest Chassis",
+          "prompt": "broad heavy-draw arbalest proportions with thick laminated limbs and reinforced receiver"
+        },
+        {
+          "max_val": 2.50,
+          "label": "Colossal Siege Ballista",
+          "prompt": "massive colossal siege-ballista proportions with oversized heavy pulley cams, thick armored stock, and monumental barrel"
+        }
+      ]
+    },
     "OPTIC": {
       "type": "lookup",
+      "linkage_group": "targeting_feed",
       "default": "brass_lens",
       "options": {
         "none": "clean open iron sights without magnifying optics",
@@ -65,8 +98,20 @@
         "astrolabe_dial": "equipped with a rotating concentric brass astrolabe rangefinder dial"
       }
     },
+    "FEED": {
+      "type": "lookup",
+      "linkage_group": "targeting_feed",
+      "default": "none",
+      "options": {
+        "none": "",
+        "rotary_drum": "fitted with an underslung rotating brass clockwork rotary bolt-drum magazine",
+        "quiver_rack": "equipped with a side-mounted mechanical quick-draw quiver rack holding three fletched bolts",
+        "crystal_cell": "slotted with a removable faceted prismatic crystal energy battery cell"
+      }
+    },
     "AMP": {
       "type": "lookup",
+      "linkage_group": "aether_propulsion",
       "default": "cyan_arc",
       "options": {
         "none": "clean mechanical kinetic launch mechanism without glowing energy",
@@ -76,18 +121,34 @@
         "emerald_alch": "fed by a pressurized glass vial of glowing emerald-lime alchemical propellant"
       }
     },
-    "FEED": {
-      "type": "lookup",
-      "default": "none",
-      "options": {
-        "none": "",
-        "rotary_drum": "fitted with an underslung rotating brass clockwork rotary bolt-drum magazine",
-        "quiver_rack": "equipped with a side-mounted mechanical quick-draw quiver rack holding three fletched bolts",
-        "crystal_cell": "slotted with a removable faceted prismatic crystal energy battery cell"
-      }
+    "CHARGE": {
+      "type": "polygenic",
+      "linkage_group": "aether_propulsion",
+      "min": 0,
+      "max": 100,
+      "decimals": 0,
+      "default": "55",
+      "tiers": [
+        {
+          "max_val": 25,
+          "label": "Dormant Kinetic",
+          "prompt": "dormant unlit mechanical tension with natural metallic reflections and zero glowing energy"
+        },
+        {
+          "max_val": 70,
+          "label": "Steady Aether Charge",
+          "prompt": "steady inner capacitor luminescence casting soft colored reflections along the barrel and limbs"
+        },
+        {
+          "max_val": 100,
+          "label": "Overcharged Rail Surge",
+          "prompt": "hyper-luminous overcharged plasma energy blazing brightly across every accelerator coil, rune channel, and crystal cell"
+        }
+      ]
     },
     "GRIP": {
       "type": "mendelian",
+      "linkage_group": "weapon_frame",
       "default": "Ll",
       "dominant_allele": "L",
       "dominant_label": "Stitched Leather & Wire Wrap",
@@ -97,6 +158,7 @@
     },
     "MUZZLE": {
       "type": "lookup",
+      "linkage_group": "weapon_frame",
       "default": "winged_tips",
       "options": {
         "winged_tips": "finished with swept metallic wing-tip nocks and flared muzzle brake",
@@ -107,6 +169,7 @@
     },
     "WEAR": {
       "type": "mendelian",
+      "linkage_group": "stock_metallurgy",
       "default": "Pp",
       "dominant_allele": "P",
       "dominant_label": "Masterwork Armory Finish",

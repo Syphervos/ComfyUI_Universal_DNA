@@ -1,5 +1,5 @@
 {
-  "schema_name": "Sacred & Eldritch Arcane Relics",
+  "schema_name": "Sacred & Eldritch Arcane Relics (Polygenic & Linked)",
   "base_subject": "ancient fantasy relic artifact",
   "style_prefix": "3D game asset render of a single isolated",
   "style_suffix": "centered full artifact view completely visible inside frame with clean margins, solid uniform neutral mid-gray background, crisp metallic and mineral reflections, even studio lighting, 8k resolution",
@@ -8,13 +8,14 @@
     {
       "trigger_locus": "CURSE",
       "trigger_genotype": "cc",
-      "masks_loci": ["MAT", "CORE"],
-      "forced_prompt": "petrified weeping basalt-stone relic bound in rusted iron chains and pulsing with blood-crimson cracks"
+      "masks_loci": ["MAT", "CORE", "RESONANCE"],
+      "forced_prompt": "petrified weeping basalt-stone relic bound in rusted iron chains and inlaid with glowing blood-crimson mineral cracks"
     }
   ],
   "loci": {
     "FORM": {
       "type": "codominant",
+      "linkage_group": "relic_chassis",
       "default": "GO",
       "alleles": {
         "GG": "heavy metal-clasped ancient arcane grimoire tome with thick embossed covers and spine",
@@ -36,6 +37,7 @@
     },
     "MAT": {
       "type": "codominant",
+      "linkage_group": "artifact_material",
       "default": "BO",
       "alleles": {
         "BB": "engraved tarnished celestial bronze and antique brass with intricate geometric scrollwork",
@@ -57,6 +59,7 @@
     },
     "CORE": {
       "type": "lookup",
+      "linkage_group": "arcane_output",
       "default": "sapphire_prism",
       "options": {
         "sapphire_prism": "housing an octahedral glowing electric-cyan sapphire crystal core",
@@ -66,8 +69,64 @@
         "clockwork_heart": "powered by an intricate exposed clockwork brass escapement and ruby jewel bearing"
       }
     },
+    "SCALE": {
+      "type": "polygenic",
+      "linkage_group": "arcane_output",
+      "min": 0.30,
+      "max": 3.00,
+      "decimals": 2,
+      "default": "1.20",
+      "tiers": [
+        {
+          "max_val": 0.75,
+          "label": "Pocket Talisman",
+          "prompt": "compact intricate pocket-talisman proportions with fine jewelry-grade micro-detailing"
+        },
+        {
+          "max_val": 1.50,
+          "label": "Hand-Held Relic",
+          "prompt": "balanced ceremonial handheld relic proportions with bold sculptural relief"
+        },
+        {
+          "max_val": 2.25,
+          "label": "Altar Centerpiece",
+          "prompt": "heavy multi-tiered sanctuary altar centerpiece proportions with thick structural framing"
+        },
+        {
+          "max_val": 3.00,
+          "label": "Monumental Shrine Artifact",
+          "prompt": "massive monumental shrine monolith proportions with heavy buttressed base and towering spire geometry"
+        }
+      ]
+    },
+    "RESONANCE": {
+      "type": "polygenic",
+      "linkage_group": "arcane_output",
+      "min": 0,
+      "max": 100,
+      "decimals": 0,
+      "default": "55",
+      "tiers": [
+        {
+          "max_val": 25,
+          "label": "Dormant Slumber",
+          "prompt": "dormant unlit mineral core with matte natural crystal facets and zero energy emission"
+        },
+        {
+          "max_val": 70,
+          "label": "Steady Harmonic Hum",
+          "prompt": "steady inner core luminescence casting soft colored reflections across the surrounding metalwork"
+        },
+        {
+          "max_val": 100,
+          "label": "Overcharged Astral Surge",
+          "prompt": "hyper-luminous overcharged core radiating intense crystal brilliance through every engraved channel and seam"
+        }
+      ]
+    },
     "SIGIL": {
       "type": "mendelian",
+      "linkage_group": "artifact_material",
       "default": "Rr",
       "dominant_allele": "R",
       "dominant_label": "Luminous Inscribed Runes",
@@ -77,6 +136,7 @@
     },
     "TRIM": {
       "type": "lookup",
+      "linkage_group": "relic_chassis",
       "default": "filigree",
       "options": {
         "filigree": "accented with delicate pierced metal filigree corners and ornamental scrollwork",
@@ -88,6 +148,7 @@
     },
     "SEAL": {
       "type": "lookup",
+      "linkage_group": "relic_chassis",
       "default": "none",
       "options": {
         "none": "",
@@ -98,6 +159,7 @@
     },
     "AGE": {
       "type": "mendelian",
+      "linkage_group": "artifact_material",
       "default": "Aa",
       "dominant_allele": "A",
       "dominant_label": "Ancient Relic Patina",
@@ -107,3 +169,4 @@
     }
   }
 }
+

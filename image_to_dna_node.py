@@ -126,7 +126,6 @@ class ImageToDNAAllocator:
 
             probe_text = f"{data.get('schema_name', fname)}, {data.get('base_subject', '')}"
             cand_emb = encode_text_embedding(clip, probe_text)
-            # Align dimensions if vision vs text pooled dimensions differ
             if cand_emb.shape[-1] == target_emb.shape[-1]:
                 score = float(torch.matmul(target_emb, cand_emb.T).mean().item())
             else:
@@ -143,7 +142,7 @@ class ImageToDNAAllocator:
             best_score, schema = chosen_entry[0], chosen_entry[2]
 
         report_lines = [
-            f"=== Image-to-DNA Allocation Report ===",
+            "=== Image-to-DNA Allocation Report ===",
             f"Matched Schema: {chosen_file} (Score: {best_score:.3f})",
             f"Caption Assisted: {'YES' if vision_caption.strip() else 'NO (Direct Image / CLIP Analysis)'}",
             ""
@@ -172,7 +171,20 @@ class ImageToDNAAllocator:
             trait_type = config.get("type", "mendelian")
             candidates = []  # list of (allele_code, prompt_text)
 
-            if trait_type == "mendelian":
+            if trait_type == "polygenic":
+                min_v = float(config.get("min", 0.0))
+                max_v = float(config.get("max", 100.0))
+                decimals = int(config.get("decimals", 2))
+                tiers = sorted(config.get("tiers", []), key=lambda t: float(t.get("max_val", max_v)))
+                prev_bound = min_v
+                for tier in tiers:
+                    upper_bound = min(max_v, float(tier.get("max_val", max_v)))
+                    midpoint = (prev_bound + upper_bound) / 2.0
+                    formatted_val = f"{midpoint:.{decimals}f}" if decimals > 0 else str(int(round(midpoint)))
+                    candidates.append((formatted_val, tier.get("prompt", "")))
+                    prev_bound = upper_bound
+
+            elif trait_type == "mendelian":
                 dom = config.get("dominant_allele", "A")
                 rec = dom.lower() if dom.isupper() else dom.upper()
                 candidates.append((f"{dom}{rec}", config.get("dominant_prompt", "")))
@@ -187,7 +199,7 @@ class ImageToDNAAllocator:
                     probe = desc if desc.strip() else f"clean unadorned {schema.get('base_subject', 'specimen')}"
                     candidates.append((code, probe))
 
-            best_code = config.get("default", "")
+            best_code = str(config.get("default", ""))
             best_locus_score = -999.0
 
             for code, desc in candidates:

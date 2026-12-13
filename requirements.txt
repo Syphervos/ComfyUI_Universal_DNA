@@ -1,1 +1,3 @@
-# Uses built-in Python libraries and ComfyUI's native PyTorch/CLIP environment
+numpy>=1.24.0
+Pillow>=10.0.0
+torch>=2.0.0

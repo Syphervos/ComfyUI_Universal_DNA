@@ -1,0 +1,161 @@
+{
+  "schema_name": "Modular Buildings & Wizard Towers (Polygenic & Linked)",
+  "base_subject": "isolated fantasy building or wizard tower architectural asset",
+  "style_prefix": "3D game asset render of a single isolated",
+  "style_suffix": "elevated three-quarter isometric architectural view standing on a clean cut-out foundation base, entire building from bottom foundation to highest roof spire completely visible inside frame with generous margins, solid uniform neutral mid-gray background, crisp stone, timber, and slate textures, even studio lighting, 8k resolution",
+  "negative_prompt": "ground plane, grass lawn, terrain, trees, street, road, sky, clouds, surrounding town, villagers, smoke from chimney, text, watermark, multiple buildings, cropped spire, blurry",
+  "epistasis_rules": [
+    {
+      "trigger_locus": "AETHER",
+      "trigger_genotype": "zz",
+      "masks_loci": ["MAT", "DECAY", "GLOW"],
+      "forced_prompt": "monolithic carved black volcanic obsidian arcane citadel inlaid with glowing electric-cyan ley-line channels and floating geometric crystal spires"
+    }
+  ],
+  "loci": {
+    "ARCH": {
+      "type": "codominant",
+      "linkage_group": "building_massing",
+      "default": "WC",
+      "alleles": {
+        "WW": "tall cylindrical wizard tower with cantilevered upper rooms, spiral exterior stone stairs, and a steep conical spire",
+        "CC": "cozy pitched-roof medieval village cottage with overhanging upper-floor jetties and a heavy stone hearth",
+        "FF": "square crenellated stone castle watchtower keep with corner machicolations and heavy fortified gate",
+        "SS": "vaulted gothic temple sanctuary chapel with flying buttresses, pointed lancet arches, and a tall bell-belfry",
+        "AA": "industrial clockwork alchemist workshop with exposed brass waterwheel gears, copper pipes, and a domed skylight",
+        "WC": "half-timbered medieval cottage attached to a tall cylindrical wizard turret spire with a pitched dormer roof",
+        "WF": "fortified battlement keep crowned with a tall slender wizard observatory spire rising from its corner",
+        "WS": "gothic cathedral-wizard tower featuring flying buttresses supporting a soaring conical arcane spire",
+        "WA": "clockwork astronomer wizard tower fitted with exposed brass astrolabe rings and gear-driven roof shutters",
+        "CF": "fortified stone-and-timber garrison gatehouse cottage with crenellated parapet walls and pitched timber roof",
+        "CS": "pitched-roof village chapel cottage with pointed gothic stained-glass windows and a wooden bell-turret",
+        "CA": "half-timbered tinker-alchemist cottage workshop with an attached brass gear-wheel annex and copper vents",
+        "FS": "armored paladin fortress-chapel combining thick crenellated keep walls with gothic pointed arches",
+        "FA": "heavy fortified clockwork foundry keep with riveted iron plating, brass gear-gates, and stone bastions",
+        "SA": "ornate celestial-clockwork temple sanctuary featuring gothic flying buttresses and a giant brass astrolabe rose-window"
+      }
+    },
+    "MAT": {
+      "type": "codominant",
+      "linkage_group": "masonry_craft",
+      "default": "ST",
+      "alleles": {
+        "SS": "rough-hewn gray ashlar granite masonry blocks with chiseled stone quoins",
+        "TT": "warm plaster walls framed by dark aged oak timber beams and wooden pegs",
+        "MM": "carved pale temple limestone and white marble blocks with ornate relief friezes",
+        "BB": "weathered red-terracotta clay bricks laid in herringbone patterns with stone trim",
+        "OO": "dark volcanic basalt and jet-black slate stone reinforced with riveted blackened iron",
+        "ST": "heavy gray granite stone ground floor supporting dark half-timbered upper stories",
+        "SM": "weathered gray granite foundation blocks topped with carved pale limestone upper walls",
+        "SB": "gray stone corner quoins and foundation framing warm red-brick masonry walls",
+        "SO": "chiseled gray granite masonry accented with dark volcanic basalt buttresses",
+        "TM": "pale carved limestone lower walls topped with dark oak half-timbered upper gables",
+        "TB": "warm red-brick ground floor supporting dark oak half-timbered overhanging upper stories",
+        "TO": "dark volcanic basalt stone base supporting dark-stained timber-framed upper levels",
+        "MB": "contrasting pale temple limestone trim framing warm terracotta-red brickwork",
+        "MO": "high-contrast white temple marble and jet-black volcanic basalt masonry tiers",
+        "BO": "dark volcanic basalt foundation blocks supporting weathered red-brick walls and iron bands"
+      }
+    },
+    "STORIES": {
+      "type": "polygenic",
+      "linkage_group": "building_massing",
+      "min": 1,
+      "max": 5,
+      "decimals": 0,
+      "default": "3",
+      "tiers": [
+        {
+          "max_val": 1,
+          "label": "Single-Story Outpost / Hut",
+          "prompt": "compact single-story low-profile building proportions with a broad grounded footprint"
+        },
+        {
+          "max_val": 2,
+          "label": "Two-Story Townhouse / Keep",
+          "prompt": "balanced two-story medieval building proportions with an overhanging upper level"
+        },
+        {
+          "max_val": 4,
+          "label": "Multi-Tiered Spire / Bastion",
+          "prompt": "tall three-to-four-story vertical architectural proportions with stepped upper tiers and cantilevered balconies"
+        },
+        {
+          "max_val": 5,
+          "label": "Grand Five-Tier Citadel Tower",
+          "prompt": "towering monumental five-story citadel spire proportions with stacked cantilevered turrets, flying buttresses, and soaring pinnacle"
+        }
+      ]
+    },
+    "ROOF": {
+      "type": "lookup",
+      "linkage_group": "building_massing",
+      "default": "blue_slate",
+      "options": {
+        "blue_slate": "capped with overlapping midnight-blue diamond-cut slate shingles and copper ridge caps",
+        "terracotta_tile": "roofed with curved warm terracotta-orange barrel tiles",
+        "verdigris_copper": "crowned with oxidized green-patina verdigris copper plating and gilded lightning finials",
+        "golden_thatch": "topped with thick layered golden-straw thatched roofing bound with wooden ridge poles",
+        "obsidian_spire": "capped with sharp faceted black volcanic slate shingles edged in tarnished brass"
+      }
+    },
+    "TRIM": {
+      "type": "lookup",
+      "linkage_group": "building_massing",
+      "default": "balcony_turret",
+      "options": {
+        "clean": "clean architectural wall silhouette with crisp stone window sills",
+        "balcony_turret": "accented with cantilevered wooden-and-stone balconies and miniature corner bartizan turrets",
+        "flying_buttress": "supported by sculpted gothic stone flying buttresses and gargoyle waterspouts",
+        "brass_orrery": "crowned with a rooftop brass celestial telescope dome and rotating armillary rings",
+        "crane_hoist": "fitted with a timber-and-iron rooftop cargo pulley crane and cantilevered loading dormer"
+      }
+    },
+    "DECAY": {
+      "type": "polygenic",
+      "linkage_group": "masonry_craft",
+      "min": 0,
+      "max": 100,
+      "decimals": 0,
+      "default": "35",
+      "tiers": [
+        {
+          "max_val": 25,
+          "label": "Pristine Royal Guildhall",
+          "prompt": "immaculate newly constructed guildhall masonry with crisp sharp stonework, intact tiles, and zero moss"
+        },
+        {
+          "max_val": 70,
+          "label": "Weathered Veteran Structure",
+          "prompt": "lived-in weathered medieval masonry with subtle mortar wear, chipped stone corners, and light moss patches"
+        },
+        {
+          "max_val": 100,
+          "label": "Overgrown Ancient Ruin",
+          "prompt": "heavily weathered ancient ruin structure with cracked masonry blocks, missing roof shingles, and thick creeping emerald ivy vines"
+        }
+      ]
+    },
+    "WINDOW": {
+      "type": "mendelian",
+      "linkage_group": "arcane_lighting",
+      "default": "Gg",
+      "dominant_allele": "G",
+      "dominant_label": "Gothic Stained-Glass & Mullions",
+      "dominant_prompt": "fitted with tall pointed gothic leaded-glass mullion windows and ornate stone tracery",
+      "recessive_label": "Shuttered Timber Casements",
+      "recessive_prompt": "fitted with rustic wooden-shuttered casement windows and heavy iron hinges"
+    },
+    "GLOW": {
+      "type": "lookup",
+      "linkage_group": "arcane_lighting",
+      "default": "warm_lantern",
+      "options": {
+        "none": "unlit dark daytime windows without interior glow",
+        "warm_lantern": "radiating warm golden-amber candlelight through the leaded windows and hanging iron lanterns",
+        "cyan_arcane": "glowing with luminous electric-cyan arcane laboratory light through the upper tower windows",
+        "violet_astral": "pulsing with royal-amethyst astral observatory light along the spire windows and rooftop crystal"
+      }
+    }
+  }
+}

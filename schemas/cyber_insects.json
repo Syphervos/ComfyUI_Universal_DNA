@@ -1,65 +1,140 @@
 {
-  "schema_name": "Steampunk Cyber-Insect Biome",
-  "base_subject": "steampunk cyber-insect creature",
+  "schema_name": "Steampunk Cyber-Insects (Polygenic & Linked)",
+  "base_subject": "steampunk clockwork cyber-insect creature",
   "style_prefix": "photorealistic dark-fantasy concept art of a",
   "style_suffix": "dramatic rim lighting, atmospheric depth, intricate mechanical and organic textures, sharp focus, 8k resolution",
-  "negative_prompt": "cartoon, anime, blurry, deformed, extra limbs, text, watermark, cropped, low quality",
+  "negative_prompt": "humanoid, biped, human face, cartoon, anime, blurry, deformed, extra heads, text, watermark, cropped, low quality",
   "epistasis_rules": [
     {
-      "trigger_locus": "WNG",
-      "trigger_genotype": "dd",
-      "masks_loci": [
-        "CAR"
-      ],
-      "forced_prompt": "shattered and cracked carapace fragments"
+      "trigger_locus": "OVERLOAD",
+      "trigger_genotype": "zz",
+      "masks_loci": ["CAR", "PRESSURE"],
+      "forced_prompt": "fractured blackened iron carapace plates split open by glowing molten orange boiler-core seams and exposed red-hot brass pressure coils"
     }
   ],
   "loci": {
-    "CAR": {
+    "BODY": {
       "type": "codominant",
-      "default": "AB",
+      "linkage_group": "chassis_frame",
+      "default": "SW",
       "alleles": {
-        "AA": "polished brass plating with gold filigree",
-        "BB": "matte obsidian shell with hairline fractures",
-        "AB": "etched bronze and iron composite plates"
+        "SS": "heavy armored horned scarab-beetle chassis with thick vaulted elytra wing-covers and spiked forelegs",
+        "WW": "sleek segmented clockwork hornet-wasp chassis with a narrow pinched thorax and articulated abdomen",
+        "MM": "long-limbed praying mantis automaton with raptorial serrated fore-scythes and elongated thorax",
+        "CC": "low-slung armored scorpion-crawler chassis with heavy forward hydraulic pincers and segmented tail",
+        "LL": "broad-winged luna-moth automaton with feathered brass antennae and furry thorax plating",
+        "SW": "armored hornet-scarab hybrid featuring vaulted elytra wing-plates over a narrow articulated wasp abdomen",
+        "SM": "heavy scarab-mantis juggernaut combining a vaulted beetle carapace with serrated raptorial fore-scythes",
+        "SC": "clawed beetle-scorpion hybrid with a domed scarab back and heavy forward hydraulic pincer claws",
+        "SL": "broad-winged scarab-moth combining thick armored elytra shields with feathered brass antennae",
+        "WM": "agile wasp-mantis hunter with a pinched hornet waist and razor-sharp serrated fore-scythes",
+        "WC": "stinger-tailed wasp-scorpion hybrid with sleek hornet thorax and heavy hydraulic pincer claws",
+        "WL": "slender hornet-moth automaton with feathered brass antennae and articulated striped abdomen",
+        "MC": "pincer-armed mantis-scorpion hybrid with elongated thorax and articulated overhead tail",
+        "ML": "feathered-antennae mantis-moth with raptorial fore-scythes and broad patterned wing-frames",
+        "CL": "winged scorpion-moth chimera with hydraulic forward pincers and broad veined moth wings"
       }
     },
-    "WNG": {
+    "JNT": {
       "type": "mendelian",
+      "linkage_group": "chassis_frame",
       "default": "Dd",
       "dominant_allele": "D",
-      "dominant_label": "Plasma Wing",
-      "dominant_prompt": "glowing neon plasma wings with electric arcs",
-      "recessive_label": "Gossamer Wing",
-      "recessive_prompt": "translucent gossamer wings with iridescent veins"
+      "dominant_label": "Exposed Clockwork Pistons",
+      "dominant_prompt": "articulated with exposed copper hydraulic pistons, micro-gears, and brass ball-joints",
+      "recessive_label": "Armored Chitinous Joints",
+      "recessive_prompt": "articulated with seamless overlapping dark chitinous exoskeleton joints"
     },
     "STG": {
       "type": "lookup",
-      "default": "none",
+      "linkage_group": "chassis_frame",
+      "default": "needle",
       "options": {
-        "none": "",
-        "acid": "alchemical acid stinger dripping with glowing green fluid",
-        "spike": "serrated titanium spike with blood-grooves",
-        "needle": "hollow needle stinger with steam vents"
+        "none": "blunt armored abdominal tail-cap without an external stinger",
+        "acid": "glass-and-brass alchemical acid injector stinger filled with luminous emerald venom",
+        "spike": "serrated blackened-titanium harpoon stinger with deep blood-grooves",
+        "needle": "hollow copper pressure-needle stinger fitted with twin brass exhaust valves"
+      }
+    },
+    "CAR": {
+      "type": "codominant",
+      "linkage_group": "armor_plating",
+      "default": "AB",
+      "alleles": {
+        "AA": "mirror-polished celestial brass and burnished gold plating with intricate engraved filigree",
+        "BB": "knapped matte volcanic obsidian shell plates with riveted blackened-iron trim",
+        "AB": "etched antique bronze and brushed iron composite armor plates with micro-rivets"
       }
     },
     "EYE": {
       "type": "mendelian",
+      "linkage_group": "armor_plating",
       "default": "Dd",
       "dominant_allele": "D",
-      "dominant_label": "Cyber Optic",
-      "dominant_prompt": "glowing cyan optical sensors with digital displays",
-      "recessive_label": "Ruby Compound",
-      "recessive_prompt": "compound multifaceted ruby eyes"
+      "dominant_label": "Multi-Lens Brass Optics",
+      "dominant_prompt": "fitted with multi-lens brass telescopic optics glowing with electric-cyan reticle rings",
+      "recessive_label": "Faceted Ruby Compound Eyes",
+      "recessive_prompt": "set with large multifaceted crimson-ruby crystal compound eyes"
     },
-    "JNT": {
+    "WNG": {
       "type": "mendelian",
+      "linkage_group": "flight_system",
       "default": "Dd",
       "dominant_allele": "D",
-      "dominant_label": "Piston Joint",
-      "dominant_prompt": "exposed copper pistons and rotating gears",
-      "recessive_label": "Chitin Joint",
-      "recessive_prompt": "seamless organic chitinous joints"
+      "dominant_label": "Aether-Filament Copper Wings",
+      "dominant_prompt": "spread with intricate brass-ribbed wings stretched with glowing cyan aether-energy filaments",
+      "recessive_label": "Iridescent Stained-Glass Wings",
+      "recessive_prompt": "spread with iridescent stained-glass chitin wings veined with delicate copper filigree"
+    },
+    "SIZE": {
+      "type": "polygenic",
+      "linkage_group": "flight_system",
+      "min": 0.40,
+      "max": 2.50,
+      "decimals": 2,
+      "default": "1.20",
+      "tiers": [
+        {
+          "max_val": 0.85,
+          "label": "Scout Micro-Drone",
+          "prompt": "compact lightweight scout-drone insect proportions with sleek nimble limbs"
+        },
+        {
+          "max_val": 1.60,
+          "label": "Standard Clockwork Specimen",
+          "prompt": "balanced medium clockwork automaton proportions with intricate mechanical detail"
+        },
+        {
+          "max_val": 2.50,
+          "label": "Goliath Siege Beetle",
+          "prompt": "massive heavy-armored goliath siege-insect proportions with thick reinforced plates and heavy hydraulic legs"
+        }
+      ]
+    },
+    "PRESSURE": {
+      "type": "polygenic",
+      "linkage_group": "flight_system",
+      "min": 0,
+      "max": 100,
+      "decimals": 0,
+      "default": "55",
+      "tiers": [
+        {
+          "max_val": 25,
+          "label": "Idle Cold Boiler",
+          "prompt": "dormant unlit boiler core with cool metallic reflections and zero glowing vents"
+        },
+        {
+          "max_val": 70,
+          "label": "Steady Aether Hum",
+          "prompt": "steady cyan and amber luminescence glowing softly from the dorsal boiler vents and wing veins"
+        },
+        {
+          "max_val": 100,
+          "label": "Overcharged Tesla Surge",
+          "prompt": "hyper-luminous overcharged aether core blazing with intense electric-cyan and molten-gold energy across every vent, optic, and wing rib"
+        }
+      ]
     }
   }
 }

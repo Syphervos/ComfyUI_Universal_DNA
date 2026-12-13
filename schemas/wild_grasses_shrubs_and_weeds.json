@@ -1,0 +1,144 @@
+{
+  "schema_name": "Wild Grasses, Scrub Shrubs & Weeds (Polygenic & Linked)",
+  "base_subject": "wild botanical grass, shrub, or weed clump with exposed roots",
+  "style_prefix": "3D game asset render of a single isolated",
+  "style_suffix": "no pot, exposed fibrous root clump at base, centered full specimen view completely visible inside frame with clean margins, solid uniform neutral mid-gray background, soft even studio lighting, crisp organic leaf and stem detail, 8k resolution",
+  "negative_prompt": "pot, planter, vase, soil mound, dirt clump, ground plane, floor, lawn, field, trees, flowers, lotus, text, watermark, multiple specimens, cropped, blurry, harsh shadows",
+  "epistasis_rules": [
+    {
+      "trigger_locus": "EPI",
+      "trigger_genotype": "mm",
+      "masks_loci": ["COLOR", "SEED"],
+      "forced_prompt": "bleached ghostly alabaster-white and pale silver frost-petrified foliage with brittle chalky stems and zero green pigment"
+    }
+  ],
+  "loci": {
+    "FORM": {
+      "type": "codominant",
+      "linkage_group": "growth_habit",
+      "default": "GS",
+      "alleles": {
+        "GG": "dense fountain-like tuft of tall arching wild meadow grass blades with sharp pointed tips",
+        "SS": "gnarled multi-branched woody scrub shrub with crooked twigs and clustered small foliage",
+        "WW": "low-growing creeping ground-cover weed rosette with jagged sprawling runner stems",
+        "FF": "radial rosette of serrated wild bracken-fern fronds unfurling from a tight central crown",
+        "TT": "spiky upright wild thistle and nettle weed stalk with heavily notched prickly leaves",
+        "GS": "woody scrub-grass hybrid clump combining gnarled low shrub branches with tall arching grass blades",
+        "GW": "sprawling wild crabgrass-weed clump with a central grass tuft and low creeping runner stems",
+        "GF": "woodland sedge-fern clump blending arching grass blades with serrated bracken fronds",
+        "GT": "tall prairie reed-thistle clump combining slender grass blades with spiked thistle stalks",
+        "SW": "dense low-lying bramble-weed bush with tangled woody runners and jagged ground leaves",
+        "SF": "woody woodland-fern shrub with gnarled basal twigs supporting arching serrated fronds",
+        "ST": "armored thorny scrub-thistle bush with woody stems and sharp prickly thistle leaves",
+        "WF": "creeping forest-floor weed-fern mat with sprawling runners and low serrated fronds",
+        "WT": "sprawling dandelion-thistle weed rosette with jagged toothed basal leaves and prickly stems",
+        "FT": "jagged bracken-thistle hybrid clump with deeply notched spiny fern-like foliage"
+      }
+    },
+    "ROOT": {
+      "type": "mendelian",
+      "linkage_group": "growth_habit",
+      "default": "Ff",
+      "dominant_allele": "F",
+      "dominant_label": "Dense Fibrous Turf-Root Mat",
+      "dominant_prompt": "anchored by a dense tangled mat of fine fibrous earth-colored grass roots",
+      "recessive_label": "Thick Gnarled Weed Taproot",
+      "recessive_prompt": "anchored by a thick crooked woody taproot splitting into sturdy lateral roots"
+    },
+    "SPREAD": {
+      "type": "polygenic",
+      "linkage_group": "growth_habit",
+      "min": 0.30,
+      "max": 2.50,
+      "decimals": 2,
+      "default": "1.20",
+      "tiers": [
+        {
+          "max_val": 0.80,
+          "label": "Narrow Upright Tuft",
+          "prompt": "tall narrow vertical reed-like growth habit with tightly upright clustered stems"
+        },
+        {
+          "max_val": 1.60,
+          "label": "Balanced Natural Clump",
+          "prompt": "balanced natural arching clump proportions with outward-curving outer blades"
+        },
+        {
+          "max_val": 2.50,
+          "label": "Wide Sprawling Ground-Mat",
+          "prompt": "wide low-profile sprawling ground-cover proportions spreading broadly across the horizontal plane"
+        }
+      ]
+    },
+    "COLOR": {
+      "type": "codominant",
+      "linkage_group": "foliage_pigment",
+      "default": "GA",
+      "alleles": {
+        "GG": "lush vibrant meadow-green and deep forest-emerald natural foliage",
+        "AA": "dry sun-bleached golden-straw and warm russet-amber autumn steppe foliage",
+        "MM": "silvery sage-green and dusty blue-gray alpine scrub foliage",
+        "GA": "variegated olive-green foliage transitioning to dry golden-amber tips and edges",
+        "GM": "cool emerald and silvery sage-green two-tone woodland foliage",
+        "AM": "weathered dusty sage-gray and dry golden-straw highland scrub coloration"
+      }
+    },
+    "DENSITY": {
+      "type": "polygenic",
+      "linkage_group": "foliage_pigment",
+      "min": 0,
+      "max": 100,
+      "decimals": 0,
+      "default": "55",
+      "tiers": [
+        {
+          "max_val": 30,
+          "label": "Sparse Windswept Stalks",
+          "prompt": "sparse windswept minimalist silhouette with only a few distinct separated stems and blades"
+        },
+        {
+          "max_val": 75,
+          "label": "Healthy Wild Clump",
+          "prompt": "healthy layered wild clump density with natural spacing between leaves and stems"
+        },
+        {
+          "max_val": 100,
+          "label": "Lush Overgrown Thicket",
+          "prompt": "dense lush overgrown thicket bursting with overlapping layered leaves, shoots, and tangled stems"
+        }
+      ]
+    },
+    "SEED": {
+      "type": "lookup",
+      "linkage_group": "foliage_pigment",
+      "default": "plumes",
+      "options": {
+        "none": "pure vegetative foliage without seed heads or buds",
+        "plumes": "topped with feathery wheat-like grass seed plumes and grain tassels",
+        "burrs": "studded with spiky round seed-burr pods and wild thistle buds",
+        "berries": "dotted with small clusters of dark wild elderberries and crimson rosehips",
+        "puffballs": "crowned with delicate spherical white dandelion-like seed puffballs"
+      }
+    },
+    "WEAR": {
+      "type": "mendelian",
+      "default": "Ww",
+      "dominant_allele": "W",
+      "dominant_label": "Wild Untamed Foraged",
+      "dominant_prompt": "natural untamed wild growth with insect-nibbled leaf notches, bent blades, and organic variation",
+      "recessive_label": "Lush Dew-Fresh Growth",
+      "recessive_prompt": "clean vibrant undamaged young leaves with crisp unblemished edges"
+    },
+    "MUT": {
+      "type": "lookup",
+      "default": "none",
+      "options": {
+        "none": "",
+        "thorns": "armed along the stems with sharp hooked woody briar thorns",
+        "dew_beads": "glistening with clear crystalline morning dew droplets clinging to the leaf tips",
+        "lichen": "encrusted along the woody basal twigs with crusty pale-green and orange lichen patches",
+        "glow_sap": "veined with subtle bioluminescent turquoise-cyan sap lines pulsing faintly through the leaves"
+      }
+    }
+  }
+}

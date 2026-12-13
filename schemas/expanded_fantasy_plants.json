@@ -1,132 +1,131 @@
 {
-  "schema_name": "Expanded Bioluminescent Fantasy Flora",
-  "base_subject": "fantasy botanical plant specimen",
-  "style_prefix": "3D game asset render of a single isolated",
-  "style_suffix": "no pot, exposed root base, centered full plant view, clean silhouette, solid neutral light-gray background, soft even studio lighting, high detail",
-  "negative_prompt": "pot, planter, vase, soil, dirt, ground, grass, background scenery, text, watermark, multiple plants, cropped, blurry, harsh shadows",
+  "schema_name": "Expanded Fantasy Botanicals (Polygenic & Linked)",
+  "base_subject": "fantasy botanical plant specimen with exposed root system",
+  "style_prefix": "photorealistic botanical concept art of a",
+  "style_suffix": "intricate organic textures, subsurface scattering, sharp focus, 8k resolution",
+  "negative_prompt": "pot, planter, ceramic vase, soil mound, ground plane, floor, cropped roots, cut off blossom, blurry, watermark, text, low quality",
   "epistasis_rules": [
     {
       "trigger_locus": "EPI",
-      "trigger_genotype": "mm",
-      "masks_loci": ["PIG", "VEIN", "BLM"],
-      "forced_prompt": "pure ghostly albino white coloration, translucent carved alabaster leaves, bark, and petals"
+      "trigger_genotype": "zz",
+      "masks_loci": ["LEAF", "PIG", "LUM"],
+      "forced_prompt": "completely petrified into faceted dark amethyst and quartz mineral crystal, fossilized geometric crystal shards replacing all leaves and petals"
     }
   ],
   "loci": {
-    "ARCH": {
-      "type": "codominant",
-      "default": "VB",
-      "alleles": {
-        "VV": "twisting woody spiral vine growth habit with coiling tendrils",
-        "BB": "tall upright segmented bamboo-like stalk with swollen nodal rings",
-        "CC": "squat bulbous caudex succulent trunk with thick fleshy water-storing lobes",
-        "FF": "tiered fungal shelf-tree structure with fluted gill-lined caps",
-        "VB": "braided dual-stalk vine spiraling tightly around a rigid segmented central cane",
-        "VC": "bulbous gnarled succulent caudex erupting into twisting woody upper vines",
-        "VF": "twisting woody vine trunk crowned with tiered shelf-fungus tiers",
-        "BC": "segmented bamboo stalk swelling at the base into a thick bulbous caudex",
-        "BF": "tall segmented stalk bearing tiered bracket-fungus plates along its nodes",
-        "CF": "thick bulbous caudex trunk topped with layered sculptural mushroom caps"
-      }
+    "STM": {
+      "type": "mendelian",
+      "linkage_group": "vascular_structure",
+      "default": "Ww",
+      "dominant_allele": "W",
+      "dominant_label": "Gnarled Ironwood Trunk",
+      "dominant_prompt": "thick gnarled dark ironwood bark stem with deep longitudinal ridges and woody knots",
+      "recessive_label": "Helical Tendril Stalk",
+      "recessive_prompt": "slender intertwined helical vine stalk with flexible ribbed emerald tendrils"
     },
     "ROOT": {
-      "type": "lookup",
-      "default": "gnarled",
-      "options": {
-        "gnarled": "anchored by a dense tangle of gnarled woody taproots",
-        "stilt": "supported on arched spider-like aerial stilt roots",
-        "bulb": "growing from a thick layered onion-like basal bulb with fine rootlets",
-        "tendril": "clinging with thick braided octopus-like anchor roots"
+      "type": "codominant",
+      "linkage_group": "vascular_structure",
+      "default": "TB",
+      "alleles": {
+        "TT": "massive singular clawed taproot anchoring straight downward with thick armored root nodules",
+        "BB": "dense sprawling web of delicate fibrous aerial roots hanging freely in mid-air",
+        "TB": "central twisted taproot branching into a wide symmetrical cage of secondary anchoring roots"
       }
-    },
-    "BARK": {
-      "type": "mendelian",
-      "default": "Rr",
-      "dominant_allele": "R",
-      "dominant_label": "Deeply Furrowed Ironwood Bark",
-      "dominant_prompt": "deeply furrowed dragon-scale ironwood bark texture",
-      "recessive_label": "Smooth Waxy Jade Skin",
-      "recessive_prompt": "smooth waxy jade-like botanical skin with subtle vertical striations"
     },
     "LEAF": {
-      "type": "codominant",
-      "default": "HF",
-      "alleles": {
-        "HH": "broad velvety heart-shaped leaves with deep ribs",
-        "FF": "sharp serrated fern-like crystalline fronds",
-        "PP": "hollow tubular carnivorous pitcher leaves with flared ribbed rims",
-        "SS": "thick paddle-shaped geometric succulent blades arranged in a rosette",
-        "HF": "broad velvety leaves with sharply serrated crystalline edges",
-        "HP": "broad heart-shaped leaves whose tips curl into miniature hanging pitcher traps",
-        "HS": "thick fleshy heart-shaped succulent leaves with raised ribs",
-        "FP": "serrated crystalline fronds flanking upright tubular pitcher traps",
-        "FS": "spiky geometric succulent blades edged with crystalline serrations",
-        "PS": "clustered rosette of thick fleshy pitcher-tipped succulent blades"
-      }
+      "type": "mendelian",
+      "linkage_group": "foliage_canopy",
+      "default": "Ss",
+      "dominant_allele": "S",
+      "dominant_label": "Broad Serrated Fronds",
+      "dominant_prompt": "wide serrated dragon-scale leaves with prominent raised vascular ribs",
+      "recessive_label": "Spiral Feather Needles",
+      "recessive_prompt": "delicate spiral clusters of elongated needle-like fern fronds"
     },
-    "BLM": {
+    "BLSM": {
       "type": "codominant",
-      "default": "LC",
+      "linkage_group": "foliage_canopy",
+      "default": "CL",
       "alleles": {
-        "LL": "crowned with a large multi-layered cup-shaped lotus blossom",
-        "CC": "topped with hanging bell-shaped lantern pods",
-        "OO": "bearing an exotic orchid-like spiked star-blossom with recurved petals",
-        "SS": "crowned with a dense geodesic cluster of glowing geometric seed-cones",
-        "LC": "bearing open lotus blossoms surrounded by dangling miniature lantern pods",
-        "LO": "crowned with a hybrid lotus-orchid flower with spiked recurved petals",
-        "LS": "open lotus blossom centered around a glowing geometric seed-cone core",
-        "CO": "spiked orchid star-blossoms dangling alongside glowing bell lantern pods",
-        "CS": "hanging bell lantern pods clustered beneath a geometric seed-cone crown",
-        "OS": "exotic spiked star-blossom erupting from a dense geometric seed-cone cluster"
+        "CC": "crowned at the apex with a geometric multi-layered lotus chalice blossom with pointed petals",
+        "LL": "crowned at the apex with hanging bell-shaped lantern pods containing glowing seed cores",
+        "CL": "crowned at the apex with an open spiked lotus chalice cradling suspended glowing lantern pods"
       }
     },
     "PIG": {
       "type": "codominant",
-      "default": "BA",
+      "default": "CV",
       "alleles": {
-        "BB": "deep obsidian-black foliage",
-        "AA": "rich emerald-jade foliage",
-        "VV": "deep royal-amethyst violet foliage",
-        "CC": "burnished copper-crimson autumn foliage",
-        "BA": "midnight-teal foliage marbled with obsidian and emerald-jade",
-        "BV": "dark indigo-obsidian foliage with deep violet undertones",
-        "BC": "charred obsidian foliage edged in burnished copper-crimson",
-        "AV": "emerald-jade foliage mottled with royal-amethyst patches",
-        "AC": "emerald-jade foliage transitioning to warm copper-crimson tips",
-        "VC": "royal-amethyst foliage streaked with burnished copper-crimson"
+        "CC": "deep crimson and molten copper autumn foliage coloration",
+        "VV": "iridescent violet and midnight indigo nocturnal foliage coloration",
+        "CV": "variegated crimson-to-violet gradient leaves with contrasting metallic copper veins"
       }
     },
-    "VEIN": {
-      "type": "lookup",
-      "default": "cyan",
-      "options": {
-        "cyan": "traced with glowing electric-cyan bioluminescent veins",
-        "amber": "traced with warm glowing golden-amber bioluminescent veins",
-        "magenta": "traced with vivid neon-magenta bioluminescent veins",
-        "lime": "traced with bright radioactive-lime bioluminescent veins",
-        "none": "with subtle natural matte leaf venation"
-      }
+    "HGT": {
+      "type": "polygenic",
+      "linkage_group": "botanical_scale",
+      "min": 0.25,
+      "max": 3.50,
+      "decimals": 2,
+      "default": "1.20",
+      "tiers": [
+        {
+          "max_val": 0.70,
+          "label": "Dwarf Bonsai",
+          "prompt": "compact miniature dwarf bonsai stature, tightly clustered low-profile canopy"
+        },
+        {
+          "max_val": 1.60,
+          "label": "Standard Shrub",
+          "prompt": "balanced medium botanical specimen proportions with well-spaced branches"
+        },
+        {
+          "max_val": 2.60,
+          "label": "Tall Sapling",
+          "prompt": "tall elongated vertical silhouette with sweeping upper boughs"
+        },
+        {
+          "max_val": 3.50,
+          "label": "Colossal Elder Flora",
+          "prompt": "towering massive elder botanical silhouette, heavy thick-limbed canopy"
+        }
+      ]
     },
-    "FRUIT": {
-      "type": "lookup",
-      "default": "none",
-      "options": {
-        "none": "",
-        "pearls": "bearing clusters of luminous opalescent berry pearls beneath the leaves",
-        "geodes": "sprouting split crystalline geode seed-pods along the upper nodes",
-        "bells": "hung with translucent veined seed-bladders"
-      }
+    "LUM": {
+      "type": "polygenic",
+      "linkage_group": "botanical_scale",
+      "min": 0,
+      "max": 100,
+      "decimals": 0,
+      "default": "55",
+      "tiers": [
+        {
+          "max_val": 25,
+          "label": "Dormant Matte",
+          "prompt": "matte natural daylight pigmentation with zero bioluminescence"
+        },
+        {
+          "max_val": 70,
+          "label": "Subtle Vein Glow",
+          "prompt": "soft cyan bioluminescent veins pulsing faintly along leaf edges and blossom tips"
+        },
+        {
+          "max_val": 100,
+          "label": "Radiant Bioluminescence",
+          "prompt": "intense electric turquoise bioluminescent sap glowing brightly through translucent veins and petal cores"
+        }
+      ]
     },
     "MUT": {
       "type": "lookup",
       "default": "none",
       "options": {
         "none": "",
-        "cryo": "encrusted in sharp translucent frost crystals",
-        "pyro": "inlaid with glowing orange magma-mineral fissures along the trunk",
-        "spore": "accented with miniature glowing mushroom caps growing along the bark",
-        "thorn": "armored in curved metallic obsidian thorns",
-        "moss": "draped in sculpted velvety emerald moss cushions"
+        "cryo": "encrusted with sharp geometric frost crystals and rime ice spikes along the stem",
+        "thorns": "armored with curved black obsidian thorns protruding along the main stalk",
+        "amber_sap": "beaded with hardened golden amber resin droplets clinging to the bark",
+        "spores": "adorned with tiered shelf-fungi brackets growing along the lower trunk"
       }
     }
   }

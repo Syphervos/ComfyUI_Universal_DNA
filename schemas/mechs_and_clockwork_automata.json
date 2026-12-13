@@ -1,0 +1,172 @@
+{
+  "schema_name": "Mechs & Clockwork Automata (Polygenic & Linked)",
+  "base_subject": "steampunk clockwork mech automaton construct",
+  "style_prefix": "3D game asset render of a single isolated",
+  "style_suffix": "standing in a balanced neutral A-pose or stable four-legged stance, full-body view from feet to top crest completely visible inside frame with clean margins, solid uniform neutral mid-gray background, crisp metallic, brass, and mineral reflections, even studio lighting, 8k resolution",
+  "negative_prompt": "human pilot visible, open cockpit, fleshy skin, smoke, steam clouds, fire flames, floating sparks, ground plane, floor, rubble, scenery, text, watermark, multiple mechs, cropped, blurry",
+  "epistasis_rules": [
+    {
+      "trigger_locus": "MELTDOWN",
+      "trigger_genotype": "zz",
+      "masks_loci": ["ARMOR", "CORE", "HEAT"],
+      "forced_prompt": "overheated blackened volcanic-obsidian automaton construct split with glowing molten orange magma mineral seams and red-hot riveted iron plates"
+    }
+  ],
+  "loci": {
+    "FRAME": {
+      "type": "codominant",
+      "linkage_group": "mech_chassis",
+      "default": "KD",
+      "alleles": {
+        "KK": "bipedal royal clockwork knight-automaton with humanoid armored torso, articulated greaves, and broad pauldrons",
+        "QQ": "quadruped four-legged spider-tank siege strider with heavy articulated hydraulic legs and an armored central turret hull",
+        "DD": "massive broad-shouldered siege dreadnought hulkbuster mech with a hunched armored carapace and thick pillar-like legs",
+        "SS": "slender agile clockwork recon-scout walker with reverse-jointed bird-like legs and a streamlined chassis",
+        "GG": "hovering gyroscopic arcane sentinel construct built from concentric rotating brass rings around an armored core torso",
+        "KD": "heavy paladin dreadnought-knight mech combining a heroic bipedal knight silhouette with massive hunched siege pauldrons",
+        "KQ": "centaur-like knight-strider automaton featuring a bipedal armored upper torso mounted onto a four-legged quadruped chassis",
+        "KS": "agile clockwork blade-dancer automaton blending a humanoid knight torso with sleek reverse-jointed scout legs",
+        "KG": "celestial gyro-knight automaton featuring concentric rotating brass rings mounted behind an armored bipedal torso",
+        "QD": "colossal four-legged siege-juggernaut strider with heavily armored dreadnought carapace plating and thick piston legs",
+        "QS": "lightweight four-legged spider-scout walker with slender articulated brass legs and a compact sensor hull",
+        "QG": "gyroscopic quadruped sentinel with rotating astrolabe rings mounted above four articulated mechanical legs",
+        "DS": "heavy-torsoed reverse-jointed assault walker combining a thick armored dreadnought hull with agile spring-loaded legs",
+        "DG": "fortress-grade gyroscopic monolith construct combining heavy dreadnought armor blocks with rotating brass stabilizer rings",
+        "SG": "sleek aerial-recon gyro-strider featuring concentric spinning brass rings and slender mechanical landing struts"
+      }
+    },
+    "ARMOR": {
+      "type": "codominant",
+      "linkage_group": "armor_foundry",
+      "default": "BI",
+      "alleles": {
+        "BB": "engraved celestial brass and burnished antique bronze plates with intricate clockwork filigree",
+        "II": "heavy riveted blackened-iron and brushed gunmetal steel foundry plates with thick bolts",
+        "PP": "polished porcelain-white and mirror-bright silvery mithril-titanium royal automaton plating",
+        "OO": "carved jet-black volcanic obsidian plates framed in dark blackened Damascus steel",
+        "CC": "hammered rich burnished copper and warm verdigris-patina bronze boiler plating",
+        "BI": "blackened gunmetal steel armor chassis accented with gleaming celestial brass gears, trim, and filigree",
+        "BP": "royal two-tone porcelain-white and burnished celestial brass ceremonial clockwork armor",
+        "BO": "jet-black volcanic obsidian armor plates encased in intricate golden-brass clockwork frames",
+        "BC": "warm hammered copper and engraved celestial brass mixed-metal clockwork plating",
+        "IP": "contrasting bright silvery titanium-porcelain armor plates bolted over a blackened-iron skeleton",
+        "IO": "brutal blackened-iron and knapped volcanic obsidian heavy siege-grade armor",
+        "IC": "industrial riveted gunmetal steel hull reinforced with hammered copper boiler plates",
+        "PO": "high-contrast white porcelain and jet-black obsidian armor fused along gold kintsugi seams",
+        "PC": "polished porcelain-white automaton shells accented with warm burnished copper trim",
+        "CO": "volcanic black obsidian armor plates edged with hammered copper and verdigris-bronze brackets"
+      }
+    },
+    "CLASS_MASS": {
+      "type": "polygenic",
+      "linkage_group": "mech_chassis",
+      "min": 0.50,
+      "max": 3.00,
+      "decimals": 2,
+      "default": "1.55",
+      "tiers": [
+        {
+          "max_val": 0.90,
+          "label": "Lightweight Recon Scout",
+          "prompt": "sleek compact lightweight recon-automaton proportions with slender limbs and streamlined chassis"
+        },
+        {
+          "max_val": 1.65,
+          "label": "Standard Vanguard Construct",
+          "prompt": "balanced medium vanguard war-automaton proportions with sturdy articulated armor plates"
+        },
+        {
+          "max_val": 2.35,
+          "label": "Heavy Assault Walker",
+          "prompt": "broad heavy-armored assault construct proportions with thick multi-layered plating and oversized pauldrons"
+        },
+        {
+          "max_val": 3.00,
+          "label": "Colossal Siege Dreadnought",
+          "prompt": "massive colossal siege-dreadnought proportions with monumental bolted armor blocks, thick hydraulic legs, and towering bulk"
+        }
+      ]
+    },
+    "HEAD": {
+      "type": "lookup",
+      "linkage_group": "mech_chassis",
+      "default": "cyclops_lens",
+      "options": {
+        "cyclops_lens": "crowned with a single large brass telescopic cyclops-optic lens head unit",
+        "knight_visor": "fitted with a sculpted gothic-metallic knight helm head with a glowing horizontal visor slit",
+        "astrolabe_dome": "topped with a transparent crystal-and-brass dome housing rotating astrolabe sensor rings",
+        "horned_crest": "fitted with an armored minotaur-like metallic head crest bearing swept brass-and-iron horns",
+        "headless_turret": "built with a low-profile recessed armored sensor cowling integrated directly into the upper torso"
+      }
+    },
+    "ARMS": {
+      "type": "lookup",
+      "linkage_group": "mech_chassis",
+      "default": "claw_and_shield",
+      "options": {
+        "articulated_hands": "equipped with two symmetrical five-fingered articulated mechanical gauntlet hands",
+        "claw_and_shield": "armed with a heavy three-pronged hydraulic crushing claw on one arm and an integrated tower-shield plate on the other",
+        "blade_gauntlets": "fitted with twin forearm-mounted serrated metallic executioner glaive-blades",
+        "aether_cannons": "armed with twin heavy brass-and-copper magnetic rail-emitter gauntlets",
+        "utility_clamps": "equipped with heavy industrial foundry tongs, rotary gear-saws, and riveted manipulator clamps"
+      }
+    },
+    "CORE": {
+      "type": "lookup",
+      "linkage_group": "reactor_core",
+      "default": "amber_furnace",
+      "options": {
+        "none": "sealed solid metallic chestplate without an exposed glowing reactor core",
+        "amber_furnace": "powered by a caged chest-mounted furnace core glowing with molten golden-amber sunstone light",
+        "cyan_aether": "centered around an exposed faceted electric-cyan aether-crystal reactor prism",
+        "emerald_alch": "driven by pressurized glass-and-brass cylinders filled with luminous emerald-lime alchemical fluid",
+        "violet_void": "housed with a rotating geometric royal-amethyst arcane power core behind brass ribs"
+      }
+    },
+    "HEAT": {
+      "type": "polygenic",
+      "linkage_group": "reactor_core",
+      "min": 0,
+      "max": 100,
+      "decimals": 0,
+      "default": "55",
+      "tiers": [
+        {
+          "max_val": 25,
+          "label": "Cold Idle Boiler",
+          "prompt": "dormant cold idle mechanical state with unlit vents and natural metallic reflections"
+        },
+        {
+          "max_val": 70,
+          "label": "Steady Operational Output",
+          "prompt": "steady inner reactor luminescence glowing softly through the chest grille, optic lens, and joint seams"
+        },
+        {
+          "max_val": 100,
+          "label": "Overcharged Furnace Surge",
+          "prompt": "hyper-luminous overcharged reactor energy blazing brightly across the chest core, exhaust manifolds, optic visor, and limb conduits"
+        }
+      ]
+    },
+    "JOINTS": {
+      "type": "mendelian",
+      "linkage_group": "armor_foundry",
+      "default": "Gg",
+      "dominant_allele": "G",
+      "dominant_label": "Exposed Clockwork Gears & Pistons",
+      "dominant_prompt": "articulated with intricate exposed interlocking brass gears, copper hydraulic pistons, and coiled springs",
+      "recessive_label": "Sealed Ballistic Joint Gaskets",
+      "recessive_prompt": "articulated with heavy sealed ribbed iron joint housings and armored bellows"
+    },
+    "WEAR": {
+      "type": "mendelian",
+      "linkage_group": "armor_foundry",
+      "default": "Vv",
+      "dominant_allele": "V",
+      "dominant_label": "Battle-Worn Foundry Patina",
+      "dominant_prompt": "battle-worn foundry patina with scorched exhaust vents, oil-stained rivets, and armor scratches",
+      "recessive_label": "Royal Parade Showroom Mint",
+      "recessive_prompt": "immaculate royal armory showroom finish with gleaming polished brass and pristine paintwork"
+    }
+  }
+}

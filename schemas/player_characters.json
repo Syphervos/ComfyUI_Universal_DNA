@@ -1,0 +1,175 @@
+{
+  "schema_name": "Player Characters & Fantasy Races (Polygenic & Linked)",
+  "base_subject": "fantasy RPG player character hero",
+  "style_prefix": "3D game asset render of a single isolated",
+  "style_suffix": "standing in a balanced neutral A-pose, full-body view from head to toe completely visible inside frame with clean margins, solid uniform neutral mid-gray background, crisp skin, fabric, and metallic reflections, even studio lighting, 8k resolution",
+  "negative_prompt": "nude, naked, topless, underwear, bikini, lingerie, weapon in hand, shield, monster, animal, close-up, portrait, cropped feet, cropped head, floor, pedestal, background scenery, text, watermark, multiple characters, blurry",
+  "epistasis_rules": [
+    {
+      "trigger_locus": "CURSE",
+      "trigger_genotype": "zz",
+      "masks_loci": ["SKIN", "CLASS"],
+      "forced_prompt": "corrupted astral-forged hero with dark obsidian-marbled skin, glowing cyan rune scars, and fitted black-and-gold shadow-plate armor"
+    }
+  ],
+  "loci": {
+    "SEX": {
+      "type": "mendelian",
+      "linkage_group": "hero_physique",
+      "default": "Mm",
+      "dominant_allele": "M",
+      "dominant_label": "Male Hero",
+      "dominant_prompt": "adult male fantasy hero with masculine facial structure and broad shoulders",
+      "recessive_label": "Female Heroine",
+      "recessive_prompt": "adult female fantasy heroine with feminine facial structure and fitted tailored silhouette"
+    },
+    "RACE": {
+      "type": "codominant",
+      "linkage_group": "lineage_heritage",
+      "default": "HE",
+      "alleles": {
+        "HH": "pure-blooded human adventurer with grounded realistic facial features and rounded ears",
+        "EE": "high elf with long swept-back pointed ears, angular aristocratic cheekbones, and luminous almond eyes",
+        "DD": "stout mountain dwarf with broad rugged facial features, thick brow ridges, and sturdy heavy-boned frame",
+        "OO": "noble warrior orc with prominent lower jaw tusks, strong brow ridge, and pointed ears",
+        "TT": "horned tiefling-draconic kin with swept-back ridged brow horns, pointed ears, and a slender spaded tail",
+        "HE": "half-elf adventurer blending human warmth with delicately tapered pointed ears and refined features",
+        "HD": "stout human-dwarf hybrid with broad sturdy shoulders, rugged features, and compact muscular build",
+        "HO": "half-orc warrior combining human proportions with a strong jawline, subtle lower tusks, and pointed ears",
+        "HT": "human-tiefling cambion with subtle swept brow horns, pointed ears, and glowing amber eyes",
+        "ED": "elven-dwarf artisan hybrid with medium sturdy build, pointed ears, and noble rugged features",
+        "EO": "elven-orc blade-dancer combining tall athletic orcish musculature with sharp elven cheekbones, pointed ears, and subtle tusks",
+        "ET": "fey-tiefling elf with long pointed ears, swept-back obsidian horns, and luminous slit-pupil eyes",
+        "DO": "iron-blooded dwarf-orc juggernaut with dense broad musculature, heavy brow, and prominent tusks",
+        "DT": "forged-kin dwarf-tiefling with stout heavy build, thick curved ram-like brow horns, and glowing ember eyes",
+        "OT": "abyssal orc-tiefling warlord with swept-back ridged horns, prominent lower tusks, and heavy armored tail"
+      }
+    },
+    "SKIN": {
+      "type": "codominant",
+      "linkage_group": "lineage_heritage",
+      "default": "FO",
+      "alleles": {
+        "FF": "fair porcelain-ivory skin tone with natural warm undertones",
+        "OO": "warm sun-kissed olive and golden-tan skin tone",
+        "EE": "rich deep mahogany-ebony dark skin tone with warm highlights",
+        "AA": "pale moonlit ash-silver and cool alabaster skin tone",
+        "VV": "muted sage-olive and slate-emerald warrior skin tone",
+        "CC": "warm burnished copper-crimson and terracotta skin tone",
+        "FO": "light warm peaches-and-cream sun-kissed complexion",
+        "FE": "rich warm caramel-bronze complexion",
+        "FA": "pale rose-alabaster winter complexion",
+        "FV": "pale misty-jade and ivory complexion",
+        "FC": "warm rosy-copper sun-freckled complexion",
+        "OE": "deep warm chestnut-umber complexion",
+        "OA": "cool taupe-olive complexion",
+        "OV": "earthy bronze-olive skin tone",
+        "OC": "rich burnished russet-bronze complexion",
+        "EA": "deep charcoal-slate complexion with cool silver undertones",
+        "EV": "dark forest-umber and deep olive skin tone",
+        "EC": "deep mahogany-crimson skin tone",
+        "AV": "pale seafoam-slate and silver complexion",
+        "AC": "muted dusty-rose and copper-ash complexion",
+        "VC": "warm russet-olive and terracotta skin tone"
+      }
+    },
+    "HAIR": {
+      "type": "lookup",
+      "linkage_group": "lineage_heritage",
+      "default": "braided_dark",
+      "options": {
+        "braided_dark": "wearing intricate warrior braids in jet-black hair with metallic hair-rings",
+        "silver_long": "with long straight cascading silver-white hair tucked behind the ears",
+        "auburn_cropped": "with short windswept copper-auburn hair",
+        "blonde_crown": "wearing golden-blonde hair styled in a practical half-up braided crown",
+        "crimson_tied": "with dark crimson-streaked hair tied back into a high adventurer ponytail",
+        "shaved_crest": "with closely cropped sides and a neatly braided central warrior topknot"
+      }
+    },
+    "HGT": {
+      "type": "polygenic",
+      "linkage_group": "lineage_heritage",
+      "min": 1.15,
+      "max": 2.30,
+      "decimals": 2,
+      "default": "1.75",
+      "tiers": [
+        {
+          "max_val": 1.40,
+          "label": "Compact Dwarven Stature",
+          "prompt": "compact stout dwarven-height proportions with a low center of gravity and sturdy limbs"
+        },
+        {
+          "max_val": 1.72,
+          "label": "Medium Adventurer Height",
+          "prompt": "balanced medium human-scale adventurer proportions"
+        },
+        {
+          "max_val": 2.02,
+          "label": "Tall Elven / Heroic Height",
+          "prompt": "tall statuesque heroic proportions with long well-balanced limbs"
+        },
+        {
+          "max_val": 2.30,
+          "label": "Towering Giant-Kin Stature",
+          "prompt": "towering colossal giant-kin proportions with imposing height and long powerful stride"
+        }
+      ]
+    },
+    "BLD": {
+      "type": "polygenic",
+      "linkage_group": "hero_physique",
+      "min": 0.50,
+      "max": 2.50,
+      "decimals": 2,
+      "default": "1.25",
+      "tiers": [
+        {
+          "max_val": 0.85,
+          "label": "Slender Agile Acrobat",
+          "prompt": "slender lean agile rogue physique with trim waist and nimble proportions"
+        },
+        {
+          "max_val": 1.45,
+          "label": "Athletic Balanced Adventurer",
+          "prompt": "athletic toned adventurer physique with natural balanced proportions"
+        },
+        {
+          "max_val": 2.05,
+          "label": "Heavy Muscular Warrior",
+          "prompt": "heavy broad-shouldered warrior musculature with thick arms and strong torso"
+        },
+        {
+          "max_val": 2.50,
+          "label": "Massive Titan Vanguard",
+          "prompt": "massive heavily-muscled titan vanguard physique with broad chest and powerful pillar-like limbs"
+        }
+      ]
+    },
+    "CLASS": {
+      "type": "lookup",
+      "linkage_group": "class_loadout",
+      "default": "ranger_scout",
+      "options": {
+        "paladin_plate": "wearing full articulated silver-and-gold knight plate armor with a layered waist tasset and armored boots",
+        "ranger_scout": "wearing fitted forest-green and dark brown quilted leather ranger tunic, reinforced bracers, utility belt, and tall leather boots",
+        "archmage_robes": "wearing layered midnight-blue and gold embroidered arcane scholar robes with a structured leather corset-belt and tall boots",
+        "shadow_rogue": "wearing sleek fitted matte-black studded leather assassin jerkin, hooded cowl collar, fingerless gloves, and soft-soled boots",
+        "battle_cleric": "wearing heavy crimson-and-brass scale-mail hauberk over a white ceremonial tabard with reinforced greaves",
+        "artificer_tinker": "wearing heavy brown leather blacksmith-artificer apron-coat, brass clockwork shoulder guard, tool bandolier, and sturdy work boots"
+      }
+    },
+    "GEAR": {
+      "type": "lookup",
+      "linkage_group": "class_loadout",
+      "default": "satchel_belt",
+      "options": {
+        "none": "clean uncluttered silhouette without extra pouches or capes",
+        "satchel_belt": "equipped with leather belt pouches, rolled parchment scroll tube, and a corked potion vial on the hip",
+        "shoulder_cape": "draped with an asymmetric clasped wool-and-leather traveler half-cape over one shoulder",
+        "arcane_tome": "wearing a chained miniature spellbook grimoire and glowing crystal focus slung from the belt",
+        "clockwork_pack": "equipped with a compact brass clockwork gear-satchel and copper gauge strapped to the belt"
+      }
+    }
+  }
+}

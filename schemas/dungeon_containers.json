@@ -1,75 +1,132 @@
 {
-  "schema_name": "Dungeon Container Assets",
-  "base_subject": "dungeon container (crate, vase, urn, or sack)",
-  "style_prefix": "photorealistic 3D game asset of a",
-  "style_suffix": "isolated on a solid neutral light-gray background, even studio lighting, no ground, sharp focus, 8k resolution",
-  "negative_prompt": "ground, floor, shadow, blurry, deformed, text, watermark, cropped, low quality, human, person",
+  "schema_name": "Dungeon Container Assets (Polygenic & Linked)",
+  "base_subject": "weathered fantasy dungeon supply container prop",
+  "style_prefix": "3D game asset render of a single isolated",
+  "style_suffix": "standing upright in centered three-quarter view completely visible inside frame with clean margins, solid uniform neutral mid-gray background, even studio lighting, no ground plane, sharp focus, 8k resolution",
+  "negative_prompt": "ground, floor, shadow, blurry, deformed, text, watermark, multiple objects, cropped, low quality, human, person",
   "epistasis_rules": [
     {
-      "trigger_locus": "WRE",
-      "trigger_genotype": "WW",
-      "masks_loci": [
-        "MAT",
-        "SHP"
-      ],
-      "forced_prompt": "heavily eroded ancient relic with crumbling textures and deep cracks"
+      "trigger_locus": "RUIN",
+      "trigger_genotype": "zz",
+      "masks_loci": ["MAT", "MET", "WRE"],
+      "forced_prompt": "heavily eroded ancient dungeon relic container carved from crumbling mossy limestone with deep structural fissures and rusted iron bands"
     }
   ],
   "loci": {
     "SHP": {
       "type": "codominant",
-      "default": "AB",
+      "linkage_group": "container_geometry",
+      "default": "CB",
       "alleles": {
-        "AA": "square wooden crate with sharp 90-degree corners",
-        "BB": "round ceramic urn with smooth curved edges",
-        "AB": "rectangular vessel with rounded corners and flat sides"
-      }
-    },
-    "MAT": {
-      "type": "mendelian",
-      "default": "Dd",
-      "dominant_allele": "D",
-      "dominant_label": "Stone",
-      "dominant_prompt": "cracked grey granite stone",
-      "recessive_label": "Wood",
-      "recessive_prompt": "weathered oak wood planks"
-    },
-    "ACC": {
-      "type": "lookup",
-      "default": "none",
-      "options": {
-        "none": "",
-        "opt_one": "heavy iron chains wrapped around the exterior",
-        "opt_two": "glowing blue runes etched into the surface",
-        "opt_three": "tattered burlap sack covering the top"
-      }
-    },
-    "WRE": {
-      "type": "mendelian",
-      "default": "Ww",
-      "dominant_allele": "W",
-      "dominant_label": "Worn",
-      "dominant_prompt": "chipped edges and moss growth",
-      "recessive_label": "Pristine",
-      "recessive_prompt": "polished surface and clean lines"
-    },
-    "MET": {
-      "type": "codominant",
-      "default": "AB",
-      "alleles": {
-        "AA": "polished bronze metal",
-        "BB": "matte terracotta clay",
-        "AB": "oxidized copper-clay hybrid"
+        "CC": "heavy rectangular dungeon supply crate with sharp 90-degree corners and recessed panel framing",
+        "UU": "tall wide-bellied amphora storage urn with curved tapered walls and a flared collar",
+        "BB": "stout banded dungeon barrel-cask with curved vertical staves and flat top and bottom heads",
+        "CB": "octagonal reinforced dungeon coffer-crate blending flat angled plank sides with a curved barrel-vault lid",
+        "CU": "square-based apothecary storage jar tapering upward into a rounded amphora shoulder and rim",
+        "UB": "wide bulbous storage cask-urn with thick vertical ribbing and a heavy ringed neck"
       }
     },
     "LID": {
       "type": "mendelian",
+      "linkage_group": "container_geometry",
       "default": "Ll",
       "dominant_allele": "L",
-      "dominant_label": "Lidded",
-      "dominant_prompt": "heavy stone lid",
-      "recessive_label": "Open",
-      "recessive_prompt": "open top with visible contents"
+      "dominant_label": "Sealed Heavy Lid",
+      "dominant_prompt": "sealed tight with a heavy fitted lid secured by iron hasps and locking bars",
+      "recessive_label": "Open Top with Loot",
+      "recessive_prompt": "open unsealed top revealing packed burlap sacks, rolled parchment scrolls, and metal ingots inside"
+    },
+    "SIZE": {
+      "type": "polygenic",
+      "linkage_group": "container_geometry",
+      "min": 0.40,
+      "max": 2.50,
+      "decimals": 2,
+      "default": "1.25",
+      "tiers": [
+        {
+          "max_val": 0.85,
+          "label": "Small Ration Box",
+          "prompt": "compact low-profile small dungeon stash container proportions, squat wide stance"
+        },
+        {
+          "max_val": 1.65,
+          "label": "Standard Supply Prop",
+          "prompt": "balanced medium dungeon supply container proportions with sturdy symmetrical geometry"
+        },
+        {
+          "max_val": 2.50,
+          "label": "Massive Siege Cask",
+          "prompt": "massive oversized heavy dungeon cargo container proportions with thick structural beams"
+        }
+      ]
+    },
+    "MAT": {
+      "type": "mendelian",
+      "linkage_group": "surface_materials",
+      "default": "Dd",
+      "dominant_allele": "D",
+      "dominant_label": "Carved Dungeon Granite",
+      "dominant_prompt": "constructed from chiseled dark grey dungeon granite stone blocks with rough-hewn masonry seams",
+      "recessive_label": "Weathered Oak Planks",
+      "recessive_prompt": "constructed from thick rough-sawn weathered oak wood planks with visible grain and knots"
+    },
+    "MET": {
+      "type": "codominant",
+      "linkage_group": "surface_materials",
+      "default": "AB",
+      "alleles": {
+        "AA": "reinforced with heavy riveted bronze corner brackets and strapping bands",
+        "BB": "accented with baked red-terracotta ceramic trim rings and clay seals",
+        "AB": "reinforced with oxidized verdigris-copper strapping over baked terracotta corner caps"
+      }
+    },
+    "WRE": {
+      "type": "mendelian",
+      "linkage_group": "surface_materials",
+      "default": "Ww",
+      "dominant_allele": "W",
+      "dominant_label": "Mossy Dungeon Wear",
+      "dominant_prompt": "weathered by damp dungeon age with chipped edges, deep scratches, and patches of green moss",
+      "recessive_label": "Clean Garrison Stock",
+      "recessive_prompt": "clean intact garrison quartermaster condition with sharp edges and zero moss"
+    },
+    "ACC": {
+      "type": "lookup",
+      "linkage_group": "prop_dressing",
+      "default": "chains",
+      "options": {
+        "none": "clean uncluttered container exterior without extra hardware",
+        "chains": "wrapped in heavy rusted iron chains secured with a forged padlock",
+        "runes": "carved across the front face with glowing electric-blue ward runes",
+        "burlap": "draped across the upper rim with coarse tied burlap cloth and hemp rope",
+        "wax_seals": "stamped with crimson quartermaster wax seals and nailed parchment inventory tags"
+      }
+    },
+    "LOAD": {
+      "type": "polygenic",
+      "linkage_group": "prop_dressing",
+      "min": 0,
+      "max": 100,
+      "decimals": 0,
+      "default": "50",
+      "tiers": [
+        {
+          "max_val": 30,
+          "label": "Light Empty Shell",
+          "prompt": "lightweight hollow construction with thin slats and minimal strapping"
+        },
+        {
+          "max_val": 75,
+          "label": "Standard Cargo Weight",
+          "prompt": "sturdy reinforced cargo construction with solid load-bearing corner braces"
+        },
+        {
+          "max_val": 100,
+          "label": "Heavy Overstuffed Vault Load",
+          "prompt": "bulging heavy-duty vault cargo construction strained against thick double iron bands and bolted cross-beams"
+        }
+      ]
     }
   }
 }

@@ -1,0 +1,156 @@
+{
+  "schema_name": "Hero Trees & Ancient Timber (Polygenic & Linked)",
+  "base_subject": "hero fantasy woodland tree with exposed root system",
+  "style_prefix": "3D game asset render of a single isolated",
+  "style_suffix": "zoomed-out full tree view from exposed buttress roots at bottom to top canopy crown completely visible inside frame with generous margins on all four sides, solid uniform neutral mid-gray background, no ground plane, even studio lighting, 8k resolution",
+  "negative_prompt": "ground plane, grass, soil mound, hill, forest background, sky, bushes, rocks, pot, planter, text, watermark, multiple trees, cropped canopy, cut off roots, blurry",
+  "epistasis_rules": [
+    {
+      "trigger_locus": "BLIGHT",
+      "trigger_genotype": "zz",
+      "masks_loci": ["FOLIAGE", "SEASON", "CANOPY"],
+      "forced_prompt": "petrified charred obsidian-bark deadwood tree inlaid with glowing molten-amber resin seams and crowned with faceted translucent quartz crystal foliage clusters"
+    }
+  ],
+  "loci": {
+    "SPECIES": {
+      "type": "codominant",
+      "linkage_group": "timber_structure",
+      "default": "OW",
+      "alleles": {
+        "OO": "broad spreading ancient oak tree with a thick sturdy trunk and heavy horizontal main boughs",
+        "WW": "graceful weeping willow tree with arched limbs and long cascading curtain-like hanging branches",
+        "PP": "windswept twisted mountain pine tree with asymmetric tiered cloud-pruned foliage pads",
+        "RR": "tall towering cathedral redwood-cedar tree with a straight columnar trunk and tiered conical boughs",
+        "DD": "dramatic gnarled deadwood lightning-struck snag tree with twisted skeletal branches and hollow trunk",
+        "OW": "weeping oak-willow elder tree combining massive thick oak boughs with long draping willow curtain branches",
+        "OP": "gnarled highland pine-oak with a thick furrowed trunk and windswept tiered horizontal branch pads",
+        "OR": "colossal cathedral oak-redwood hybrid with a towering buttressed trunk and wide spreading upper crown",
+        "OD": "ancient hollow-trunked veteran oak with half-living broad boughs and dramatic deadwood stag-horn branches",
+        "WP": "swept weeping mountain-pine combining twisted asymmetric boughs with cascading needle-curtain fronds",
+        "WR": "tall weeping cedar-willow with a towering straight trunk and long drooping evergreen boughs",
+        "WD": "ghostly weeping deadwood snag with sweeping arched skeletal limbs and hanging bark strips",
+        "PR": "alpine giant sequoia-pine with a massive tapering trunk and rugged windswept evergreen tiers",
+        "PD": "twisted alpine bristlecone-snag with spiral bleached deadwood limbs and sparse hardy pine tufts",
+        "RD": "towering lightning-split ancient redwood snag with a massive fluted trunk and jagged crown spires"
+      }
+    },
+    "ROOTS": {
+      "type": "codominant",
+      "linkage_group": "timber_structure",
+      "default": "BF",
+      "alleles": {
+        "BB": "massive flared cathedral plank-buttress roots radiating outward like heavy wooden fins",
+        "FF": "dense tangled web of gnarled fibrous crawling roots gripping downward like talons",
+        "BF": "heavy flared buttress roots splitting into a dense network of gnarled clawed lower tendrils"
+      }
+    },
+    "TWIST": {
+      "type": "mendelian",
+      "linkage_group": "timber_structure",
+      "default": "Tt",
+      "dominant_allele": "T",
+      "dominant_label": "Helical Spiral-Furrowed Bark",
+      "dominant_prompt": "deeply furrowed bark twisting in a dramatic helical spiral up the entire trunk and main limbs",
+      "recessive_label": "Vertical Ridged Timber Bark",
+      "recessive_prompt": "thick rough-textured bark with straight vertical fissures and natural moss-lined crevices"
+    },
+    "AGE_GIRTH": {
+      "type": "polygenic",
+      "linkage_group": "timber_structure",
+      "min": 0.50,
+      "max": 3.50,
+      "decimals": 2,
+      "default": "1.65",
+      "tiers": [
+        {
+          "max_val": 0.90,
+          "label": "Young Woodland Sapling",
+          "prompt": "slender young sapling proportions with a narrow supple trunk and clean upright branches"
+        },
+        {
+          "max_val": 1.80,
+          "label": "Mature Forest Tree",
+          "prompt": "balanced mature woodland tree proportions with sturdy trunk girth and well-proportioned crown"
+        },
+        {
+          "max_val": 2.75,
+          "label": "Ancient Patriarch Tree",
+          "prompt": "thick heavy-girthed ancient patriarch proportions with massive gnarled boughs and broad root flare"
+        },
+        {
+          "max_val": 3.50,
+          "label": "Colossal World-Tree Elder",
+          "prompt": "monumental colossal world-tree proportions with an immense multi-buttressed trunk and towering sprawling canopy"
+        }
+      ]
+    },
+    "FOLIAGE": {
+      "type": "codominant",
+      "linkage_group": "foliage_crown",
+      "default": "BL",
+      "alleles": {
+        "BB": "dense clusters of broad lobed oak and maple-style deciduous leaves",
+        "NN": "layered fans of crisp evergreen pine and cedar needle-clusters",
+        "LL": "delicate elongated willow-lance leaves and feathery fern-like foliage sprays",
+        "BL": "mixed woodland canopy blending broad lobed leaves with slender drooping willow-lance sprays",
+        "BN": "highland mixed-timber canopy combining broad deciduous leaf clusters with evergreen needle fans",
+        "NL": "feathery cypress-and-willow foliage combining soft evergreen sprays with cascading needle fronds"
+      }
+    },
+    "SEASON": {
+      "type": "lookup",
+      "linkage_group": "foliage_crown",
+      "default": "emerald_summer",
+      "options": {
+        "emerald_summer": "rich deep forest-emerald and vibrant sunlit olive-green foliage",
+        "autumn_amber": "fiery autumn foliage blending burnt orange, crimson-russet, and golden-amber leaves",
+        "silver_birch": "pale silvery-sage and frosted seafoam-green highland foliage",
+        "sakura_blossom": "lush pale rose-pink and ivory-white spring blossom clusters woven through the leaves",
+        "midnight_fey": "deep twilight indigo and iridescent teal-violet enchanted woodland foliage"
+      }
+    },
+    "CANOPY": {
+      "type": "polygenic",
+      "linkage_group": "foliage_crown",
+      "min": 0,
+      "max": 100,
+      "decimals": 0,
+      "default": "65",
+      "tiers": [
+        {
+          "max_val": 15,
+          "label": "Bare Winter Skeleton",
+          "prompt": "completely bare leafless winter branch silhouette showcasing intricate fractal twigs and bark structure"
+        },
+        {
+          "max_val": 45,
+          "label": "Sparse Airy Crown",
+          "prompt": "airy windswept sparse foliage clusters leaving major structural limbs clearly visible"
+        },
+        {
+          "max_val": 80,
+          "label": "Balanced Woodland Canopy",
+          "prompt": "healthy full woodland canopy with well-defined layered foliage clumps"
+        },
+        {
+          "max_val": 100,
+          "label": "Lush Overgrown Mega-Crown",
+          "prompt": "ultra-dense lush overgrown mega-canopy packed with thick multi-tiered foliage clouds"
+        }
+      ]
+    },
+    "EPIPHYTE": {
+      "type": "lookup",
+      "linkage_group": "foliage_crown",
+      "default": "none",
+      "options": {
+        "none": "clean bark and branches without hanging vines or fungi",
+        "spanish_moss": "draped with thick curtains of silvery-green hanging moss festoons",
+        "shelf_fungi": "studded along the lower trunk and roots with tiered woody bracket-fungi shelves",
+        "ivy_vines": "wrapped in thick climbing dark-emerald ivy vines spiraling up the trunk",
+        "amber_sap": "beaded along bark crevices with hardened golden-amber resin nodules"
+      }
+    }
+  }
+}

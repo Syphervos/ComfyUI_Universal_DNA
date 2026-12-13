@@ -1,0 +1,162 @@
+{
+  "schema_name": "Familiar Companions & RPG Pets (Polygenic & Linked)",
+  "base_subject": "small fantasy RPG familiar companion creature",
+  "style_prefix": "3D game asset render of a single isolated",
+  "style_suffix": "zoomed-out full-body three-quarter view, standing or perched cleanly with entire creature from head to tail and feet completely visible inside frame with generous margins, solid uniform neutral mid-gray background, even studio lighting, 8k resolution",
+  "negative_prompt": "human, wizard, shoulder, hand, cage, perch stand, ground plane, floor, grass, rocks, background scenery, smoke, floating sparks, text, watermark, multiple creatures, cropped, blurry",
+  "epistasis_rules": [
+    {
+      "trigger_locus": "ASTRAL",
+      "trigger_genotype": "zz",
+      "masks_loci": ["COAT", "BOND"],
+      "forced_prompt": "sculpted jet-black volcanic obsidian familiar inlaid with glowing golden-cyan starlight constellation lines and faceted crystal eyes"
+    }
+  ],
+  "loci": {
+    "FORM": {
+      "type": "codominant",
+      "linkage_group": "familiar_anatomy",
+      "default": "OD",
+      "alleles": {
+        "OO": "compact horned arcane owl familiar with expressive feathered ear-tufts, hooked beak, and folded raptor wings",
+        "DD": "miniature pocket drake familiar with sculpted reptilian snout, folded bat-like wings, and clawed paws",
+        "FF": "agile fey spirit-fox familiar with large pointed ears, slender muzzle, and graceful quadrupedal stance",
+        "CC": "palm-sized clockwork brass-and-copper automaton beetle-owl with articulated gear joints and telescopic lens eyes",
+        "GG": "chunky mossy stone-and-crystal golem-toad familiar with stubby pillar legs and faceted mineral back-plates",
+        "OD": "feathered dragon-owl griffin hatchling combining a horned owl head and feathered wings with a scaled drake body and tail",
+        "OF": "winged owl-fox gryphon kit with large pointed fox ears, feathered raptor wings, and agile feline-vulpes paws",
+        "OC": "clockwork mechanical brass owl automaton with layered copper feather-plates and exposed chest gears",
+        "OG": "carved mossy stone-and-crystal guardian owlet with faceted mineral plumage and glowing rune markings",
+        "DF": "winged fennec-drake familiar blending large pointed fox ears with leathery dragon wings and scaled flanks",
+        "DC": "clockwork brass pocket-dragon automaton constructed from riveted copper plates, gears, and articulated metal wings",
+        "DG": "armored crystal-backed magma-gecko drake with faceted mineral spikes and sturdy stone-scaled legs",
+        "FC": "clockwork brass-and-iron mechanical fox cub with articulated gear limbs and glowing optical visor",
+        "FG": "moss-draped forest-spirit stone fox cub with sprouting crystal ear-tips and carved granite paws",
+        "CG": "walking clockwork-and-granite arcane terrarium construct with brass gear legs supporting a crystal-studded stone shell"
+      }
+    },
+    "COAT": {
+      "type": "codominant",
+      "linkage_group": "coat_affinity",
+      "default": "SA",
+      "alleles": {
+        "SS": "iridescent midnight-indigo and starlight-silver plumage and fur",
+        "AA": "warm burnished copper-amber and autumn-gold coloration",
+        "EE": "lush forest-emerald and mossy-jade natural woodland tones",
+        "PP": "pale frost-white pearl and cool ice-blue winter coat",
+        "BB": "engraved antique celestial brass and dark patina bronze metallic finish",
+        "SA": "midnight-indigo coat marbled with gleaming burnished copper-gold highlights",
+        "SE": "deep twilight-teal and emerald-jade iridescent coloration",
+        "SP": "silvery frost-white and midnight-slate two-tone winter markings",
+        "SB": "dark midnight-blue armored plates framed in engraved celestial brass filigree",
+        "AE": "warm autumn-copper and forest-emerald woodland mottled coloration",
+        "AP": "cream-pearl and warm golden-champagne coat with soft amber points",
+        "AB": "burnished copper-amber scales and fur accented with gleaming brass trim",
+        "EP": "pale seafoam-jade and frost-white enchanted forest coloration",
+        "EB": "mossy emerald-jade stone and foliage framed in riveted antique bronze",
+        "PB": "pearl-white porcelain and brushed celestial brass royal automaton finish"
+      }
+    },
+    "SIZE": {
+      "type": "polygenic",
+      "linkage_group": "familiar_anatomy",
+      "min": 0.20,
+      "max": 1.20,
+      "decimals": 2,
+      "default": "0.55",
+      "tiers": [
+        {
+          "max_val": 0.40,
+          "label": "Tiny Teacup Pocket-Sprite",
+          "prompt": "tiny compact pocket-sized critter proportions with oversized expressive head and stubby cute limbs"
+        },
+        {
+          "max_val": 0.70,
+          "label": "Shoulder-Perched Familiar",
+          "prompt": "balanced agile shoulder-pet proportions with alert posture and crisp anatomical detail"
+        },
+        {
+          "max_val": 0.95,
+          "label": "Sturdy Companion Critter",
+          "prompt": "sturdy cat-sized companion beast proportions with strong limbs and well-defined armor or plumage"
+        },
+        {
+          "max_val": 1.20,
+          "label": "Large Hound-Sized Guardian Pet",
+          "prompt": "large muscular hound-sized guardian familiar proportions with heavy paws and imposing crest"
+        }
+      ]
+    },
+    "CREST": {
+      "type": "lookup",
+      "linkage_group": "familiar_anatomy",
+      "default": "crystal_horns",
+      "options": {
+        "none": "clean natural crown without extra horns or antennae",
+        "crystal_horns": "crowned with twin miniature faceted glowing crystal horns",
+        "feather_plumes": "accented with swept-back elongated royal crest plumes",
+        "brass_antennae": "fitted with delicate coiled copper-and-brass clockwork antennae",
+        "leaf_sprouts": "sprouting small vibrant woodland leaf-fronds and tiny moss buds from the brow"
+      }
+    },
+    "TAIL": {
+      "type": "lookup",
+      "linkage_group": "familiar_anatomy",
+      "default": "plumed_brush",
+      "options": {
+        "plumed_brush": "with a lush oversized fluffy tail tipped with contrasting markings",
+        "spaded_drake": "with a long agile scaled tail ending in a miniature diamond-shaped spade",
+        "fan_feathers": "with a broad symmetrical fan of layered raptor tail feathers",
+        "clockwork_key": "with a winding brass clockwork key-finial or articulated metal tail",
+        "crystal_club": "with a sturdy tail tipped by a cluster of glowing mineral crystals"
+      }
+    },
+    "BOND": {
+      "type": "polygenic",
+      "linkage_group": "coat_affinity",
+      "min": 0,
+      "max": 100,
+      "decimals": 0,
+      "default": "50",
+      "tiers": [
+        {
+          "max_val": 25,
+          "label": "Natural Woodland Critter",
+          "prompt": "natural unlit coat, feathers, and eyes with zero glowing magical markings"
+        },
+        {
+          "max_val": 70,
+          "label": "Attuned Arcane Familiar",
+          "prompt": "soft glowing cyan-gold arcane markings etched subtly along the brow, wings, and tail tip"
+        },
+        {
+          "max_val": 100,
+          "label": "Overcharged Astral Companion",
+          "prompt": "hyper-luminous overcharged arcane energy pulsing brightly through the eyes, crest crystals, and glowing rune patterns across the body"
+        }
+      ]
+    },
+    "ACC": {
+      "type": "lookup",
+      "linkage_group": "companion_gear",
+      "default": "rune_collar",
+      "options": {
+        "none": "wild untamed familiar without collars, straps, or accessories",
+        "rune_collar": "wearing a miniature stitched leather collar fitted with a glowing arcane rune-medallion",
+        "alchemist_satchel": "wearing a tiny strapped leather courier harness with a miniature corked potion vial",
+        "brass_goggles": "wearing miniature antique brass aviator-tinker goggles perched on its forehead",
+        "royal_scarf": "draped around the neck with a short embroidered crimson-and-gold adventurer neckerchief"
+      }
+    },
+    "EYE": {
+      "type": "mendelian",
+      "linkage_group": "companion_gear",
+      "default": "Gg",
+      "dominant_allele": "G",
+      "dominant_label": "Luminous Arcane Eyes",
+      "dominant_prompt": "large expressive luminous golden-cyan arcane eyes with crisp catchlights",
+      "recessive_label": "Deep Obsidian Jewel Eyes",
+      "recessive_prompt": "glossy deep obsidian-black jewel-like eyes with bright natural reflections"
+    }
+  }
+}

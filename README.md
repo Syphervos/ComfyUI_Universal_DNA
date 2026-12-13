@@ -1,46 +1,61 @@
 # ComfyUI Universal DNA (`ComfyUI_Universal_DNA`)
 
-Procedural genetics, Mendelian/Codominant trait breeding, AI schema generation, and Image-to-DNA reverse-engineering nodes for ComfyUI—built for deterministic RPG asset generation and 3D meshing (TRELLIS.2).
+**Deterministic Genetics, Cross-Breeding, 3D Asset Framing, and Playable Card Forge for ComfyUI.**
 
-Buy me a coffee [![Support SypherVos on Ko-fi](https://ko-fi.com/syphervos)](https://ko-fi.com/syphervos)
+Instead of relying on random prompt roulette, **ComfyUI-ProceduralDNA** models real biological inheritance—**Mendelian dominance**, **Codominant hybrid blending**, **Polygenic continuous sliders**, **Chromosomal Linkage Groups**, and **Recessive Epistasis mutations**—so every generated creature, weapon, relic, or plant has a reproducible genetic string (`active_dna`) that drives both its visual appearance and its playable game stats.
 
-## Included Nodes
-* **Universal DNA Sequence Decoder:** Turns `LOCUS:ALLELE` strings into deterministic prompts and locked seeds (`3D Asset (TRELLIS)` and `Scene / Art Mode`).
-<img width="971" height="412" alt="Universal decoder" src="https://github.com/user-attachments/assets/33a7bac2-ce4c-455e-b071-8656282fbeb8" />
+[![Support SypherVos on Ko-fi](https://ko-fi.com)](https://ko-fi.com)
 
+## 🧩 Included Custom Nodes
 
-* **Universal DNA Sequence Breeder:** Cross-breeds two parent DNA strings using Punnett-square inheritance, codominant hybrid blending, mutation rates, and recessive epistasis overrides.
-<img width="814" height="264" alt="breeder" src="https://github.com/user-attachments/assets/f0bc545f-aee5-497c-9570-e4ded06e5268" />
+### 1. **Universal DNA Sequence Decoder**
+Decodes structured DNA strings (e.g., `TYPE:SD|MAT:OC|GUARD:dragon_fangs`) into deterministic prompts and locked seeds.
+* **Inputs:** `schema_file`, `render_mode` (`Scene / Art Mode` or `3D Asset (TRELLIS)`), `random_sequence`, `random_seed`, `dna_sequence`, `override_subject`, and optional `schema_override`.
+* **Outputs:** `positive_prompt`, `negative_prompt`, `genetic_seed`, `decoded_summary`, `active_dna`.
 
+### 2. **DNA Schema Builder**
+Architects complete, validated genetic `.json` schemas from a plain-English theme description via a local LLM.
+* **Inputs:** `schema_filename`, `theme_description`, `num_loci` (`3–10`), `asset_framing`, `api_url`, `model_name`, `temperature`, `seed`.
+* **Outputs:** `saved_schema_file` (wires into `schema_override`), `starter_dna`, `generated_json_preview`.
 
-* **Universal DNA Schema Builder:** Uses a local LLM (LM Studio / OpenAI-compatible API) to invent new `.json` genetic schemas from plain English.
-<img width="594" height="528" alt="builder" src="https://github.com/user-attachments/assets/9a4d62f2-de6a-4f25-80ff-9ce4d9eaf446" />
+### 3. **Universal DNA Sequence Breeder**
+Cross-breeds `parent_a_dna` and `parent_b_dna` using Mendelian inheritance, chromosomal linkage groups, polygenic blending, and mutation rolls.
+* **Inputs:** `schema_file`, `parent_a_dna`, `parent_b_dna`, `mutation_rate`, `crossover_bias`, `breeding_seed`, `respect_locks` (`!`), and optional `schema_override`.
+* **Outputs:** `offspring_dna`, `lineage_report`.
 
+### 4. **Image to DNA Genome Allocator**
+Analyzes an input image using a vision-capable local LLM and maps its visual traits to the closest alleles in your selected schema.
+* **Inputs:** `image`, `schema_file`, `api_url`, `model_name`, `lock_detected_traits`, and optional `schema_override`.
+* **Outputs:** `allocated_dna`, `analysis_notes`.
 
-* **Image to DNA Genome Allocator:** Scans any input image (with optional Florence-2 captioning), auto-detects the matching schema, and outputs a breedable DNA string.
-<img width="884" height="597" alt="allocator" src="https://github.com/user-attachments/assets/c87f11ca-1c86-4b5c-b1b6-ed8dfd2008e6" />
+### 5. **DNA Card Forger**
+Renders print-ready 750×1050 trading cards, tabletop RPG codex cards, and 300 DPI 3×3 print sheets directly from your artwork and `active_dna`.
+* **Inputs:** `artwork_image`, `schema_file`, `active_dna`, `card_template` (`Arcane TCG Card`, `Tabletop Codex Card`, `Collector Lore Plaque`), `rules_display` (`Playable Game Rules` or `Genetic Trait Readout`), `affinity_theme`, `card_title` (`AUTO`), `card_subtitle`, `custom_lore` (`AUTO`), `show_dna_footer`, `print_page_format` (`A4` or `US Letter`).
+* **Outputs:** `single_card`, `print_sheet_3x3`, `card_stats_summary`.
 
-* Sample images
-<img width="256" height="256" alt="ComfyUI_00517_" src="https://github.com/user-attachments/assets/889e0b89-c8c8-4dbd-965e-fc3c642c6c2b" />
-<img width="256" height="256" alt="ComfyUI_00510_" src="https://github.com/user-attachments/assets/6d44e72d-7d60-4fcf-904d-6eb05e9a073c" />
-<img width="192" height="366" alt="ComfyUI_00562_" src="https://github.com/user-attachments/assets/32909331-98ab-48af-b28a-741318d82ab5" />
-<img width="256" height="256" alt="ComfyUI_00466_" src="https://github.com/user-attachments/assets/6be6b32b-10ed-45cd-af15-9cfd7d5899cc" />
-<img width="192" height="366" alt="ComfyUI_00572_" src="https://github.com/user-attachments/assets/93d0ad93-0f34-4857-9d63-4470091273ce" />
-<img width="256" height="256" alt="ComfyUI_00521_" src="https://github.com/user-attachments/assets/1a0fe46b-4715-4b88-8285-2163ecf22ff5" />
-<img width="256" height="256" alt="ComfyUI_00480_" src="https://github.com/user-attachments/assets/8c1697dc-df07-42b2-a6d9-a49da3682dc5" />
-<img width="256" height="256" alt="ComfyUI_00390_" src="https://github.com/user-attachments/assets/6093951e-fc13-4003-8a39-7a8f1f3d8fda" />
-<img width="192" height="366" alt="ComfyUI_00576_" src="https://github.com/user-attachments/assets/c54a8cb1-015e-48d7-9a4c-3b3ff6bc564f" />
-<img width="256" height="256" alt="ComfyUI_00593_" src="https://github.com/user-attachments/assets/6e990419-b572-4b03-95df-73aa6904ed21" />
-<img width="256" height="256" alt="ComfyUI_00417_" src="https://github.com/user-attachments/assets/01b728c0-171c-4de9-ac0f-ca711d398e0f" />
-<img width="256" height="256" alt="ComfyUI_00465_" src="https://github.com/user-attachments/assets/098afd40-c46c-4564-b3b7-e0830aac0479" />
-<img width="256" height="256" alt="ComfyUI_00484_" src="https://github.com/user-attachments/assets/15cc2371-526b-48a5-881d-3ad94c02938f" />
-<img width="256" height="256" alt="ComfyUI_00491_" src="https://github.com/user-attachments/assets/491a6f59-a78e-49c0-8c1f-07c44d9d8ebd" />
+---
 
+## 🧬 DNA Syntax Quick Reference
 
+## 🚀 Quick Start Workflow
 
-* Sample workflow included
+1. **Select or Create a Schema:** Choose an existing `.json` file in `schemas/` via **Universal DNA Sequence Decoder**, or generate a new one with **DNA Schema Builder** and wire `saved_schema_file` → `schema_override`.
+2. **Generate a Specimen:** Leave `random_sequence` **ON** and queue a prompt to produce an asset along with its `active_dna` and locked `genetic_seed`.
+3. **Breed Offspring:** Wire two specimens' `active_dna` outputs into **Universal DNA Sequence Breeder**, then wire `offspring_dna` back into the Decoder (with `random_sequence` **OFF**) to visualize the child.
+4. **Forge Playable Cards:** Connect your generated image and `active_dna` to **DNA Card Forger** with `card_title` and `custom_lore` set to `AUTO` to generate individual cards and a 300 DPI 3×3 printable sheet.
+
+---
+
+## 📄 License
+MIT License — free for personal and commercial game development, tabletop publishing, and procedural asset pipelines.
+
+* **Standard Locus:** `LOCUS:ALLELE` (e.g., `WNG:AB|SHL:Dd|SCALE:1.25|MUT:plasma_vents`)
+* **Gene Lock (`!`):** Appending `!` (e.g., `CORE:amethyst_geode!`) forces the Breeder to pass that exact trait to offspring unchanged.
+* **Custom Trait Override (`~`):** Prefixing with `~` (e.g., `HORN:~"twin spiraled obsidian horns"`) injects a custom visual override directly into the prompt and card readout.
+
+---
 
 ## Installation
 1. Clone into your `ComfyUI/custom_nodes/` folder:
    ```bash
-   git clone https://github.com/Syphervos/ComfyUI_Universal_DNA.git
+   git clone https://github.com

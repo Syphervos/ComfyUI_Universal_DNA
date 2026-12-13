@@ -1,0 +1,184 @@
+{
+  "schema_name": "Arcane & Sovereign Shields (Polygenic & Linked)",
+  "base_subject": "ornate fantasy battle shield artifact",
+  "style_prefix": "3D game asset render of a single isolated",
+  "style_suffix": "floating upright in clean front-three-quarter studio view showing the entire front face and beveled rim completely visible inside frame with clean margins, solid uniform neutral mid-gray background, crisp metallic and mineral reflections, even studio lighting, 8k resolution",
+  "negative_prompt": "mannequin, human body, arm, hand, holding, wearing, character, armor chestplate, helmet, sword, stand, rack, ground, background scenery, text, watermark, multiple shields, cropped, blurry",
+  "epistasis_rules": [
+    {
+      "trigger_locus": "RELIC",
+      "trigger_genotype": "rr",
+      "masks_loci": ["MAT", "WARD", "CHARGE"],
+      "forced_prompt": "ancient weathered dragon-bone and tarnished celestial gold relic shield carved with glowing eldritch runes"
+    }
+  ],
+  "loci": {
+    "SHAPE": {
+      "type": "codominant",
+      "linkage_group": "shield_geometry",
+      "default": "KT",
+      "alleles": {
+        "KK": "classic elongated medieval heater-kite shield with a curved top edge tapering to a sharp lower point",
+        "RR": "broad circular Viking-royal round shield built from radial reinforced panels",
+        "TT": "massive rectangular vaulted Roman-gothic tower pavise shield with deep vertical curvature",
+        "WW": "sweeping scalloped bat-wing dragon shield with notched upper horns and pointed lower fins",
+        "BB": "compact domed parrying buckler shield with concentric stepped defense rings",
+        "KT": "heavy broad-shouldered tower-kite bulwark shield combining a tall vaulted face with a pointed lower tip",
+        "KR": "teardrop-ovoid heater-round shield blending curved upper shoulders with a tapered lower guard",
+        "KW": "notched gothic kite shield with swept-wing upper corners and a sharp lower blade tip",
+        "KB": "reinforced heater-buckler shield featuring a prominent raised circular parrying dome at its center",
+        "RT": "tall pill-shaped oval tower shield with rounded upper and lower arches and vertical reinforcement ribs",
+        "RW": "circular sun-wing shield framed by notched scalloped dragon-fin edge projections",
+        "RB": "layered concentric-ring round buckler shield with stepped defensive plates",
+        "TW": "fortress-grade winged tower bulwark flanked by flaring scalloped defensive side-fins",
+        "TB": "vaulted rectangular tower shield centered around a massive domed circular parrying buckler",
+        "WB": "spiked winged parrying buckler with swept-back dragon-fin flanges"
+      }
+    },
+    "MAT": {
+      "type": "codominant",
+      "linkage_group": "shield_metallurgy",
+      "default": "DO",
+      "alleles": {
+        "DD": "overlapping sculpted crimson-and-charcoal dragonscale plates with natural keratin ridges",
+        "MM": "mirror-bright silvery mithril-titanium plate with delicate elven fluting",
+        "BB": "engraved celestial brass and antique bronze clockwork plating with precision rivets",
+        "OO": "knapped jet-black volcanic obsidian and blackened Damascus steel plates",
+        "II": "carved fossilized dragon-bone ivory plates bound with heavy dark leather straps",
+        "DO": "blackened Damascus steel shield face layered with overlapping volcanic obsidian dragonscales",
+        "DM": "silvery mithril-titanium frame inlaid with sculpted crimson-and-obsidian dragonscale panels",
+        "DB": "ornate celestial brass filigree framing overlapping dark dragonscale plates",
+        "DI": "carved dragon-bone ivory shield reinforced with dark overlapping dragonscale lames",
+        "MO": "contrasting bright silvery mithril trim edging jet-black volcanic obsidian plate",
+        "MB": "two-tone silvery mithril and burnished celestial gold-brass royal ceremonial plate",
+        "MI": "bright mithril-silver shield inlaid with scrimshaw-carved bone-ivory relief panels",
+        "BO": "jet-black volcanic obsidian shield framed in intricate golden-brass clockwork filigree",
+        "BI": "scrimshaw-carved bone-ivory plates riveted into an antique celestial bronze frame",
+        "OI": "alternating blackened Damascus steel and pale carved bone-ivory segmented panels"
+      }
+    },
+    "BOSS": {
+      "type": "lookup",
+      "linkage_group": "shield_geometry",
+      "default": "spiked_umbo",
+      "options": {
+        "flat": "flush smooth central shield face without a raised umbo boss",
+        "domed_umbo": "fitted with a heavy riveted hemispherical steel center umbo boss",
+        "spiked_umbo": "armed at the center with a sharp faceted armor-piercing umbo spike",
+        "sun_medallion": "centered around an ornate radiating celestial sunburst boss",
+        "lion_shield_boss": "sculpted with a high-relief roaring metallic lion-head center boss"
+      }
+    },
+    "RIM": {
+      "type": "lookup",
+      "linkage_group": "shield_geometry",
+      "default": "riveted_band",
+      "options": {
+        "beveled": "clean razor-beveled metallic outer edge",
+        "riveted_band": "bordered by a thick riveted forged-iron perimeter rim band",
+        "serrated_blades": "armed along the outer perimeter with sharp outward-facing sword-breaker blade teeth",
+        "rope_border": "framed by a heavy twisted metallic cable-rope outer border",
+        "gilded_scroll": "encircled by an ornate raised golden acanthus-scrollwork rim"
+      }
+    },
+    "SCALE": {
+      "type": "polygenic",
+      "linkage_group": "shield_geometry",
+      "min": 0.40,
+      "max": 2.50,
+      "decimals": 2,
+      "default": "1.30",
+      "tiers": [
+        {
+          "max_val": 0.80,
+          "label": "Agile Parrying Buckler",
+          "prompt": "compact lightweight duelist buckler proportions with agile tight silhouette"
+        },
+        {
+          "max_val": 1.45,
+          "label": "Standard Knight Heater",
+          "prompt": "balanced medium knightly heater-shield proportions with sturdy defensive geometry"
+        },
+        {
+          "max_val": 2.00,
+          "label": "Heavy Vanguard Bulwark",
+          "prompt": "broad heavy vanguard war-shield proportions with thick reinforced plates"
+        },
+        {
+          "max_val": 2.50,
+          "label": "Colossal Phalanx Tower",
+          "prompt": "massive towering full-body phalanx bulwark proportions with monumental thick armor framing"
+        }
+      ]
+    },
+    "CREST": {
+      "type": "lookup",
+      "linkage_group": "heraldic_ward",
+      "default": "dragon_emblem",
+      "options": {
+        "none": "clean geometric paneled face without heraldic animal emblems",
+        "dragon_emblem": "embossed with a high-relief roaring winged dragon heraldic crest",
+        "griffin_wings": "flanked by sweeping sculpted griffin-wing relief engravings",
+        "horned_skull": "mounted with a sculpted gothic horned-skull heraldic relief",
+        "sacred_tree": "inlaid with an intricate branching world-tree heraldic relief"
+      }
+    },
+    "WARD": {
+      "type": "lookup",
+      "linkage_group": "heraldic_ward",
+      "default": "cyan_runes",
+      "options": {
+        "none": "unenchanted masterwork physical metallurgy",
+        "cyan_runes": "etched with glowing electric-cyan protective ward runes along the face",
+        "amber_core": "set with a luminous faceted golden-amber sunstone barrier crystal",
+        "violet_sigil": "inlaid with glowing royal-amethyst arcane sigil geometry",
+        "frost_crystals": "encrusted along the upper rim with sharp translucent frost-crystal spurs"
+      }
+    },
+    "CHARGE": {
+      "type": "polygenic",
+      "linkage_group": "heraldic_ward",
+      "min": 0,
+      "max": 100,
+      "decimals": 0,
+      "default": "50",
+      "tiers": [
+        {
+          "max_val": 25,
+          "label": "Dormant Steel",
+          "prompt": "dormant unlit surface with natural metallic reflections and zero glowing energy"
+        },
+        {
+          "max_val": 70,
+          "label": "Active Aegis Ward",
+          "prompt": "steady inner ward luminescence casting soft colored reflections across the embossed crest"
+        },
+        {
+          "max_val": 100,
+          "label": "Overcharged Bastion Barrier",
+          "prompt": "hyper-luminous overcharged barrier energy glowing intensely through every etched rune, rivet seam, and crystal inlay"
+        }
+      ]
+    },
+    "TRIM": {
+      "type": "mendelian",
+      "linkage_group": "shield_metallurgy",
+      "default": "Gg",
+      "dominant_allele": "G",
+      "dominant_label": "Gilded Filigree & Rivets",
+      "dominant_prompt": "accented with raised gilded filigree trim and precision-spaced brass rivets",
+      "recessive_label": "Darkened Forged Grooves",
+      "recessive_prompt": "detailed with chiseled darkened steel fullers and raw forged bevels"
+    },
+    "WEAR": {
+      "type": "mendelian",
+      "linkage_group": "shield_metallurgy",
+      "default": "Pp",
+      "dominant_allele": "P",
+      "dominant_label": "Royal Armory Polish",
+      "dominant_prompt": "immaculate royal armory polish with crisp metallic reflections",
+      "recessive_label": "Battle-Scarred Veteran Shield",
+      "recessive_prompt": "battle-scarred veteran shield showing deep sword-gouges, arrow dents, and weathered patina"
+    }
+  }
+}

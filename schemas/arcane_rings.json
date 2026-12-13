@@ -1,5 +1,5 @@
 {
-  "schema_name": "Arcane & Sovereign Rings",
+  "schema_name": "Arcane & Sovereign Rings (Polygenic & Linked)",
   "base_subject": "ornate fantasy ring jewelry artifact",
   "style_prefix": "3D game asset render of a single isolated",
   "style_suffix": "three-quarter studio macro view showing both the sculpted bezel crown and full circular band completely visible inside frame with clean margins, solid uniform neutral mid-gray background, crisp metallic and gemstone reflections, even studio lighting, 8k resolution",
@@ -8,13 +8,14 @@
     {
       "trigger_locus": "CURSE",
       "trigger_genotype": "cc",
-      "masks_loci": ["METAL", "STONE"],
-      "forced_prompt": "corroded blackened meteoric-iron ring forged from intertwined barbed thorns and pulsing with glowing blood-crimson cracks"
+      "masks_loci": ["METAL", "STONE", "LUSTER"],
+      "forced_prompt": "corroded blackened meteoric-iron ring forged from intertwined barbed thorns and inlaid with glowing blood-crimson mineral cracks"
     }
   ],
   "loci": {
     "BAND": {
       "type": "codominant",
+      "linkage_group": "band_architecture",
       "default": "SW",
       "alleles": {
         "SS": "heavy broad royal signet ring with a flat-topped octagonal seal bezel and thick tapered shoulders",
@@ -36,6 +37,7 @@
     },
     "METAL": {
       "type": "codominant",
+      "linkage_group": "metallurgy",
       "default": "GO",
       "alleles": {
         "GG": "burnished 24-karat celestial gold with mirror-polished bevels and warm luster",
@@ -57,6 +59,7 @@
     },
     "STONE": {
       "type": "lookup",
+      "linkage_group": "gem_setting",
       "default": "sapphire_cut",
       "options": {
         "none": "solid sculpted metallic signet face without inset gemstones",
@@ -68,8 +71,64 @@
         "amber_sun": "set with a translucent golden-amber cabochon trapping geometric metallic inclusions"
       }
     },
+    "GAUGE": {
+      "type": "polygenic",
+      "linkage_group": "gem_setting",
+      "min": 0.50,
+      "max": 2.50,
+      "decimals": 2,
+      "default": "1.25",
+      "tiers": [
+        {
+          "max_val": 0.85,
+          "label": "Delicate Elven Band",
+          "prompt": "slender delicate narrow-gauge ring band with refined jewelry-grade proportions"
+        },
+        {
+          "max_val": 1.45,
+          "label": "Standard Sovereign Ring",
+          "prompt": "balanced classic sovereign ring proportions with well-defined bezel height"
+        },
+        {
+          "max_val": 2.05,
+          "label": "Heavy Guild Signet",
+          "prompt": "thick heavy-gauge guild ring with broad tapered shoulders and bold setting"
+        },
+        {
+          "max_val": 2.50,
+          "label": "Massive Titan Knuckle-Ring",
+          "prompt": "massive extra-wide heavy armored knuckle-ring proportions with thick monumentally sculpted bezel"
+        }
+      ]
+    },
+    "LUSTER": {
+      "type": "polygenic",
+      "linkage_group": "gem_setting",
+      "min": 0,
+      "max": 100,
+      "decimals": 0,
+      "default": "55",
+      "tiers": [
+        {
+          "max_val": 25,
+          "label": "Natural Mineral Refraction",
+          "prompt": "natural unlit mineral crystal refraction with crisp optical facets and zero glowing emission"
+        },
+        {
+          "max_val": 70,
+          "label": "Subtle Inner Gleam",
+          "prompt": "soft internal gemstone luminescence casting delicate colored reflections across the bezel prongs"
+        },
+        {
+          "max_val": 100,
+          "label": "Radiant Starlight Fire",
+          "prompt": "hyper-luminous radiant gemstone heart glowing intensely with internal starlight dispersion and bright rune light"
+        }
+      ]
+    },
     "SHLDR": {
       "type": "lookup",
+      "linkage_group": "band_architecture",
       "default": "scrollwork",
       "options": {
         "clean": "sleek beveled shoulders with crisp architectural facets",
@@ -81,6 +140,7 @@
     },
     "RUNE": {
       "type": "mendelian",
+      "linkage_group": "metallurgy",
       "default": "Rr",
       "dominant_allele": "R",
       "dominant_label": "Luminous Inscribed Band Runes",
@@ -90,6 +150,7 @@
     },
     "HALO": {
       "type": "lookup",
+      "linkage_group": "band_architecture",
       "default": "none",
       "options": {
         "none": "",
@@ -100,6 +161,7 @@
     },
     "FINISH": {
       "type": "mendelian",
+      "linkage_group": "metallurgy",
       "default": "Pp",
       "dominant_allele": "P",
       "dominant_label": "High-Jewelry Mirror Polish",

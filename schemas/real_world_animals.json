@@ -1,6 +1,6 @@
 {
-  "schema_name": "Real-World Wildlife & Hybrid Fauna",
-  "base_subject": "real-world wild animal quadruped specimen",
+  "schema_name": "Real-World Wildlife & Hybrid Fauna (Polygenic & Linked)",
+  "base_subject": "real-world wild animal specimen",
   "style_prefix": "National Geographic wildlife photograph of a",
   "style_suffix": "natural wilderness habitat, crisp fur and scale detail, natural sunlight, shallow depth of field, 8k resolution",
   "negative_prompt": "fantasy, glowing, neon, cybernetic, alien, cartoon, anime, CGI, plastic, blurry, deformed limbs, extra legs, two heads, text, watermark, cropped",
@@ -8,19 +8,20 @@
     {
       "trigger_locus": "ALB",
       "trigger_genotype": "aa",
-      "masks_loci": ["COAT", "MARK"],
+      "masks_loci": ["COAT", "MARK", "MATURITY"],
       "forced_prompt": "true genetic leucistic snow-white fur and scales with pale pink nose and ice-blue eyes"
     },
     {
       "trigger_locus": "MEL",
       "trigger_genotype": "mm",
-      "masks_loci": ["COAT", "MARK"],
+      "masks_loci": ["COAT", "MARK", "MATURITY"],
       "forced_prompt": "true melanistic jet-black glossy coat with subtle ghost markings visible in direct light"
     }
   ],
   "loci": {
     "CLADE": {
       "type": "codominant",
+      "linkage_group": "anatomy_morphology",
       "default": "FF",
       "alleles": {
         "FF": "muscular African lion big cat with broad feline skull and heavy paws",
@@ -46,17 +47,39 @@
         "DR": "armored scale-hide stag with slender ungulate legs and plated reptilian skin"
       }
     },
-    "BUILD": {
-      "type": "mendelian",
-      "default": "Hh",
-      "dominant_allele": "H",
-      "dominant_label": "Heavy Apex Build",
-      "dominant_prompt": "heavy muscular apex-predator build with thick neck and powerful limbs",
-      "recessive_label": "Lean Agile Build",
-      "recessive_prompt": "lean, lithe, and agile runner build with streamlined proportions"
+    "MASS": {
+      "type": "polygenic",
+      "linkage_group": "anatomy_morphology",
+      "min": 0.50,
+      "max": 2.50,
+      "decimals": 2,
+      "default": "1.30",
+      "tiers": [
+        {
+          "max_val": 0.85,
+          "label": "Lean Cursorial Runner",
+          "prompt": "lean, lithe, and agile runner build with slender limbs and streamlined proportions"
+        },
+        {
+          "max_val": 1.45,
+          "label": "Balanced Wild Specimen",
+          "prompt": "well-proportioned athletic wild animal physique with natural musculature"
+        },
+        {
+          "max_val": 2.05,
+          "label": "Heavy Apex Predator",
+          "prompt": "heavy muscular apex-predator build with thick neck, broad chest, and powerful limbs"
+        },
+        {
+          "max_val": 2.50,
+          "label": "Colossal Megafauna Titan",
+          "prompt": "massive colossal megafauna proportions with thick pillar-like limbs, heavy bone structure, and towering bulk"
+        }
+      ]
     },
     "COAT": {
       "type": "codominant",
+      "linkage_group": "pelage_genetics",
       "default": "TT",
       "alleles": {
         "TT": "warm tawny-gold fur and hide",
@@ -73,6 +96,7 @@
     },
     "MARK": {
       "type": "lookup",
+      "linkage_group": "pelage_genetics",
       "default": "none",
       "options": {
         "none": "uniform natural coloration without spots or stripes",
@@ -83,8 +107,34 @@
         "brindle": "subtle dark brindle marbling throughout the coat"
       }
     },
+    "MATURITY": {
+      "type": "polygenic",
+      "linkage_group": "pelage_genetics",
+      "min": 0,
+      "max": 100,
+      "decimals": 0,
+      "default": "55",
+      "tiers": [
+        {
+          "max_val": 25,
+          "label": "Juvenile / Cub",
+          "prompt": "young juvenile proportions with slightly oversized paws, large expressive eyes, and soft downy coat"
+        },
+        {
+          "max_val": 75,
+          "label": "Prime Mature Adult",
+          "prompt": "full-grown prime mature adult proportions with thick healthy pelage"
+        },
+        {
+          "max_val": 100,
+          "label": "Elder Alpha Patriarch",
+          "prompt": "weathered elder alpha patriarch with frosted muzzle hairs, battle-nicked ears, and thick coarse winter coat"
+        }
+      ]
+    },
     "HEAD": {
       "type": "lookup",
+      "linkage_group": "anatomy_morphology",
       "default": "none",
       "options": {
         "none": "",
@@ -97,6 +147,7 @@
     },
     "TAIL": {
       "type": "lookup",
+      "linkage_group": "anatomy_morphology",
       "default": "standard",
       "options": {
         "standard": "",
@@ -105,15 +156,6 @@
         "armored": "with a heavy ridged crocodilian tail",
         "fanned": "with broad barred raptor tail feathers"
       }
-    },
-    "AGE": {
-      "type": "mendelian",
-      "default": "Aa",
-      "dominant_allele": "A",
-      "dominant_label": "Mature Adult",
-      "dominant_prompt": "full-grown mature adult proportions",
-      "recessive_label": "Juvenile / Cub",
-      "recessive_prompt": "young juvenile proportions with slightly oversized paws and softer coat"
     }
   }
 }

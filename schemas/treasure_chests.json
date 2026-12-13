@@ -1,5 +1,5 @@
 {
-  "schema_name": "Dungeon & Royal Treasure Chests",
+  "schema_name": "Dungeon & Royal Treasure Chests (Polygenic & Linked)",
   "base_subject": "fantasy treasure chest container artifact",
   "style_prefix": "3D game asset render of a single isolated",
   "style_suffix": "closed resting upright in three-quarter front studio view, entire chest from base feet to lid crown completely visible inside frame with clean margins, solid uniform neutral mid-gray background, crisp wood, stone, and metallic reflections, even studio lighting, 8k resolution",
@@ -8,13 +8,14 @@
     {
       "trigger_locus": "CURSE",
       "trigger_genotype": "cc",
-      "masks_loci": ["BODY", "BAND"],
+      "masks_loci": ["BODY", "TRIM", "CHARGE"],
       "forced_prompt": "petrified black obsidian and bone-ribbed cursed reliquary chest bound in rusted chains with glowing blood-crimson cracks"
     }
   ],
   "loci": {
     "STYLE": {
       "type": "codominant",
+      "linkage_group": "chest_chassis",
       "default": "IE",
       "alleles": {
         "II": "classic heavy rectangular dungeon chest with a curved barrel-vault lid and thick corner brackets",
@@ -36,6 +37,7 @@
     },
     "BODY": {
       "type": "codominant",
+      "linkage_group": "chest_craft",
       "default": "WI",
       "alleles": {
         "WW": "thick weathered dark oak and ironwood planks with deep natural wood grain",
@@ -55,8 +57,39 @@
         "JI": "sculpted imperial jade and pale bone-ivory reliquary coffer with delicate carved borders"
       }
     },
+    "SCALE": {
+      "type": "polygenic",
+      "linkage_group": "chest_chassis",
+      "min": 0.40,
+      "max": 2.50,
+      "decimals": 2,
+      "default": "1.30",
+      "tiers": [
+        {
+          "max_val": 0.80,
+          "label": "Compact Tabletop Coffer",
+          "prompt": "compact low-profile jewelry-coffer proportions with fine intricate clasp detailing"
+        },
+        {
+          "max_val": 1.45,
+          "label": "Standard Adventurer Chest",
+          "prompt": "balanced classic dungeon loot-chest proportions with sturdy lid arch"
+        },
+        {
+          "max_val": 2.05,
+          "label": "Heavy Guild Strongbox",
+          "prompt": "broad heavy-duty guild strongbox proportions with thick reinforced framing"
+        },
+        {
+          "max_val": 2.50,
+          "label": "Colossal Royal Treasury Vault",
+          "prompt": "massive colossal royal treasury vault-chest proportions with heavy buttressed feet and monumental lid"
+        }
+      ]
+    },
     "LOCK": {
       "type": "lookup",
+      "linkage_group": "chest_chassis",
       "default": "dragon_clasp",
       "options": {
         "iron_padlock": "secured by a heavy forged-iron hasp and oversized antique padlock",
@@ -68,6 +101,7 @@
     },
     "TRIM": {
       "type": "mendelian",
+      "linkage_group": "chest_craft",
       "default": "Rr",
       "dominant_allele": "R",
       "dominant_label": "Heavy Riveted Corner Straps",
@@ -77,6 +111,7 @@
     },
     "GEM": {
       "type": "lookup",
+      "linkage_group": "arcane_ward",
       "default": "none",
       "options": {
         "none": "pure sculpted wood, stone, and metal construction without inset gemstones",
@@ -85,8 +120,34 @@
         "amber_sun": "centered around a luminous golden-amber sunstone medallion"
       }
     },
+    "CHARGE": {
+      "type": "polygenic",
+      "linkage_group": "arcane_ward",
+      "min": 0,
+      "max": 100,
+      "decimals": 0,
+      "default": "45",
+      "tiers": [
+        {
+          "max_val": 25,
+          "label": "Dormant Vault Seal",
+          "prompt": "dormant unlit lockwork and surfaces with natural metallic reflections and zero glowing energy"
+        },
+        {
+          "max_val": 70,
+          "label": "Active Ward Glow",
+          "prompt": "steady inner ward luminescence casting soft colored reflections along the lockplate and lid seam"
+        },
+        {
+          "max_val": 100,
+          "label": "Overcharged Treasury Ward",
+          "prompt": "hyper-luminous overcharged arcane ward blazing brightly through the lock medallion, lid seams, and gemstone inlays"
+        }
+      ]
+    },
     "WEAR": {
       "type": "mendelian",
+      "linkage_group": "chest_craft",
       "default": "Aa",
       "dominant_allele": "A",
       "dominant_label": "Ancient Dungeon Patina",

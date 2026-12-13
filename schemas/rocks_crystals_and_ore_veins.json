@@ -1,0 +1,156 @@
+{
+  "schema_name": "Rocks, Crystals & Mining Ore Veins (Polygenic & Linked)",
+  "base_subject": "isolated geological rock, crystal cluster, or mining ore node",
+  "style_prefix": "3D game asset render of a single isolated",
+  "style_suffix": "floating in clean three-quarter studio view showing the entire rock and crystal formation from flat base to upper peak completely visible inside frame with clean margins, solid uniform neutral mid-gray background, crisp mineral and crystalline facets, even studio lighting, 8k resolution",
+  "negative_prompt": "ground plane, terrain, grass, trees, dirt floor, cave background, pickaxe, miner, character, hands, floating dust, smoke, text, watermark, multiple separate rocks, cropped, blurry",
+  "epistasis_rules": [
+    {
+      "trigger_locus": "METEOR",
+      "trigger_genotype": "zz",
+      "masks_loci": ["ROCK", "VEIN", "RICHNESS"],
+      "forced_prompt": "pitted blackened nickel-iron meteorite boulder scarred with regmaglypt thumbprints and inlaid with glowing molten orange-gold cosmic mineral veins"
+    }
+  ],
+  "loci": {
+    "FORM": {
+      "type": "codominant",
+      "linkage_group": "geology_structure",
+      "default": "BC",
+      "alleles": {
+        "BB": "heavy rounded river-and-glacial boulder with weathered facets and a flat resting base",
+        "HH": "clustered stepped hexagonal basalt columns rising in geometric tiered prism pillars",
+        "CC": "radiating cluster of sharp hexagonal terminated quartz-like crystal spires jutting upward at varied angles",
+        "GG": "split hollow spherical geode dome revealing a dense sparkling interior cavity of inward-pointing crystals",
+        "OO": "jagged angular stratified cliff-outcrop crag with sharp tectonic fault ridges and stepped ledges",
+        "BC": "heavy weathered boulder pierced by erupting clusters of sharp hexagonal crystal spires",
+        "BH": "stepped hexagonal basalt-column shelf transitioning into a massive rounded boulder shoulder",
+        "BG": "cracked boulder-geode split open across its upper face to expose a recessed sparkling crystal pocket",
+        "BO": "rugged boulder-and-crag outcrop combining massive rounded stone blocks with sharp stratified ledges",
+        "HC": "tiered hexagonal basalt pillars crowned with radiating clusters of terminated crystal spires",
+        "HG": "fractured hexagonal basalt column cluster hollowed into a deep crystalline geode cavity",
+        "HO": "stepped columnar basalt cliff-formation rising beside jagged stratified rock crags",
+        "CG": "split open crystalline geode dome bristling with large outward-jutting crystal spires",
+        "CO": "jagged stratified mining cliff-vein outcrop bristling with erupting hexagonal crystal clusters",
+        "GO": "angular stratified rock crag split along a fault line into a deep sparkling geode cavern"
+      }
+    },
+    "ROCK": {
+      "type": "codominant",
+      "linkage_group": "host_lithology",
+      "default": "GB",
+      "alleles": {
+        "GG": "speckled pale-and-charcoal coarse-grained granite stone with crisp mineral mica flecks",
+        "BB": "dense dark charcoal-black volcanic basalt stone with fine matte grain",
+        "SS": "layered warm ochre-red and desert-sandstone sedimentary strata with horizontal bedding planes",
+        "MM": "veined pale temple-white and silver-gray metamorphic marble with smooth polished fractures",
+        "OO": "knapped jet-black volcanic obsidian glass with conchoidal razor-sharp shell fractures",
+        "GB": "dark volcanic basalt stone intruded by thick bands of pale speckled granite",
+        "GS": "weathered gray granite boulder layered with warm ochre sedimentary sandstone bands",
+        "GM": "mottled gray granite and veined silver-white marble metamorphic rock",
+        "GO": "coarse gray granite host-rock fused with glossy jet-black volcanic obsidian seams",
+        "BS": "layered dark volcanic basalt and warm rust-red sandstone strata",
+        "BM": "high-contrast jet-black basalt matrix veined with bright white metamorphic marble",
+        "BO": "matte charcoal basalt crag inlaid with glossy razor-edged volcanic obsidian glass",
+        "SM": "banded warm sandstone and pale veined marble sedimentary-metamorphic stone",
+        "SO": "warm ochre sandstone strata intersected by sharp black volcanic obsidian dikes",
+        "MO": "striking white marble and jet-black volcanic obsidian breccia stone"
+      }
+    },
+    "FRACTURE": {
+      "type": "mendelian",
+      "linkage_group": "geology_structure",
+      "default": "Aa",
+      "dominant_allele": "A",
+      "dominant_label": "Sharp Angular Cleavage",
+      "dominant_prompt": "defined by razor-sharp angular fracture planes, crisp geometric facets, and stepped rock ledges",
+      "recessive_label": "Eroded Smooth Contours",
+      "recessive_prompt": "sculpted by wind and water erosion into smooth rounded contours and softened ridges"
+    },
+    "MASS": {
+      "type": "polygenic",
+      "linkage_group": "geology_structure",
+      "min": 0.40,
+      "max": 3.50,
+      "decimals": 2,
+      "default": "1.50",
+      "tiers": [
+        {
+          "max_val": 0.85,
+          "label": "Small Scatter Stone / Cluster",
+          "prompt": "compact low-profile environment scatter rock proportions with fine surface micro-detail"
+        },
+        {
+          "max_val": 1.75,
+          "label": "Standard Mining Node",
+          "prompt": "balanced waist-high harvestable mining node proportions with prominent protruding mineral faces"
+        },
+        {
+          "max_val": 2.65,
+          "label": "Large Field Boulder / Spire",
+          "prompt": "large heavy field-boulder proportions with broad multi-faceted stone mass and bold silhouette"
+        },
+        {
+          "max_val": 3.50,
+          "label": "Colossal Cliff Monolith",
+          "prompt": "massive towering cliff-monolith proportions with heavy buttressed stone tiers and monumental spires"
+        }
+      ]
+    },
+    "VEIN": {
+      "type": "lookup",
+      "linkage_group": "mineral_deposit",
+      "default": "cyan_aether",
+      "options": {
+        "none": "pure natural host rock without metallic ore veins or glowing crystals",
+        "gold_pyrite": "veined with thick gleaming native gold nuggets and cubic brassy pyrite crystals",
+        "mithril_silver": "streaked with bright silvery-platinum mithril ore seams and metallic crystal ribs",
+        "copper_malachite": "banded with burnished native copper veins and vibrant green malachite mineral crusts",
+        "cyan_aether": "embedded with luminous electric-cyan aether-quartz crystal prisms",
+        "amethyst_void": "studded with deep royal-amethyst crystal clusters glowing faintly from within",
+        "ruby_cinnabar": "veined with rich crimson-ruby crystal seams and dark metallic cinnabar ore"
+      }
+    },
+    "RICHNESS": {
+      "type": "polygenic",
+      "linkage_group": "mineral_deposit",
+      "min": 0,
+      "max": 100,
+      "decimals": 0,
+      "default": "60",
+      "tiers": [
+        {
+          "max_val": 15,
+          "label": "Barren Environment Rock",
+          "prompt": "pure unmineralized natural stone surface with zero ore seams or crystal outcrops"
+        },
+        {
+          "max_val": 45,
+          "label": "Low-Grade Trace Seam",
+          "prompt": "scattered thin mineral flecks and narrow hairline ore veins embedded subtly in the rock crevices"
+        },
+        {
+          "max_val": 80,
+          "label": "Rich Harvestable Vein",
+          "prompt": "thick protruding ore seams and well-formed crystal clusters jutting prominently from the rock face"
+        },
+        {
+          "max_val": 100,
+          "label": "Pure Motherlode Cluster",
+          "prompt": "massive dense motherlode bursting with oversized gleaming ore nuggets and towering radiant crystal spires dominating the rock"
+        }
+      ]
+    },
+    "WEATHER": {
+      "type": "lookup",
+      "linkage_group": "host_lithology",
+      "default": "clean_quarry",
+      "options": {
+        "clean_quarry": "clean dry freshly fractured mineral surfaces with crisp stone grain",
+        "forest_moss": "draped across the upper ledges with patches of lush emerald woodland moss and crusty lichen",
+        "alpine_frost": "dusted along the upper crevices with crisp white frost rime and pale ice-crystal crusts",
+        "desert_varnish": "coated in warm sun-baked iron-oxide desert varnish and wind-scoured striations"
+      }
+    }
+  }
+}

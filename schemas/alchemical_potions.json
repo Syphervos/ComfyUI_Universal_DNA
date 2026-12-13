@@ -1,5 +1,5 @@
 {
-  "schema_name": "Alchemical & Arcane Potion Bottles",
+  "schema_name": "Alchemical & Arcane Potion Bottles (Polygenic & Linked)",
   "base_subject": "ornate fantasy potion bottle artifact",
   "style_prefix": "3D game asset render of a single isolated",
   "style_suffix": "standing upright in centered full view from base to stopper completely visible inside frame with clean margins, solid uniform neutral mid-gray background, crisp glass and metallic reflections, even studio lighting, 8k resolution",
@@ -8,13 +8,14 @@
     {
       "trigger_locus": "VOID",
       "trigger_genotype": "vv",
-      "masks_loci": ["LIQ", "GLASS"],
-      "forced_prompt": "petrified black obsidian flask sealed in rusted chains and glowing with internal blood-crimson magma cracks"
+      "masks_loci": ["LIQ", "GLASS", "FILL", "POTENCY"],
+      "forced_prompt": "petrified black obsidian flask sealed in rusted chains and inlaid with glowing blood-crimson magma mineral veins"
     }
   ],
   "loci": {
     "SHAPE": {
       "type": "codominant",
+      "linkage_group": "vessel_hardware",
       "default": "SF",
       "alleles": {
         "SS": "round bulbous spherical alchemist flask with a tall slender neck and wide flared lip",
@@ -36,6 +37,7 @@
     },
     "GLASS": {
       "type": "codominant",
+      "linkage_group": "glass_patina",
       "default": "CB",
       "alleles": {
         "CC": "crystal-clear thick blown glass with subtle optical refraction",
@@ -57,6 +59,7 @@
     },
     "LIQ": {
       "type": "codominant",
+      "linkage_group": "elixir_charge",
       "default": "RC",
       "alleles": {
         "RR": "filled with glowing crimson-ruby dragonblood elixir with tiny suspended bubbles",
@@ -76,8 +79,64 @@
         "VL": "filled with striking royal-amethyst and neon-lime stratified alchemical liquids"
       }
     },
+    "FILL": {
+      "type": "polygenic",
+      "linkage_group": "elixir_charge",
+      "min": 10,
+      "max": 100,
+      "decimals": 0,
+      "default": "80",
+      "tiers": [
+        {
+          "max_val": 25,
+          "label": "Nearly Empty Dregs",
+          "prompt": "nearly empty vessel containing only a shallow pool of concentrated elixir coating the bottom quarter"
+        },
+        {
+          "max_val": 60,
+          "label": "Half-Draught",
+          "prompt": "half-filled bottle with a crisp horizontal liquid meniscus resting midway up the chamber"
+        },
+        {
+          "max_val": 88,
+          "label": "Standard Full Dose",
+          "prompt": "generously filled to the upper shoulder leaving an air pocket below the neck"
+        },
+        {
+          "max_val": 100,
+          "label": "Brimming Overfull",
+          "prompt": "filled to the brim right up into the base of the bottleneck with zero air gap"
+        }
+      ]
+    },
+    "POTENCY": {
+      "type": "polygenic",
+      "linkage_group": "elixir_charge",
+      "min": 0,
+      "max": 100,
+      "decimals": 0,
+      "default": "55",
+      "tiers": [
+        {
+          "max_val": 30,
+          "label": "Dormant Brew",
+          "prompt": "calm still translucent liquid with subtle natural glass caustics"
+        },
+        {
+          "max_val": 75,
+          "label": "Effervescent Charge",
+          "prompt": "effervescent swirling liquid suspended with rising luminous micro-bubbles and inner radiance"
+        },
+        {
+          "max_val": 100,
+          "label": "Volatile Overcharged",
+          "prompt": "hyper-luminous radiant core glowing intensely through the glass with dense starlight flecks and bright refractive highlights"
+        }
+      ]
+    },
     "STOPPER": {
       "type": "lookup",
+      "linkage_group": "vessel_hardware",
       "default": "crystal_spire",
       "options": {
         "crystal_spire": "sealed with a tall faceted diamond-point crystal stopper",
@@ -89,6 +148,7 @@
     },
     "CAGE": {
       "type": "lookup",
+      "linkage_group": "vessel_hardware",
       "default": "brass_filigree",
       "options": {
         "none": "clean unencumbered glass silhouette without metal cagework",
@@ -111,6 +171,7 @@
     },
     "RUNES": {
       "type": "mendelian",
+      "linkage_group": "glass_patina",
       "default": "Rr",
       "dominant_allele": "R",
       "dominant_label": "Glowing Etched Alchemical Glyphs",
@@ -120,6 +181,7 @@
     },
     "STATE": {
       "type": "mendelian",
+      "linkage_group": "glass_patina",
       "default": "Pp",
       "dominant_allele": "P",
       "dominant_label": "Pristine Apothecary Treasury",

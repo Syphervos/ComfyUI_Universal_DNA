@@ -1,5 +1,5 @@
 {
-  "schema_name": "Elemental Scrolls & Arcane Tomes",
+  "schema_name": "Elemental Scrolls & Arcane Tomes (Polygenic & Linked)",
   "base_subject": "fantasy magic scroll or spellbook artifact",
   "style_prefix": "3D game asset render of a single isolated",
   "style_suffix": "floating upright in three-quarter studio presentation, entire scroll or tome completely visible inside frame with clean margins, solid uniform neutral mid-gray background, crisp parchment, crystal, and metallic reflections, even studio lighting, 8k resolution",
@@ -8,13 +8,14 @@
     {
       "trigger_locus": "FORBIDDEN",
       "trigger_genotype": "ff",
-      "masks_loci": ["MAT", "ELEM"],
+      "masks_loci": ["MAT", "ELEM", "POTENCY"],
       "forced_prompt": "charred blackened ash-parchment and cracked obsidian tome bound in rusted barbed wire and glowing with blood-crimson runes"
     }
   ],
   "loci": {
     "FORM": {
       "type": "codominant",
+      "linkage_group": "artifact_structure",
       "default": "ST",
       "alleles": {
         "SS": "partially unrolled ancient vellum spell-scroll mounted on ornate carved roller rods",
@@ -36,6 +37,7 @@
     },
     "MAT": {
       "type": "codominant",
+      "linkage_group": "spell_inscription",
       "default": "PB",
       "alleles": {
         "PP": "aged golden-tan dragon-hide vellum parchment with deckled edges and fine grain",
@@ -57,6 +59,7 @@
     },
     "ELEM": {
       "type": "lookup",
+      "linkage_group": "spell_inscription",
       "default": "cyan_arc",
       "options": {
         "none": "inked in classic dark sepia and metallic gold calligraphy without glowing energy",
@@ -66,8 +69,64 @@
         "emerald_alch": "traced with bright bioluminescent emerald-lime alchemical formulas"
       }
     },
+    "BULK": {
+      "type": "polygenic",
+      "linkage_group": "artifact_structure",
+      "min": 0.40,
+      "max": 2.50,
+      "decimals": 2,
+      "default": "1.20",
+      "tiers": [
+        {
+          "max_val": 0.80,
+          "label": "Slender Pocket Folio",
+          "prompt": "slim compact pocket-scroll proportions with delicate thin rollers and fine jewelry-grade clasps"
+        },
+        {
+          "max_val": 1.45,
+          "label": "Standard Spellbook",
+          "prompt": "balanced classic spellbook proportions with sturdy bound spine and beveled covers"
+        },
+        {
+          "max_val": 2.00,
+          "label": "Heavy Grand Grimoire",
+          "prompt": "thick heavy-gauge grand grimoire proportions with deep embossed spine hubs and reinforced plates"
+        },
+        {
+          "max_val": 2.50,
+          "label": "Massive Archmage Compendium",
+          "prompt": "massive extra-thick archmage compendium proportions with monumental multi-layered metal covers and heavy chains"
+        }
+      ]
+    },
+    "POTENCY": {
+      "type": "polygenic",
+      "linkage_group": "spell_inscription",
+      "min": 0,
+      "max": 100,
+      "decimals": 0,
+      "default": "55",
+      "tiers": [
+        {
+          "max_val": 25,
+          "label": "Dormant Ink",
+          "prompt": "dormant unlit calligraphic ink and carved lines with natural surface reflections and zero glowing light"
+        },
+        {
+          "max_val": 70,
+          "label": "Active Spell Matrix",
+          "prompt": "steady inner rune luminescence casting soft colored reflections across the parchment and clasps"
+        },
+        {
+          "max_val": 100,
+          "label": "Overcharged Arch-Spell",
+          "prompt": "hyper-luminous overcharged spell-matrix blazing with intense arcane brilliance across every glyph, border, and crystal inlay"
+        }
+      ]
+    },
     "SEAL": {
       "type": "lookup",
+      "linkage_group": "artifact_structure",
       "default": "wax_ribbon",
       "options": {
         "none": "clean unsealed presentation",
@@ -78,6 +137,7 @@
     },
     "FINIAL": {
       "type": "mendelian",
+      "linkage_group": "artifact_structure",
       "default": "Dd",
       "dominant_allele": "D",
       "dominant_label": "Sculpted Dragon & Spire Finials",

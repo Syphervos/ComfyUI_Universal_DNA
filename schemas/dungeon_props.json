@@ -1,5 +1,5 @@
 {
-  "schema_name": "Modular Dungeon & Temple Props",
+  "schema_name": "Modular Dungeon & Temple Props (Polygenic & Linked)",
   "base_subject": "fantasy dungeon architectural prop artifact",
   "style_prefix": "3D game asset render of a single isolated",
   "style_suffix": "standing upright on a clean sculpted plinth base, entire prop completely visible inside frame from bottom base to top finial with clean margins, solid uniform neutral mid-gray background, crisp stone and metallic textures, even studio lighting, 8k resolution",
@@ -8,13 +8,14 @@
     {
       "trigger_locus": "RUIN",
       "trigger_genotype": "rr",
-      "masks_loci": ["MAT", "CORE"],
+      "masks_loci": ["MAT", "CORE", "CHARGE"],
       "forced_prompt": "ancient overgrown mossy basalt temple ruin prop cracked with glowing emerald ley-line fissures"
     }
   ],
   "loci": {
     "PROP": {
       "type": "codominant",
+      "linkage_group": "prop_architecture",
       "default": "BW",
       "alleles": {
         "BB": "heavy tripod ritual brazier bowl supported by sculpted claw legs and ringed handles",
@@ -36,6 +37,7 @@
     },
     "MAT": {
       "type": "codominant",
+      "linkage_group": "temple_masonry",
       "default": "SB",
       "alleles": {
         "SS": "weathered dark basalt and carved slate dungeon stone with chiseled bevels",
@@ -57,6 +59,7 @@
     },
     "CORE": {
       "type": "lookup",
+      "linkage_group": "ley_conduit",
       "default": "cyan_crystal",
       "options": {
         "none": "pure sculpted stone and metalwork without glowing energy crystals",
@@ -66,8 +69,64 @@
         "emerald_orb": "set with a carved luminous viridian-emerald mineral sphere"
       }
     },
+    "CHARGE": {
+      "type": "polygenic",
+      "linkage_group": "ley_conduit",
+      "min": 0,
+      "max": 100,
+      "decimals": 0,
+      "default": "55",
+      "tiers": [
+        {
+          "max_val": 25,
+          "label": "Dormant Stone Fixture",
+          "prompt": "dormant unlit stone and metalwork with natural matte surface reflections and zero glowing energy"
+        },
+        {
+          "max_val": 70,
+          "label": "Steady Ley-Line Glow",
+          "prompt": "steady inner arcane luminescence casting soft colored reflections across the surrounding carvings"
+        },
+        {
+          "max_val": 100,
+          "label": "Overcharged Sanctuary Beacon",
+          "prompt": "hyper-luminous overcharged ley-line beacon radiating intense crystal brilliance through every engraved channel, rune, and keystone"
+        }
+      ]
+    },
+    "HEIGHT": {
+      "type": "polygenic",
+      "linkage_group": "prop_architecture",
+      "min": 0.50,
+      "max": 3.00,
+      "decimals": 2,
+      "default": "1.50",
+      "tiers": [
+        {
+          "max_val": 0.90,
+          "label": "Low Altar Fixture",
+          "prompt": "compact low-profile altar fixture proportions with squat wide stepped plinth"
+        },
+        {
+          "max_val": 1.75,
+          "label": "Standard Chamber Prop",
+          "prompt": "balanced medium chamber architectural prop proportions with sturdy column geometry"
+        },
+        {
+          "max_val": 2.45,
+          "label": "Tall Hallway Pillar",
+          "prompt": "tall elongated hallway monument proportions with multi-tiered structural ribs"
+        },
+        {
+          "max_val": 3.00,
+          "label": "Colossal Sanctuary Monolith",
+          "prompt": "massive towering grand sanctuary monument proportions with heavy buttressed foundation and soaring spire"
+        }
+      ]
+    },
     "MOTIF": {
       "type": "lookup",
+      "linkage_group": "prop_architecture",
       "default": "dragons",
       "options": {
         "geometric": "carved with intricate interlocking sacred-geometry knotwork and astrological ticks",
@@ -78,6 +137,7 @@
     },
     "RUNES": {
       "type": "mendelian",
+      "linkage_group": "temple_masonry",
       "default": "Rr",
       "dominant_allele": "R",
       "dominant_label": "Luminous Carved Runes",

@@ -1,0 +1,161 @@
+{
+  "schema_name": "Fantasy & Clockwork Player Mounts (Polygenic & Linked)",
+  "base_subject": "fantasy riding mount creature wearing an empty saddle",
+  "style_prefix": "3D game asset render of a single isolated",
+  "style_suffix": "zoomed-out wide-shot side-three-quarter view, standing in natural four-legged stance with empty saddle, entire creature completely visible inside frame from head to tail and hooves with clean margins, solid uniform neutral mid-gray background, even studio lighting, 8k resolution",
+  "negative_prompt": "rider, knight, human sitting, person on back, saddlebag clutter, ground plane, floor, grass, rocks, scenery, smoke, flames, floating sparks, text, watermark, multiple creatures, cropped, blurry",
+  "epistasis_rules": [
+    {
+      "trigger_locus": "CURSE",
+      "trigger_genotype": "zz",
+      "masks_loci": ["HIDE", "BARDING", "AURA"],
+      "forced_prompt": "forged black volcanic obsidian war-beast inlaid with glowing molten orange magma seams and sharp mineral armor plates"
+    }
+  ],
+  "loci": {
+    "BEAST": {
+      "type": "codominant",
+      "linkage_group": "mount_anatomy",
+      "default": "HG",
+      "alleles": {
+        "HH": "muscular broad-chested royal warhorse destrier with feathered fetlocks and arched neck",
+        "GG": "winged lion-eagle dire-griffin with powerful feline hindquarters, feathered raptor forequarters, and broad folded wings",
+        "DD": "armored bipedal-stance or heavy quadrupedal scaled drake-raptor mount with thick reptilian legs and clawed feet",
+        "SS": "tall majestic royal dire-stag mount with slender muscular ungulate legs and proud posture",
+        "CC": "articulated brass-and-iron clockwork mechanical automaton steed with exposed hydraulic pistons and gear joints",
+        "HG": "winged pegasus-griffin warhorse combining a muscular equine body with broad feathered raptor wings",
+        "HD": "draconic scale-plated warhorse with heavy muscular equine build, reptilian tail, and clawed hooves",
+        "HS": "royal elven hart-steed blending a muscular warhorse torso with slender cervid legs and cloven hooves",
+        "HC": "biomechanical clockwork warhorse fitted with articulated brass-and-steel prosthetic legs and gear-ribbed chest",
+        "GD": "winged wyvern-griffin chimera combining feathered eagle wings with an armored dragon-scaled body",
+        "GS": "winged peryton dire-stag featuring a tall muscular stag body and broad feathered eagle wings",
+        "GC": "clockwork brass-winged automaton griffin with riveted metallic feathers and hydraulic lion paws",
+        "DS": "horned dragon-stag beast with scaled reptilian hide, muscular cervid legs, and heavy armored shoulders",
+        "DC": "clockwork mechanical dragon-drake constructed from riveted iron plates, copper coils, and hydraulic claws",
+        "SC": "clockwork automaton dire-stag built from engraved celestial bronze plates and exposed brass leg gears"
+      }
+    },
+    "HIDE": {
+      "type": "codominant",
+      "linkage_group": "dermal_coat",
+      "default": "OG",
+      "alleles": {
+        "OO": "sleek jet-black midnight coat and dark charcoal scales with glossy highlights",
+        "WW": "pure snow-white pearl coat and pale ivory scales with silvery sheen",
+        "CC": "rich burnished chestnut-crimson coat and deep copper-bronze scales",
+        "GG": "dappled iron-gray and silvery slate-blue coat with metallic luster",
+        "AA": "warm golden-palomino coat and burnished amber-gold scales",
+        "OG": "dappled obsidian-and-iron-gray two-tone coat with dark extremities",
+        "OW": "high-contrast piebald black obsidian and snow-white coat markings",
+        "OC": "deep volcanic black coat transitioning into rich burnished copper-crimson flanks",
+        "OA": "jet-black midnight coat accented with gleaming golden-amber dorsal markings",
+        "WG": "silvery frost-white and pale slate-gray winter pelt",
+        "WC": "cream-white and warm chestnut-russet pinto coat markings",
+        "WA": "pearl-white coat with luminous golden-champagne mane and dorsal accents",
+        "CG": "steel-roan coat blending burnished copper-chestnut with iron-gray guard hairs",
+        "CA": "rich molten-amber and burnished copper-gold coat coloration",
+        "GA": "silver-buckskin coat blending slate-gray points with warm golden-tan flanks"
+      }
+    },
+    "BUILD": {
+      "type": "polygenic",
+      "linkage_group": "mount_anatomy",
+      "min": 0.50,
+      "max": 2.50,
+      "decimals": 2,
+      "default": "1.35",
+      "tiers": [
+        {
+          "max_val": 0.85,
+          "label": "Agile Courier Strider",
+          "prompt": "sleek slender high-speed courier build with long lithe legs and streamlined aerodynamic frame"
+        },
+        {
+          "max_val": 1.45,
+          "label": "Balanced Cavalry Mount",
+          "prompt": "well-proportioned athletic cavalry war-mount physique with strong shoulders and balanced stance"
+        },
+        {
+          "max_val": 2.05,
+          "label": "Heavy Armored Charger",
+          "prompt": "broad heavy-muscled charger build with thick neck, deep barrel chest, and powerful limbs"
+        },
+        {
+          "max_val": 2.50,
+          "label": "Colossal Siege Behemoth",
+          "prompt": "massive colossal siege-juggernaut mount proportions with thick pillar-like limbs, heavy bone structure, and towering bulk"
+        }
+      ]
+    },
+    "SADDLE": {
+      "type": "lookup",
+      "linkage_group": "riding_tack",
+      "default": "knight_war",
+      "options": {
+        "none": "wild untamed bareback beast without saddle, bridle, or straps",
+        "knight_war": "fitted with an empty high-cantle royal knight war-saddle of stitched dark leather, brass stirrups, and reins",
+        "ranger_scout": "equipped with an empty lightweight elven scout saddle with rolled bedroll and sleek leather bridle",
+        "clockwork_rig": "mounted with an empty brass-and-steel clockwork pilot harness, twin control levers, and riveted leather seat",
+        "dragon_throne": "fitted with an empty spiked obsidian-and-gold sovereign command saddle with armored pommel crest"
+      }
+    },
+    "BARDING": {
+      "type": "mendelian",
+      "linkage_group": "riding_tack",
+      "default": "Bb",
+      "dominant_allele": "B",
+      "dominant_label": "Articulated Plate Barding",
+      "dominant_prompt": "armored with articulated metallic plate barding protecting the chest, neck chamfron, and flanks",
+      "recessive_label": "Light Leather & Mail Tack",
+      "recessive_prompt": "outfitted with minimal reinforced leather straps, chainmail trim, and open unarmored flanks"
+    },
+    "HEAD": {
+      "type": "lookup",
+      "linkage_group": "mount_anatomy",
+      "default": "swept_horns",
+      "options": {
+        "none": "clean natural cranial profile without horns or antlers",
+        "swept_horns": "crowned with long swept-back ridged draconic horns",
+        "royal_antlers": "bearing tall branching ceremonial stag antlers",
+        "unicorn_spire": "armed with a single spiraling ivory-and-gold forehead horn spire",
+        "ram_horns": "flanked by heavy forward-curled ribbed ram horns"
+      }
+    },
+    "TAIL": {
+      "type": "lookup",
+      "linkage_group": "mount_anatomy",
+      "default": "flowing_mane",
+      "options": {
+        "flowing_mane": "with a thick flowing braided tail and full sculpted neck mane",
+        "spaded_drake": "with a long muscular scaled tail ending in a twin-bladed bone spade",
+        "plumed_raptor": "with a broad fan of layered metallic-tipped tail feathers",
+        "clockwork_fin": "with an articulated segmented brass-and-iron rudder tail"
+      }
+    },
+    "AURA": {
+      "type": "polygenic",
+      "linkage_group": "dermal_coat",
+      "min": 0,
+      "max": 100,
+      "decimals": 0,
+      "default": "45",
+      "tiers": [
+        {
+          "max_val": 25,
+          "label": "Natural Mundane Coat",
+          "prompt": "natural unlit coat, scales, and metalwork with zero glowing runes"
+        },
+        {
+          "max_val": 70,
+          "label": "Subtle Arcane Markings",
+          "prompt": "faint glowing cyan arcane markings etched along the barding, hooves, and shoulder coat"
+        },
+        {
+          "max_val": 100,
+          "label": "Overcharged Astral Steed",
+          "prompt": "hyper-luminous overcharged energy veins pulsing brightly across the barding, horns, hooves, and coat patterns"
+        }
+      ]
+    }
+  }
+}

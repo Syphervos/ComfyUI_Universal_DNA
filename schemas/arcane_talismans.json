@@ -1,5 +1,5 @@
 {
-  "schema_name": "Sacred & Arcane Talismans",
+  "schema_name": "Sacred & Arcane Talismans (Polygenic & Linked)",
   "base_subject": "ornate fantasy talisman amulet artifact",
   "style_prefix": "3D game asset render of a single isolated",
   "style_suffix": "front-facing symmetrical view, entire talisman from top suspension bail to bottom pendant tip completely visible inside frame with clean margins, solid uniform neutral mid-gray background, crisp metallic and gemstone reflections, even studio lighting, 8k resolution",
@@ -8,13 +8,14 @@
     {
       "trigger_locus": "CURSE",
       "trigger_genotype": "cc",
-      "masks_loci": ["MAT", "GEM"],
-      "forced_prompt": "corroded blackened meteoric-iron talisman wrapped in thorny wire and weeping crimson resin from deep fractures"
+      "masks_loci": ["MAT", "GEM", "RADIANCE"],
+      "forced_prompt": "corroded blackened meteoric-iron talisman wrapped in thorny wire and inlaid with glowing blood-crimson mineral cracks"
     }
   ],
   "loci": {
     "FORM": {
       "type": "codominant",
+      "linkage_group": "amulet_frame",
       "default": "SA",
       "alleles": {
         "SS": "radiant circular sunburst medallion framed by spiked solar rays and layered concentric bezels",
@@ -36,6 +37,7 @@
     },
     "MAT": {
       "type": "codominant",
+      "linkage_group": "amulet_craft",
       "default": "GO",
       "alleles": {
         "GG": "burnished 24-karat celestial gold with intricate hand-chased filigree",
@@ -57,6 +59,7 @@
     },
     "GEM": {
       "type": "lookup",
+      "linkage_group": "ward_charge",
       "default": "ruby_cabochon",
       "options": {
         "none": "pure sculpted metal and stone centerpiece without inset gemstones",
@@ -67,8 +70,64 @@
         "opal_moonstone": "inlaid with an iridescent rainbow-flash moonstone cabochon"
       }
     },
+    "SIZE": {
+      "type": "polygenic",
+      "linkage_group": "ward_charge",
+      "min": 0.40,
+      "max": 2.50,
+      "decimals": 2,
+      "default": "1.20",
+      "tiers": [
+        {
+          "max_val": 0.80,
+          "label": "Delicate Collar Charm",
+          "prompt": "delicate compact collar-charm proportions with fine micro-filigree jewelry detailing"
+        },
+        {
+          "max_val": 1.45,
+          "label": "Standard Sanctum Amulet",
+          "prompt": "balanced classic amulet pendant proportions with crisp layered relief"
+        },
+        {
+          "max_val": 2.00,
+          "label": "Heavy Inquisitor Seal",
+          "prompt": "thick heavy-gauge inquisitor ward-seal proportions with bold architectural framing"
+        },
+        {
+          "max_val": 2.50,
+          "label": "Grand Ceremonial Pectoral",
+          "prompt": "massive monumental ceremonial pectoral medallion proportions with multi-tiered bezels and heavy chains"
+        }
+      ]
+    },
+    "RADIANCE": {
+      "type": "polygenic",
+      "linkage_group": "ward_charge",
+      "min": 0,
+      "max": 100,
+      "decimals": 0,
+      "default": "55",
+      "tiers": [
+        {
+          "max_val": 25,
+          "label": "Dormant Stone",
+          "prompt": "dormant unlit mineral gemstone with natural internal refraction and zero glowing light"
+        },
+        {
+          "max_val": 70,
+          "label": "Soft Ward Glow",
+          "prompt": "steady inner ward luminescence casting soft colored reflections across the surrounding filigree"
+        },
+        {
+          "max_val": 100,
+          "label": "Blazing Sanctum Beacon",
+          "prompt": "hyper-luminous overcharged gemstone core blazing with intense starlight brilliance across every rune and bezel"
+        }
+      ]
+    },
     "GLYPH": {
       "type": "mendelian",
+      "linkage_group": "amulet_craft",
       "default": "Rr",
       "dominant_allele": "R",
       "dominant_label": "Luminous Arcane Sigils",
@@ -78,6 +137,7 @@
     },
     "BORDER": {
       "type": "lookup",
+      "linkage_group": "amulet_frame",
       "default": "ouroboros",
       "options": {
         "clean": "clean beveled outer rim with delicate beaded milgrain trim",
@@ -89,6 +149,7 @@
     },
     "DROP": {
       "type": "lookup",
+      "linkage_group": "amulet_frame",
       "default": "teardrop_gem",
       "options": {
         "none": "",
@@ -100,6 +161,7 @@
     },
     "BAIL": {
       "type": "mendelian",
+      "linkage_group": "amulet_frame",
       "default": "Cc",
       "dominant_allele": "C",
       "dominant_label": "Ornate Chain & Bail",

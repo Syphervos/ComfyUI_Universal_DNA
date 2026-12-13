@@ -1,0 +1,172 @@
+{
+  "schema_name": "Arcane Staves, Scepters & Duelist Wands (Polygenic & Linked)",
+  "base_subject": "fantasy magic staff or wand artifact",
+  "style_prefix": "3D game asset render of a single isolated",
+  "style_suffix": "floating upright in vertical orientation, entire staff or wand from bottom butt-finial to top crown emitter completely visible inside frame with clean margins, solid uniform neutral mid-gray background, crisp wood, crystal, and metallic reflections, even studio lighting, 8k resolution",
+  "negative_prompt": "hands, fingers, holding, wizard, mage, character, pedestal, wall mount, ground, scenery, smoke, floating sparks, text, watermark, multiple items, cropped, cut off tip, cut off bottom, blurry",
+  "epistasis_rules": [
+    {
+      "trigger_locus": "CORRUPT",
+      "trigger_genotype": "zz",
+      "masks_loci": ["MAT", "CORE", "CHARGE"],
+      "forced_prompt": "petrified blackened-ash wood and jagged volcanic obsidian eldritch staff bound in rusted barbed wire and crowned with a glowing blood-crimson mineral crystal"
+    }
+  ],
+  "loci": {
+    "FORM": {
+      "type": "codominant",
+      "linkage_group": "caster_chassis",
+      "default": "GA",
+      "alleles": {
+        "GG": "tall gnarled twisted-root druidic staff with organic spiraling wood branches cradling the crown",
+        "AA": "sleek geometric celestial astrolabe staff topped with concentric rotating metallic rings",
+        "NN": "ornate gothic necromancer scepter with pointed rib-like metallic arches and sharp finials",
+        "CC": "industrial clockwork aether-conduit staff built with copper accelerator coils, brass gears, and pressure valves",
+        "WW": "slender tapered duelist wand with a sculpted ergonomic pommel handle and finely turned shaft",
+        "GA": "twisted gnarled root-staff whose upper branches cradle concentric rotating brass astrolabe rings",
+        "GN": "dark gothic briar-wood staff combining twisted root tendrils with sharp spiked metallic arches",
+        "GC": "biomechanical clockwork root-staff with brass gear collars clamped around gnarled twisted branches",
+        "GW": "slender twisted-vine duelist wand with organic spiraling wood grain and a flared root handle",
+        "AN": "astral gothic scepter featuring pointed cathedral arches framing a rotating concentric armillary sphere",
+        "AC": "precision clockwork astrolabe staff driven by exposed brass gear-trains and copper energy coils",
+        "AW": "sleek celestial duelist wand topped with a miniature concentric armillary ring emitter",
+        "NC": "heavy gothic clockwork scepter combining spiked iron cathedral ribs with brass pressure gauges",
+        "NW": "ornate gothic-spired duelist wand with sharp winged cross-collar and faceted metallic shaft",
+        "CW": "compact clockwork duelist wand fitted with micro-brass gears and twin copper tuning prongs"
+      }
+    },
+    "MAT": {
+      "type": "codominant",
+      "linkage_group": "channeler_craft",
+      "default": "WB",
+      "alleles": {
+        "WW": "carved dark ironwood and ancient burl walnut timber with deep natural wood grain",
+        "BB": "engraved celestial brass and antique bronze metalwork with intricate filigree",
+        "OO": "carved jet-black volcanic obsidian and blackened Damascus steel with sharp bevels",
+        "II": "aged scrimshaw-carved dragon-bone ivory inlaid with geometric star-charts",
+        "JJ": "polished deep imperial emerald-jade stone with natural mineral marbling",
+        "WB": "dark burl walnut shaft reinforced with ornate engraved celestial brass bands and filigree",
+        "WO": "carved dark ironwood shaft laminated with sharp jet-black volcanic obsidian fins",
+        "WI": "rich dark ironwood inlaid with pale scrimshaw-carved bone-ivory spirals",
+        "WJ": "sculpted dark ironwood staff set with polished imperial emerald-jade collars",
+        "BO": "black volcanic obsidian shaft encased in intricate golden-brass clockwork filigree",
+        "BI": "scrimshaw-carved bone-ivory staff bound in riveted antique celestial brass rings",
+        "BJ": "polished imperial emerald-jade shaft framed in engraved celestial bronze filigree",
+        "OI": "high-contrast black volcanic obsidian and pale bone-ivory inlaid along gold seams",
+        "OJ": "jet-black obsidian and deep imperial jade fused along gold kintsugi seams",
+        "IJ": "sculpted pale bone-ivory and deep imperial jade caster shaft with delicate carved trim"
+      }
+    },
+    "CROWN": {
+      "type": "lookup",
+      "linkage_group": "caster_chassis",
+      "default": "dragon_claws",
+      "options": {
+        "dragon_claws": "crowned with sculpted metallic dragon-talon claws clutching the focus core",
+        "crescent_horns": "topped with swept twin crescent-moon horns framing the central emitter",
+        "lotus_petals": "crowned with layered geometric metallic lotus petals opening around the core",
+        "serpent_coil": "topped with twin intertwined metallic serpents framing the focus gem",
+        "tuning_fork": "finished with parallel geometric magnetic accelerator prongs framing the core"
+      }
+    },
+    "CORE": {
+      "type": "lookup",
+      "linkage_group": "arcane_focus",
+      "default": "sapphire_prism",
+      "options": {
+        "none": "pure sculpted wood and metallic emitter head without an inset crystal",
+        "sapphire_prism": "housing a faceted octahedral glowing electric-cyan sapphire crystal",
+        "amber_sunstone": "crowned with a luminous golden-amber sunstone orb radiating warm light",
+        "amethyst_cluster": "centered around a jagged violet-amethyst crystal cluster",
+        "emerald_sphere": "set with a polished luminous viridian-emerald mineral sphere",
+        "ruby_heart": "clutched around a deep faceted crimson-ruby crystal heart"
+      }
+    },
+    "LENGTH": {
+      "type": "polygenic",
+      "linkage_group": "caster_chassis",
+      "min": 0.35,
+      "max": 2.50,
+      "decimals": 2,
+      "default": "1.45",
+      "tiers": [
+        {
+          "max_val": 0.70,
+          "label": "Compact Duelist Wand",
+          "prompt": "short compact handheld duelist wand proportions with a sculpted ergonomic handle and slender tapered tip"
+        },
+        {
+          "max_val": 1.30,
+          "label": "Royal Marshal Scepter",
+          "prompt": "medium one-handed royal battle-scepter proportions with balanced ceremonial head and pommel"
+        },
+        {
+          "max_val": 1.95,
+          "label": "Standard Mage Staff",
+          "prompt": "tall classic wizard walking-staff proportions with elongated shaft and prominent crown"
+        },
+        {
+          "max_val": 2.50,
+          "label": "Grand Archmage Pole-Staff",
+          "prompt": "towering colossal two-handed archmage pole-staff proportions with thick reinforced shaft and monumental crown"
+        }
+      ]
+    },
+    "CHARGE": {
+      "type": "polygenic",
+      "linkage_group": "arcane_focus",
+      "min": 0,
+      "max": 100,
+      "decimals": 0,
+      "default": "55",
+      "tiers": [
+        {
+          "max_val": 25,
+          "label": "Dormant Focus",
+          "prompt": "dormant unlit crystal and metalwork with natural optical reflections and zero glowing energy"
+        },
+        {
+          "max_val": 70,
+          "label": "Steady Arcane Resonance",
+          "prompt": "steady inner crystal luminescence casting soft colored reflections across the surrounding crown prongs"
+        },
+        {
+          "max_val": 100,
+          "label": "Overcharged Astral Conduit",
+          "prompt": "hyper-luminous overcharged arcane energy blazing brightly across the focus crystal, crown prongs, and engraved shaft runes"
+        }
+      ]
+    },
+    "GRIP": {
+      "type": "mendelian",
+      "linkage_group": "caster_chassis",
+      "default": "Ww",
+      "dominant_allele": "W",
+      "dominant_label": "Wire-Wrapped Leather Grip",
+      "dominant_prompt": "fitted with a stitched dark-leather handle grip tightly bound with twisted metallic wire",
+      "recessive_label": "Fluted Carved Shaft Grip",
+      "recessive_prompt": "detailed with a fluted ergonomic carved grip ringed with metallic collars"
+    },
+    "BUTT": {
+      "type": "lookup",
+      "linkage_group": "caster_chassis",
+      "default": "spiked_ferrule",
+      "options": {
+        "spiked_ferrule": "finished at the bottom with a sharp conical metallic spike ferrule",
+        "gem_pommel": "balanced at the base with a faceted gemstone-set metallic pommel",
+        "root_claw": "ending at the base in sculpted metallic dragon-claw talons",
+        "ring_cap": "capped at the bottom with an ornate engraved metallic tether-ring finial"
+      }
+    },
+    "RUNE": {
+      "type": "mendelian",
+      "linkage_group": "channeler_craft",
+      "default": "Rr",
+      "dominant_allele": "R",
+      "dominant_label": "Luminous Shaft Runes",
+      "dominant_prompt": "etched along the shaft with glowing arcane runes and geometric star-lines",
+      "recessive_label": "Chiseled Filigree Relief",
+      "recessive_prompt": "carved with intricate low-relief geometric knotwork without glowing light"
+    }
+  }
+}

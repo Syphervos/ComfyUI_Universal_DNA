@@ -4,6 +4,7 @@ from .image_to_dna_node import ImageToDNAAllocator
 from .dna_schema_builder_node import DNASchemaBuilder
 from .dna_composer_node import UniversalDNAComposer
 from .dna_card_forger_node import DNACardForger
+from .dna_deck_sheet_node import DNADeckSheetComposer
 
 NODE_CLASS_MAPPINGS = {
     "UniversalDNADecoder": UniversalDNADecoder,
@@ -12,6 +13,7 @@ NODE_CLASS_MAPPINGS = {
     "DNASchemaBuilder": DNASchemaBuilder,
     "UniversalDNAComposer": UniversalDNAComposer,
     "DNACardForger": DNACardForger,
+    "DNADeckSheetComposer": DNADeckSheetComposer,
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
@@ -21,6 +23,7 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     "DNASchemaBuilder": "Universal DNA Schema Builder",
     "UniversalDNAComposer": "Universal DNA Interactive Composer",
     "DNACardForger": "Universal DNA Card Forger",
+    "DNADeckSheetComposer": "DNA Deck Sheet Composer (3x3 Multi-Card)",
 }
 
 WEB_DIRECTORY = "./web"

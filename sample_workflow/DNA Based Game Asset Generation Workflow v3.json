@@ -1,0 +1,3449 @@
+{
+  "id": "a6ab9c8d-f0ed-4286-b16a-f8376b0022f6",
+  "revision": 0,
+  "last_node_id": 109,
+  "last_link_id": 186,
+  "nodes": [
+    {
+      "id": 10,
+      "type": "EmptyLatentImage",
+      "pos": [
+        902.9555009840061,
+        1537.4006228593307
+      ],
+      "size": [
+        270,
+        106
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "EmptyLatentImage",
+        "ue_properties": {
+          "widget_ue_connectable": {
+            "width": true,
+            "height": true,
+            "batch_size": true
+          },
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            64
+          ]
+        }
+      ],
+      "widgets_values": [
+        1152,
+        864,
+        1
+      ],
+      "widgets_values_named": {
+        "width": 1152,
+        "height": 864,
+        "batch_size": 1
+      }
+    },
+    {
+      "id": 16,
+      "type": "KSampler",
+      "pos": [
+        925.2701019063729,
+        1119.2093063342923
+      ],
+      "size": [
+        270,
+        262
+      ],
+      "flags": {},
+      "order": 48,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "KSampler",
+        "ue_properties": {
+          "widget_ue_connectable": {
+            "seed": true,
+            "steps": true,
+            "cfg": true,
+            "sampler_name": true,
+            "scheduler": true,
+            "denoise": true
+          },
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 58
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": 77
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 28
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 40
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 64
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            19
+          ]
+        }
+      ],
+      "widgets_values": [
+        1071874802248749,
+        "randomize",
+        12,
+        1,
+        "euler",
+        "normal",
+        1
+      ],
+      "widgets_values_named": {
+        "seed": 1071874802248749,
+        "control_after_generate": "randomize",
+        "steps": 12,
+        "cfg": 1,
+        "sampler_name": "euler",
+        "scheduler": "normal",
+        "denoise": 1
+      }
+    },
+    {
+      "id": 17,
+      "type": "VAEDecode",
+      "pos": [
+        1032.955500984006,
+        1432.3049645968115
+      ],
+      "size": [
+        140,
+        46
+      ],
+      "flags": {},
+      "order": 49,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAEDecode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 19
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 60
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            68,
+            164
+          ]
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "type": "CLIPTextEncode",
+      "pos": [
+        886.457015968873,
+        984.2971257225604
+      ],
+      "size": [
+        304.56640625,
+        88
+      ],
+      "flags": {},
+      "order": 39,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode",
+        "ue_properties": {
+          "widget_ue_connectable": {
+            "text": true
+          },
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 75
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 37
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            28
+          ]
+        }
+      ],
+      "widgets_values": [
+        "zidiusArt, a movie poster, Movie title: \"Good Girls\" \"don't have fangs\" in a beautiful font. on a mostly dark background there is a beautiful woman, she is 25 years old, she has long blonde hair flowing over her shoulders, she has soft pale skin with freckles, she is smiling at the viewer very cheeky, she has vampire fangs, she is leaning with her back against the corner of a brick wall, she is wearing a beautiful summer dress"
+      ],
+      "widgets_values_named": {
+        "text": "zidiusArt, a movie poster, Movie title: \"Good Girls\" \"don't have fangs\" in a beautiful font. on a mostly dark background there is a beautiful woman, she is 25 years old, she has long blonde hair flowing over her shoulders, she has soft pale skin with freckles, she is smiling at the viewer very cheeky, she has vampire fangs, she is leaning with her back against the corner of a brick wall, she is wearing a beautiful summer dress"
+      }
+    },
+    {
+      "id": 22,
+      "type": "CLIPLoader",
+      "pos": [
+        567.3852409439751,
+        984.2971257225604
+      ],
+      "size": [
+        270,
+        106
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CLIPLoader",
+        "ue_properties": {
+          "widget_ue_connectable": {
+            "clip_name": true,
+            "type": true,
+            "device": true
+          },
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            37,
+            39,
+            141
+          ]
+        }
+      ],
+      "widgets_values": [
+        "qwen3vl_4b_bf16.safetensors",
+        "krea2",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3vl_4b_bf16.safetensors",
+        "type": "krea2",
+        "device": "default"
+      }
+    },
+    {
+      "id": 23,
+      "type": "CLIPTextEncode",
+      "pos": [
+        886.457015968873,
+        849.3849451108285
+      ],
+      "size": [
+        308.8130859375001,
+        88
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 40,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode",
+        "ue_properties": {
+          "widget_ue_connectable": {
+            "text": true
+          },
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 76
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 39
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            40
+          ]
+        }
+      ],
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "text": ""
+      }
+    },
+    {
+      "id": 24,
+      "type": "UNETLoader",
+      "pos": [
+        567.3852409439751,
+        1153.6704451108285
+      ],
+      "size": [
+        270,
+        82
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "UNETLoader",
+        "ue_properties": {
+          "widget_ue_connectable": {
+            "unet_name": true,
+            "weight_dtype": true
+          },
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            62
+          ]
+        }
+      ],
+      "widgets_values": [
+        "krealism_v31TurboNvfp4.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "krealism_v31TurboNvfp4.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    {
+      "id": 25,
+      "type": "VAELoader",
+      "pos": [
+        567.3852409439751,
+        849.3849451108285
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAELoader",
+        "ue_properties": {
+          "widget_ue_connectable": {
+            "vae_name": true
+          },
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            60
+          ]
+        }
+      ],
+      "widgets_values": [
+        "krea2VAEOriginalVAE_v10.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "krea2VAEOriginalVAE_v10.safetensors"
+      }
+    },
+    {
+      "id": 30,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        1268.9021177878185,
+        1154.3823452967708
+      ],
+      "size": [
+        270,
+        82
+      ],
+      "flags": {},
+      "order": 45,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly",
+        "ue_properties": {
+          "widget_ue_connectable": {
+            "lora_name": true,
+            "strength_model": true
+          },
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 131
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            58
+          ]
+        }
+      ],
+      "widgets_values": [
+        "krea 2\\krea2RealismV1V2_krea2RealismV2Lora.safetensors",
+        1
+      ],
+      "widgets_values_named": {
+        "lora_name": "krea 2\\krea2RealismV1V2_krea2RealismV2Lora.safetensors",
+        "strength_model": 1
+      }
+    },
+    {
+      "id": 31,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        1268.9021177878185,
+        859.0707894005985
+      ],
+      "size": [
+        270,
+        82
+      ],
+      "flags": {},
+      "order": 29,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly",
+        "ue_properties": {
+          "widget_ue_connectable": {
+            "lora_name": true,
+            "strength_model": true
+          },
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 62
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            130
+          ]
+        }
+      ],
+      "widgets_values": [
+        "krea 2\\krea2_Enhancer.safetensors",
+        1
+      ],
+      "widgets_values_named": {
+        "lora_name": "krea 2\\krea2_Enhancer.safetensors",
+        "strength_model": 1
+      }
+    },
+    {
+      "id": 37,
+      "type": "SaveImage",
+      "pos": [
+        1494.2978475282446,
+        -325.4335816453762
+      ],
+      "size": [
+        607.4579100095084,
+        512.2188110351562
+      ],
+      "flags": {},
+      "order": 50,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SaveImage",
+        "ue_properties": {
+          "widget_ue_connectable": {
+            "filename_prefix": true
+          },
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 68
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "ComfyUI"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "ComfyUI"
+      }
+    },
+    {
+      "id": 39,
+      "type": "UniversalDNADecoder",
+      "pos": [
+        579.4270786261422,
+        290.6284715585232
+      ],
+      "size": [
+        911.5907199948979,
+        304
+      ],
+      "flags": {},
+      "order": 35,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "UniversalDNADecoder",
+        "ue_properties": {
+          "version": "8.0.1",
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "title_regex": null,
+          "input_regex": null,
+          "group_regex": null,
+          "title_regex_invert": false,
+          "input_regex_invert": false,
+          "group_regex_invert": false,
+          "apply_to_unrepeated": 0,
+          "send_to_any": 0,
+          "string_to_combo": 0,
+          "repeated_type_rule": 0,
+          "group_restricted": 0,
+          "color_restricted": 0
+        }
+      },
+      "inputs": [
+        {
+          "name": "random_seed",
+          "type": "INT",
+          "widget": {
+            "name": "random_seed"
+          },
+          "link": 152
+        },
+        {
+          "name": "dna_sequence",
+          "type": "STRING",
+          "widget": {
+            "name": "dna_sequence"
+          },
+          "link": 169
+        },
+        {
+          "name": "schema_override",
+          "shape": 7,
+          "type": "STRING",
+          "link": 170
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive_prompt",
+          "type": "STRING",
+          "links": [
+            75
+          ]
+        },
+        {
+          "name": "negative_prompt",
+          "type": "STRING",
+          "links": [
+            76
+          ]
+        },
+        {
+          "name": "genetic_seed",
+          "type": "INT",
+          "links": [
+            77
+          ]
+        },
+        {
+          "name": "decoded_summary",
+          "type": "STRING",
+          "links": [
+            74
+          ]
+        },
+        {
+          "name": "active_dna",
+          "type": "STRING",
+          "links": [
+            102,
+            165
+          ]
+        }
+      ],
+      "widgets_values": [
+        "aether_conduits.json",
+        "TCG / RPG Card Art",
+        false,
+        90,
+        "STM:Ww|LEAF:ss|PIG:Bb|EPI:Mm|MUT:cryo",
+        "",
+        ""
+      ],
+      "widgets_values_named": {
+        "schema_file": "aether_conduits.json",
+        "render_mode": "TCG / RPG Card Art",
+        "random_sequence": false,
+        "random_seed": 90,
+        "dna_sequence": "STM:Ww|LEAF:ss|PIG:Bb|EPI:Mm|MUT:cryo",
+        "override_subject": "",
+        "decoder_res_note": ""
+      }
+    },
+    {
+      "id": 40,
+      "type": "UniversalDNABreeder",
+      "pos": [
+        -691.4333937911956,
+        306.86976469974263
+      ],
+      "size": [
+        996.7318133544923,
+        216.58262366778678
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "UniversalDNABreeder",
+        "ue_properties": {
+          "version": "8.0.1",
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "title_regex": null,
+          "input_regex": null,
+          "group_regex": null,
+          "title_regex_invert": false,
+          "input_regex_invert": false,
+          "group_regex_invert": false,
+          "apply_to_unrepeated": 0,
+          "send_to_any": 0,
+          "string_to_combo": 0,
+          "repeated_type_rule": 0,
+          "group_restricted": 0,
+          "color_restricted": 0
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "child_dna",
+          "type": "STRING",
+          "links": []
+        },
+        {
+          "name": "breeding_log",
+          "type": "STRING",
+          "links": [
+            73
+          ]
+        }
+      ],
+      "widgets_values": [
+        "winged_fantasy_creatures.json",
+        "SKN:VV|HRN:HH|FNG:VV|WNG:FF|TAIL:tt|BLD:0.65|AURA:15|ATR:ash_cloak|EPI:Zz|MUT:cyborg_arm",
+        "SKN:PP|HRN:hh|FNG:vv|DORS:CC|TAIL:TT|BLD:2.40|AURA:95|ATR:obsidian_plate|EPI:Zz|MUT:crystal_spines",
+        0.1,
+        101,
+        "fixed"
+      ],
+      "widgets_values_named": {
+        "schema_file": "winged_fantasy_creatures.json",
+        "parent_a_dna": "SKN:VV|HRN:HH|FNG:VV|WNG:FF|TAIL:tt|BLD:0.65|AURA:15|ATR:ash_cloak|EPI:Zz|MUT:cyborg_arm",
+        "parent_b_dna": "SKN:PP|HRN:hh|FNG:vv|DORS:CC|TAIL:TT|BLD:2.40|AURA:95|ATR:obsidian_plate|EPI:Zz|MUT:crystal_spines",
+        "mutation_rate": 0.1,
+        "seed": 101,
+        "control_after_generate": "fixed"
+      }
+    },
+    {
+      "id": 41,
+      "type": "ShowText|pysssss",
+      "pos": [
+        -691.4333937911956,
+        573.5746580102898
+      ],
+      "size": [
+        996.7318133544921,
+        363.8256066894532
+      ],
+      "flags": {},
+      "order": 30,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "ShowText|pysssss",
+        "ue_properties": {
+          "version": "8.0.1",
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "title_regex": null,
+          "input_regex": null,
+          "group_regex": null,
+          "title_regex_invert": false,
+          "input_regex_invert": false,
+          "group_regex_invert": false,
+          "apply_to_unrepeated": 0,
+          "send_to_any": 0,
+          "string_to_combo": 0,
+          "repeated_type_rule": 0,
+          "group_restricted": 0,
+          "color_restricted": 0
+        }
+      },
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 73
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "shape": 6,
+          "type": "STRING",
+          "links": null
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "type": "ShowText|pysssss",
+      "pos": [
+        1494.2978475282446,
+        290.6284715585232
+      ],
+      "size": [
+        289.73143964295434,
+        439.0861031857357
+      ],
+      "flags": {},
+      "order": 41,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ShowText|pysssss",
+        "ue_properties": {
+          "version": "8.0.1",
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "title_regex": null,
+          "input_regex": null,
+          "group_regex": null,
+          "title_regex_invert": false,
+          "input_regex_invert": false,
+          "group_regex_invert": false,
+          "apply_to_unrepeated": 0,
+          "send_to_any": 0,
+          "string_to_combo": 0,
+          "repeated_type_rule": 0,
+          "group_restricted": 0,
+          "color_restricted": 0
+        }
+      },
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 74
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "shape": 6,
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "Schema: Aether Conduits & Leyline Wells [TCG / RPG Card Art | MANUAL / COMPOSER]\nActive DNA: FORM:root|AFFINITY:AA|ANCHOR:RR|SURGE:0.74|BIOME:grove|FORM:root\nFORM (root) [structure]: ancient petrified heart-tree intertwined with glowing bioluminescent ley-roots\nAFFINITY (AA) [element]: ultraviolet starlight, astral nebula wisps, and prismatic violet lightning\nANCHOR (RR) [structure]: Floating concentric rune-carved stone rings\nSURGE (0.74) [output]: overcharged celestial vortex discharging crackling arcs of pure mana -> erupting with an overcharged celestial vortex and crackling arcs of pure mana\nBIOME (grove) [environment]: misty primeval forest clearing with towering ancient trees"
+      ],
+      "widgets_values_named": {
+        "text_0": "Schema: Aether Conduits & Leyline Wells [TCG / RPG Card Art | MANUAL / COMPOSER]\nActive DNA: FORM:root|AFFINITY:AA|ANCHOR:RR|SURGE:0.74|BIOME:grove|FORM:root\nFORM (root) [structure]: ancient petrified heart-tree intertwined with glowing bioluminescent ley-roots\nAFFINITY (AA) [element]: ultraviolet starlight, astral nebula wisps, and prismatic violet lightning\nANCHOR (RR) [structure]: Floating concentric rune-carved stone rings\nSURGE (0.74) [output]: overcharged celestial vortex discharging crackling arcs of pure mana -> erupting with an overcharged celestial vortex and crackling arcs of pure mana\nBIOME (grove) [environment]: misty primeval forest clearing with towering ancient trees"
+      }
+    },
+    {
+      "id": 46,
+      "type": "PrimitiveString",
+      "pos": [
+        -1083.0819671614024,
+        803.4078134701682
+      ],
+      "size": [
+        289.73143964295457,
+        82
+      ],
+      "flags": {},
+      "order": 32,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "PrimitiveString",
+        "ue_properties": {
+          "version": "8.0.1",
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "title_regex": null,
+          "input_regex": null,
+          "group_regex": null,
+          "title_regex_invert": false,
+          "input_regex_invert": false,
+          "group_regex_invert": false,
+          "apply_to_unrepeated": 0,
+          "send_to_any": 0,
+          "string_to_combo": 0,
+          "repeated_type_rule": 0,
+          "group_restricted": 0,
+          "color_restricted": 0
+        }
+      },
+      "inputs": [
+        {
+          "name": "value",
+          "type": "STRING",
+          "widget": {
+            "name": "value"
+          },
+          "link": 86
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "Starter DNA",
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "value": ""
+      }
+    },
+    {
+      "id": 47,
+      "type": "DNASchemaBuilder",
+      "pos": [
+        -1529.8152252026182,
+        294.4078134701683
+      ],
+      "size": [
+        400,
+        591
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "DNASchemaBuilder",
+        "ue_properties": {
+          "version": "8.0.1",
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "title_regex": null,
+          "input_regex": null,
+          "group_regex": null,
+          "title_regex_invert": false,
+          "input_regex_invert": false,
+          "group_regex_invert": false,
+          "apply_to_unrepeated": 0,
+          "send_to_any": 0,
+          "string_to_combo": 0,
+          "repeated_type_rule": 0,
+          "group_restricted": 0,
+          "color_restricted": 0
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "saved_schema_file",
+          "type": "STRING",
+          "links": [
+            132
+          ]
+        },
+        {
+          "name": "starter_dna",
+          "type": "STRING",
+          "links": [
+            86
+          ]
+        },
+        {
+          "name": "generated_json_preview",
+          "type": "STRING",
+          "links": [
+            88
+          ]
+        }
+      ],
+      "widgets_values": [
+        "dungeon_containers.json",
+        "dungeon containers like crates, boxes, sacks, vases, urns and pots, assets that can be used in game creation, materials like wood, marble, metals, stones, clays ect.",
+        6,
+        "Isolated 3D Asset (TRELLIS.2)",
+        "http://10.0.0.108:1234/v1/chat/completions",
+        "google/gemma-4-12b-qat",
+        0.4,
+        1377403303,
+        "randomize"
+      ],
+      "widgets_values_named": {
+        "schema_filename": "dungeon_containers.json",
+        "theme_description": "dungeon containers like crates, boxes, sacks, vases, urns and pots, assets that can be used in game creation, materials like wood, marble, metals, stones, clays ect.",
+        "num_loci": 6,
+        "asset_framing": "Isolated 3D Asset (TRELLIS.2)",
+        "api_url": "http://10.0.0.108:1234/v1/chat/completions",
+        "model_name": "google/gemma-4-12b-qat",
+        "temperature": 0.4,
+        "seed": 1377403303,
+        "control_after_generate": "randomize"
+      }
+    },
+    {
+      "id": 48,
+      "type": "SaveText",
+      "pos": [
+        -1078.3505275184477,
+        294.4078134701683
+      ],
+      "size": [
+        285,
+        222
+      ],
+      "flags": {},
+      "order": 31,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "SaveText",
+        "ue_properties": {
+          "version": "8.0.1",
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "title_regex": null,
+          "input_regex": null,
+          "group_regex": null,
+          "title_regex_invert": false,
+          "input_regex_invert": false,
+          "group_regex_invert": false,
+          "apply_to_unrepeated": 0,
+          "send_to_any": 0,
+          "string_to_combo": 0,
+          "repeated_type_rule": 0,
+          "group_restricted": 0,
+          "color_restricted": 0
+        }
+      },
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 132
+        }
+      ],
+      "outputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "Saved Json File",
+      "widgets_values": [
+        "ComfyUI",
+        "json"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "ComfyUI",
+        "format": "json"
+      }
+    },
+    {
+      "id": 49,
+      "type": "Text Multiline",
+      "pos": [
+        -1083.0819671614024,
+        572.4078134701681
+      ],
+      "size": [
+        289.73143964295457,
+        179
+      ],
+      "flags": {},
+      "order": 33,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "Text Multiline",
+        "ue_properties": {
+          "version": "8.0.1",
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "title_regex": null,
+          "input_regex": null,
+          "group_regex": null,
+          "title_regex_invert": false,
+          "input_regex_invert": false,
+          "group_regex_invert": false,
+          "apply_to_unrepeated": 0,
+          "send_to_any": 0,
+          "string_to_combo": 0,
+          "repeated_type_rule": 0,
+          "group_restricted": 0,
+          "color_restricted": 0
+        }
+      },
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 88
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "json file preview",
+      "widgets_values": [
+        "",
+        false
+      ],
+      "widgets_values_named": {
+        "text": "",
+        "dynamic_prompts": false
+      }
+    },
+    {
+      "id": 50,
+      "type": "SeedNode",
+      "pos": [
+        559.8405274039316,
+        647.7145747442589
+      ],
+      "size": [
+        458.8972223099041,
+        82
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SeedNode",
+        "ue_properties": {
+          "version": "8.0.1",
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "title_regex": null,
+          "input_regex": null,
+          "group_regex": null,
+          "title_regex_invert": false,
+          "input_regex_invert": false,
+          "group_regex_invert": false,
+          "apply_to_unrepeated": 0,
+          "send_to_any": 0,
+          "string_to_combo": 0,
+          "repeated_type_rule": 0,
+          "group_restricted": 0,
+          "color_restricted": 0
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "seed",
+          "type": "INT",
+          "links": [
+            152
+          ]
+        }
+      ],
+      "widgets_values": [
+        324266607405731,
+        "randomize"
+      ],
+      "widgets_values_named": {
+        "seed": 324266607405731,
+        "control_after_generate": "randomize"
+      }
+    },
+    {
+      "id": 53,
+      "type": "ShowText|pysssss",
+      "pos": [
+        1032.955500984006,
+        647.7145747442589
+      ],
+      "size": [
+        469,
+        100.00005910739733
+      ],
+      "flags": {},
+      "order": 42,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ShowText|pysssss",
+        "ue_properties": {
+          "version": "8.0.1",
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "title_regex": null,
+          "input_regex": null,
+          "group_regex": null,
+          "title_regex_invert": false,
+          "input_regex_invert": false,
+          "group_regex_invert": false,
+          "apply_to_unrepeated": 0,
+          "send_to_any": 0,
+          "string_to_combo": 0,
+          "repeated_type_rule": 0,
+          "group_restricted": 0,
+          "color_restricted": 0
+        }
+      },
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 102
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "shape": 6,
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "DNA Sequence of generated image (copy paste to Parent A or B)",
+      "widgets_values": [
+        "FORM:root|AFFINITY:AA|ANCHOR:RR|SURGE:0.74|BIOME:grove|FORM:root"
+      ],
+      "widgets_values_named": {
+        "text_0": "FORM:root|AFFINITY:AA|ANCHOR:RR|SURGE:0.74|BIOME:grove|FORM:root"
+      }
+    },
+    {
+      "id": 66,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        1268.9021177878185,
+        1006.7265673486845
+      ],
+      "size": [
+        270,
+        82
+      ],
+      "flags": {},
+      "order": 37,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly",
+        "ue_properties": {
+          "widget_ue_connectable": {
+            "lora_name": true,
+            "strength_model": true
+          },
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 130
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            131
+          ]
+        }
+      ],
+      "widgets_values": [
+        "krea 2\\Detailer-KREA2.safetensors",
+        0.7
+      ],
+      "widgets_values_named": {
+        "lora_name": "krea 2\\Detailer-KREA2.safetensors",
+        "strength_model": 0.7
+      }
+    },
+    {
+      "id": 69,
+      "type": "Note",
+      "pos": [
+        -141.70158043670347,
+        114.61948015970518
+      ],
+      "size": [
+        447,
+        88
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [],
+      "widgets_values": [
+        "Enable Group to use.\nCopy and paste 2 generated image DNA's to parent A and parent B slots"
+      ],
+      "widgets_values_named": {
+        "text": "Enable Group to use.\nCopy and paste 2 generated image DNA's to parent A and parent B slots"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 73,
+      "type": "MarkdownNote",
+      "pos": [
+        542.2891385588837,
+        -118.661063708102
+      ],
+      "size": [
+        941.1405200800616,
+        305.44629309788206
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [],
+      "widgets_values": [
+        "🧬 UNIVERSAL DNA SEQUENCE DECODER — QUICK START GUIDE\n\nWhat It Does:\nTurns structured genetic codes (e.g., TYPE:SD|MAT:OC|GUARD:dragon_fangs) into deterministic, game-ready image prompts and locked seeds. Every trait follows real Mendelian, Codominant (hybrid blending), or Epistasis (rare mutation override) rules.\n\n⚙️ Controls & Settings:\n• schema_file: Pick your asset category (creatures, plants, melee/ranged weapons, armor, potions, relics, talismans, rings, etc.).\n• render_mode:\n   - 3D Asset (TRELLIS): Frames the full object/creature cleanly on a uniform mid-gray studio backdrop with solid geometry (strips smoke/fire/particles) — ready for 3D .glb meshing.\n   - Scene / Art Mode: Places the specimen in rich dark-fantasy lighting and atmospheric habitats with full glowing/elemental effects.\n• random_sequence:\n   - Random ON: Generates a brand-new procedural specimen from `random_seed` (includes a 15% chance for rare Epistasis mutations).\n   - Manual / Slotted: Decodes the exact string in `dna_sequence` (or accepts live offspring DNA from `Universal DNA Sequence Breeder` / `Image to DNA Genome Allocator`).\n• override_subject: Optional. Leave blank to use the schema's default subject, or type a custom base subject (e.g., \"cyberpunk wolf\" or \"elven greatsword\").\n\n🔌 Output Pins:\n• positive_prompt → Wire to your Positive CLIP Text Encode.\n• negative_prompt → Wire to your Negative CLIP Text Encode.\n• genetic_seed → Wire to your KSampler `seed` (keeps identical DNA strings visually consistent).\n• decoded_summary → Wire to a Show Text node to inspect active alleles and hybrid traits.\n• active_dna → Wire to `Universal DNA Sequence Breeder` (`parent_a_dna` / `parent_b_dna`) to cross-breed this specimen!"
+      ],
+      "widgets_values_named": {
+        "text": "🧬 UNIVERSAL DNA SEQUENCE DECODER — QUICK START GUIDE\n\nWhat It Does:\nTurns structured genetic codes (e.g., TYPE:SD|MAT:OC|GUARD:dragon_fangs) into deterministic, game-ready image prompts and locked seeds. Every trait follows real Mendelian, Codominant (hybrid blending), or Epistasis (rare mutation override) rules.\n\n⚙️ Controls & Settings:\n• schema_file: Pick your asset category (creatures, plants, melee/ranged weapons, armor, potions, relics, talismans, rings, etc.).\n• render_mode:\n   - 3D Asset (TRELLIS): Frames the full object/creature cleanly on a uniform mid-gray studio backdrop with solid geometry (strips smoke/fire/particles) — ready for 3D .glb meshing.\n   - Scene / Art Mode: Places the specimen in rich dark-fantasy lighting and atmospheric habitats with full glowing/elemental effects.\n• random_sequence:\n   - Random ON: Generates a brand-new procedural specimen from `random_seed` (includes a 15% chance for rare Epistasis mutations).\n   - Manual / Slotted: Decodes the exact string in `dna_sequence` (or accepts live offspring DNA from `Universal DNA Sequence Breeder` / `Image to DNA Genome Allocator`).\n• override_subject: Optional. Leave blank to use the schema's default subject, or type a custom base subject (e.g., \"cyberpunk wolf\" or \"elven greatsword\").\n\n🔌 Output Pins:\n• positive_prompt → Wire to your Positive CLIP Text Encode.\n• negative_prompt → Wire to your Negative CLIP Text Encode.\n• genetic_seed → Wire to your KSampler `seed` (keeps identical DNA strings visually consistent).\n• decoded_summary → Wire to a Show Text node to inspect active alleles and hybrid traits.\n• active_dna → Wire to `Universal DNA Sequence Breeder` (`parent_a_dna` / `parent_b_dna`) to cross-breed this specimen!"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 76,
+      "type": "MarkdownNote",
+      "pos": [
+        326.9739272745163,
+        572.4078134701681
+      ],
+      "size": [
+        210,
+        88
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [],
+      "widgets_values": [
+        "Route child_DNA to DNA Decoder dna_squence input to use"
+      ],
+      "widgets_values_named": {
+        "text": "Route child_DNA to DNA Decoder dna_squence input to use"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 77,
+      "type": "MarkdownNote",
+      "pos": [
+        -2149.852855221875,
+        252.93558067106738
+      ],
+      "size": [
+        590.6596019897459,
+        660.8987288795222
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [],
+      "widgets_values": [
+        "🧬 DNA SCHEMA BUILDER — QUICK START GUIDE\n\nWhat It Does: Uses a local LLM (LM Studio / Ollama / OpenAI-compatible API) to architect brand-new genetic JSON schemas from a plain-English theme description—automatically generating codominant, Mendelian, polygenic, and lookup loci plus domain-matched card naming and lore pools.\n\n⚙️ Controls & Settings:\n\n• `schema_filename`: Output filename saved inside your `schemas/` folder (e.g., `cyber_insects.json`).\n\n• `theme_description`: Describe the creature, weapon, plant, or relic family and key visual traits you want to generate.\n\n• `num_loci`: Number of gene slots (`3` to `10`) to create in the schema.\n\n• `asset_framing`:\n  \n• `Character / Creature Portrait`: Tunes prefixes/suffixes for dramatic concept art and atmospheric lighting.\n  \n• `Isolated 3D Asset (TRELLIS.2)`: Tunes framing for solid neutral light-gray studio backdrops ready for 3D meshing.\n\n• `api_url` / `model_name`: Endpoint (`http://127.0.0.1:1234`) and loaded model ID for schema generation.\n\n• `temperature` / `seed`: Controls creativity vs. strict structural adherence.\n\n🔌 Output Pins:\n\n• `saved_schema_file` → Wire directly into `schema_override` on `Universal DNA Sequence Decoder`, `DNA Card Forger`, or `DNA Sequence Breeder`.\n\n• `starter_dna` → Wire into `dna_sequence` on `Universal DNA Sequence Decoder` to immediately test the new schema's default hybrid specimen.\n\n• `generated_json_preview` → Wire to a `Show Text` node to inspect or copy the generated JSON schema."
+      ],
+      "widgets_values_named": {
+        "text": "🧬 DNA SCHEMA BUILDER — QUICK START GUIDE\n\nWhat It Does: Uses a local LLM (LM Studio / Ollama / OpenAI-compatible API) to architect brand-new genetic JSON schemas from a plain-English theme description—automatically generating codominant, Mendelian, polygenic, and lookup loci plus domain-matched card naming and lore pools.\n\n⚙️ Controls & Settings:\n\n• `schema_filename`: Output filename saved inside your `schemas/` folder (e.g., `cyber_insects.json`).\n\n• `theme_description`: Describe the creature, weapon, plant, or relic family and key visual traits you want to generate.\n\n• `num_loci`: Number of gene slots (`3` to `10`) to create in the schema.\n\n• `asset_framing`:\n  \n• `Character / Creature Portrait`: Tunes prefixes/suffixes for dramatic concept art and atmospheric lighting.\n  \n• `Isolated 3D Asset (TRELLIS.2)`: Tunes framing for solid neutral light-gray studio backdrops ready for 3D meshing.\n\n• `api_url` / `model_name`: Endpoint (`http://127.0.0.1:1234`) and loaded model ID for schema generation.\n\n• `temperature` / `seed`: Controls creativity vs. strict structural adherence.\n\n🔌 Output Pins:\n\n• `saved_schema_file` → Wire directly into `schema_override` on `Universal DNA Sequence Decoder`, `DNA Card Forger`, or `DNA Sequence Breeder`.\n\n• `starter_dna` → Wire into `dna_sequence` on `Universal DNA Sequence Decoder` to immediately test the new schema's default hybrid specimen.\n\n• `generated_json_preview` → Wire to a `Show Text` node to inspect or copy the generated JSON schema."
+      },
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 78,
+      "type": "MarkdownNote",
+      "pos": [
+        1693.0268025329988,
+        -477.25794031228725
+      ],
+      "size": [
+        210,
+        88
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [],
+      "widgets_values": [
+        "3D Asset Mode Output images can be used for making 3d assets with Trellis or other workflows"
+      ],
+      "widgets_values_named": {
+        "text": "3D Asset Mode Output images can be used for making 3d assets with Trellis or other workflows"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 79,
+      "type": "ImageToDNAAllocator",
+      "pos": [
+        -306.2350590560247,
+        1037.2419512264541
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 38,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "ImageToDNAAllocator",
+        "ue_properties": {
+          "version": "8.0.1",
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "title_regex": null,
+          "input_regex": null,
+          "group_regex": null,
+          "title_regex_invert": false,
+          "input_regex_invert": false,
+          "group_regex_invert": false,
+          "apply_to_unrepeated": 0,
+          "send_to_any": 0,
+          "string_to_combo": 0,
+          "repeated_type_rule": 0,
+          "group_restricted": 0,
+          "color_restricted": 0
+        }
+      },
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 147
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 141
+        },
+        {
+          "name": "vision_caption",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "vision_caption"
+          },
+          "link": 144
+        }
+      ],
+      "outputs": [
+        {
+          "name": "allocated_dna",
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "name": "matched_schema",
+          "type": "STRING",
+          "links": [
+            145
+          ]
+        },
+        {
+          "name": "suggested_subject",
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "name": "confidence_report",
+          "type": "STRING",
+          "links": [
+            146
+          ]
+        }
+      ],
+      "widgets_values": [
+        "auto_detect",
+        0.28,
+        ""
+      ],
+      "widgets_values_named": {
+        "schema_mode": "auto_detect",
+        "epistasis_threshold": 0.28,
+        "vision_caption": ""
+      }
+    },
+    {
+      "id": 80,
+      "type": "LoadImage",
+      "pos": [
+        -652.3477270159962,
+        1231.6419512264533
+      ],
+      "size": [
+        304.56640625000006,
+        462.7999999999997
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "LoadImage",
+        "ue_properties": {
+          "version": "8.0.1",
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "title_regex": null,
+          "input_regex": null,
+          "group_regex": null,
+          "title_regex_invert": false,
+          "input_regex_invert": false,
+          "group_regex_invert": false,
+          "apply_to_unrepeated": 0,
+          "send_to_any": 0,
+          "string_to_combo": 0,
+          "repeated_type_rule": 0,
+          "group_restricted": 0,
+          "color_restricted": 0
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            143,
+            147
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "ComfyUI_00547_.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "ComfyUI_00547_.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 81,
+      "type": "Florence2Run",
+      "pos": [
+        -309.2477270159961,
+        1322.3419512264536
+      ],
+      "size": [
+        400,
+        364
+      ],
+      "flags": {},
+      "order": 34,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "Florence2Run",
+        "ue_properties": {
+          "version": "8.0.1",
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "title_regex": null,
+          "input_regex": null,
+          "group_regex": null,
+          "title_regex_invert": false,
+          "input_regex_invert": false,
+          "group_regex_invert": false,
+          "apply_to_unrepeated": 0,
+          "send_to_any": 0,
+          "string_to_combo": 0,
+          "repeated_type_rule": 0,
+          "group_restricted": 0,
+          "color_restricted": 0
+        }
+      },
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 143
+        },
+        {
+          "name": "florence2_model",
+          "type": "FL2MODEL",
+          "link": 142
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "links": null
+        },
+        {
+          "name": "caption",
+          "type": "STRING",
+          "links": [
+            144
+          ]
+        },
+        {
+          "name": "data",
+          "type": "JSON",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "",
+        "region_caption",
+        true,
+        false,
+        1024,
+        3,
+        true,
+        "",
+        903745549513988,
+        "randomize"
+      ],
+      "widgets_values_named": {
+        "text_input": "",
+        "task": "region_caption",
+        "fill_mask": true,
+        "keep_model_loaded": false,
+        "max_new_tokens": 1024,
+        "num_beams": 3,
+        "do_sample": true,
+        "output_mask_select": "",
+        "seed": 903745549513988,
+        "control_after_generate": "randomize"
+      }
+    },
+    {
+      "id": 82,
+      "type": "Florence2ModelLoader",
+      "pos": [
+        -665.0899145159962,
+        1053.9419512264535
+      ],
+      "size": [
+        295.484375,
+        106
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "Florence2ModelLoader",
+        "ue_properties": {
+          "version": "8.0.1",
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "title_regex": null,
+          "input_regex": null,
+          "group_regex": null,
+          "title_regex_invert": false,
+          "input_regex_invert": false,
+          "group_regex_invert": false,
+          "apply_to_unrepeated": 0,
+          "send_to_any": 0,
+          "string_to_combo": 0,
+          "repeated_type_rule": 0,
+          "group_restricted": 0,
+          "color_restricted": 0
+        }
+      },
+      "inputs": [
+        {
+          "name": "lora",
+          "shape": 7,
+          "type": "PEFTLORA",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "florence2_model",
+          "type": "FL2MODEL",
+          "links": [
+            142
+          ]
+        }
+      ],
+      "widgets_values": [
+        "Florence-2-large-ft",
+        "fp16",
+        false
+      ],
+      "widgets_values_named": {
+        "model": "Florence-2-large-ft",
+        "precision": "fp16",
+        "convert_to_safetensors": false
+      }
+    },
+    {
+      "id": 83,
+      "type": "ShowText|pysssss",
+      "pos": [
+        144.05973280014211,
+        1149.4028074248
+      ],
+      "size": [
+        270.00000000000006,
+        62.000000000000085
+      ],
+      "flags": {},
+      "order": 46,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "ShowText|pysssss",
+        "ue_properties": {
+          "version": "8.0.1",
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "title_regex": null,
+          "input_regex": null,
+          "group_regex": null,
+          "title_regex_invert": false,
+          "input_regex_invert": false,
+          "group_regex_invert": false,
+          "apply_to_unrepeated": 0,
+          "send_to_any": 0,
+          "string_to_combo": 0,
+          "repeated_type_rule": 0,
+          "group_restricted": 0,
+          "color_restricted": 0
+        }
+      },
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 145
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "shape": 6,
+          "type": "STRING",
+          "links": null
+        }
+      ]
+    },
+    {
+      "id": 84,
+      "type": "ShowText|pysssss",
+      "pos": [
+        144.05973280014211,
+        1537.4006228593307
+      ],
+      "size": [
+        270.0000000000001,
+        157.0413283671229
+      ],
+      "flags": {},
+      "order": 47,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "ShowText|pysssss",
+        "ue_properties": {
+          "version": "8.0.1",
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "title_regex": null,
+          "input_regex": null,
+          "group_regex": null,
+          "title_regex_invert": false,
+          "input_regex_invert": false,
+          "group_regex_invert": false,
+          "apply_to_unrepeated": 0,
+          "send_to_any": 0,
+          "string_to_combo": 0,
+          "repeated_type_rule": 0,
+          "group_restricted": 0,
+          "color_restricted": 0
+        }
+      },
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 146
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "shape": 6,
+          "type": "STRING",
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": 85,
+      "type": "MarkdownNote",
+      "pos": [
+        -1292.1664427723294,
+        1005.8643695561187
+      ],
+      "size": [
+        558.091525140381,
+        738.8642600947479
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [],
+      "widgets_values": [
+        "🔍 IMAGE TO DNA GENOME ALLOCATOR — QUICK START GUIDE\n\nWhat It Does:\nScans any existing image (concept art, game screenshot, photo, or previous render), automatically detects which `.json` schema best fits it, and reverse-engineers a matching `LOCUS:ALLELE` DNA string so you can clone or cross-breed external art with your procedural library.\n\n⚙️ Controls & Inputs:\n\n• image: Wire from a `Load Image` node (or any generated image output).\n\n• clip: Wire from your checkpoint/CLIP loader (`Load Checkpoint`, `DualCLIPLoader`, or `CLIPLoader`).\n\n• vision_caption (Optional — Highly Recommended): Wire `Florence2Run` (`task: more_detailed_caption`) output here. Especially important when using text-only CLIP encoders (like Z-Image Turbo / Gemma / T5) so the allocator can \"see\" exact horns, materials, silhouettes, and colors.\n\n• schema_mode:\n   - auto_detect: Automatically scores the image against every `.json` file in `schemas/` and picks the closest domain.\n   - Manual `.json` selection: Locks allocation to a specific schema (e.g., `melee_weapons.json` or `cyber_insects.json`).\n\n• epistasis_threshold: Similarity score required to trigger rare recessive Epistasis overrides (default `0.28`; raise to `0.35+` if rare curses/relics trigger too often).\n\n🔌 Output Pins:\n\n• allocated_dna → Wire to `Universal DNA Sequence Decoder` (`dna_sequence` with `random_sequence: Manual / Slotted`) to re-render in your studio/3D style, OR wire to `Universal DNA Sequence Breeder` (`parent_a_dna`) to breed it with another specimen!\n\n• matched_schema → Wire to a Show Text node to see which schema won auto-detection (or convert `schema_file` to input on Decoder/Breeder and wire directly).\n\n• suggested_subject → Outputs the matched schema's `base_subject` (leave unplugged unless overriding subject).\n\n• confidence_report → Wire to a Show Text node to inspect per-locus similarity scores and triggered mutations.\n\n💡 Pro Tip:\nPut `Load Image` + `Florence2Run` + `Image to DNA Genome Allocator` inside a ComfyUI Group and toggle it with `Fast Groups Bypasser (rgthree)` (or `Ctrl + M` Mute) whenever you want to run purely procedural generation without loading Florence-2."
+      ],
+      "widgets_values_named": {
+        "text": "🔍 IMAGE TO DNA GENOME ALLOCATOR — QUICK START GUIDE\n\nWhat It Does:\nScans any existing image (concept art, game screenshot, photo, or previous render), automatically detects which `.json` schema best fits it, and reverse-engineers a matching `LOCUS:ALLELE` DNA string so you can clone or cross-breed external art with your procedural library.\n\n⚙️ Controls & Inputs:\n\n• image: Wire from a `Load Image` node (or any generated image output).\n\n• clip: Wire from your checkpoint/CLIP loader (`Load Checkpoint`, `DualCLIPLoader`, or `CLIPLoader`).\n\n• vision_caption (Optional — Highly Recommended): Wire `Florence2Run` (`task: more_detailed_caption`) output here. Especially important when using text-only CLIP encoders (like Z-Image Turbo / Gemma / T5) so the allocator can \"see\" exact horns, materials, silhouettes, and colors.\n\n• schema_mode:\n   - auto_detect: Automatically scores the image against every `.json` file in `schemas/` and picks the closest domain.\n   - Manual `.json` selection: Locks allocation to a specific schema (e.g., `melee_weapons.json` or `cyber_insects.json`).\n\n• epistasis_threshold: Similarity score required to trigger rare recessive Epistasis overrides (default `0.28`; raise to `0.35+` if rare curses/relics trigger too often).\n\n🔌 Output Pins:\n\n• allocated_dna → Wire to `Universal DNA Sequence Decoder` (`dna_sequence` with `random_sequence: Manual / Slotted`) to re-render in your studio/3D style, OR wire to `Universal DNA Sequence Breeder` (`parent_a_dna`) to breed it with another specimen!\n\n• matched_schema → Wire to a Show Text node to see which schema won auto-detection (or convert `schema_file` to input on Decoder/Breeder and wire directly).\n\n• suggested_subject → Outputs the matched schema's `base_subject` (leave unplugged unless overriding subject).\n\n• confidence_report → Wire to a Show Text node to inspect per-locus similarity scores and triggered mutations.\n\n💡 Pro Tip:\nPut `Load Image` + `Florence2Run` + `Image to DNA Genome Allocator` inside a ComfyUI Group and toggle it with `Fast Groups Bypasser (rgthree)` (or `Ctrl + M` Mute) whenever you want to run purely procedural generation without loading Florence-2."
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 88,
+      "type": "WASResolutionSelector",
+      "pos": [
+        567.3852409439751,
+        1286.3419512264536
+      ],
+      "size": [
+        308.8130859375,
+        408
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "WASResolutionSelector",
+        "ue_properties": {
+          "version": "8.0.1",
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "title_regex": null,
+          "input_regex": null,
+          "group_regex": null,
+          "title_regex_invert": false,
+          "input_regex_invert": false,
+          "group_regex_invert": false,
+          "apply_to_unrepeated": 0,
+          "send_to_any": 0,
+          "string_to_combo": 0,
+          "repeated_type_rule": 0,
+          "group_restricted": 0,
+          "color_restricted": 0
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "ratio",
+          "type": "FLOAT",
+          "links": null
+        },
+        {
+          "name": "megapixels",
+          "type": "FLOAT",
+          "links": null
+        },
+        {
+          "name": "label",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "4:3",
+        "megapixels",
+        1024,
+        1,
+        64,
+        true
+      ],
+      "widgets_values_named": {
+        "aspect_ratio": "4:3",
+        "size_by": "megapixels",
+        "size": 1024,
+        "megapixels": 1,
+        "multiple_of": 64,
+        "realworld_mp": true
+      }
+    },
+    {
+      "id": 89,
+      "type": "MarkdownNote",
+      "pos": [
+        332.2891385588836,
+        864.7551217538802
+      ],
+      "size": [
+        210,
+        88
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [],
+      "widgets_values": [
+        "Route allocated_DNA to DNA Decoder dna_squence input to use"
+      ],
+      "widgets_values_named": {
+        "text": "Route allocated_DNA to DNA Decoder dna_squence input to use"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 91,
+      "type": "UniversalDNAComposer",
+      "pos": [
+        1874.8149160783473,
+        295.17124129371814
+      ],
+      "size": [
+        520,
+        640
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "UniversalDNAComposer",
+        "ue_properties": {
+          "version": "8.0.1",
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "title_regex": null,
+          "input_regex": null,
+          "group_regex": null,
+          "title_regex_invert": false,
+          "input_regex_invert": false,
+          "group_regex_invert": false,
+          "apply_to_unrepeated": 0,
+          "send_to_any": 0,
+          "string_to_combo": 0,
+          "repeated_type_rule": 0,
+          "group_restricted": 0,
+          "color_restricted": 0
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "dna_sequence",
+          "type": "STRING",
+          "links": [
+            169
+          ]
+        },
+        {
+          "name": "schema_file",
+          "type": "STRING",
+          "links": [
+            167,
+            170
+          ]
+        },
+        {
+          "name": "composer_summary",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "widgets_values": [
+        "aether_conduits.json",
+        "FORM:root|AFFINITY:AA|ANCHOR:RR|SURGE:0.74|BIOME:grove",
+        ""
+      ],
+      "widgets_values_named": {
+        "schema_file": "aether_conduits.json",
+        "dna_sequence": "FORM:root|AFFINITY:AA|ANCHOR:RR|SURGE:0.74|BIOME:grove",
+        "dna_composer_ui": ""
+      }
+    },
+    {
+      "id": 92,
+      "type": "DNACardForger",
+      "pos": [
+        2475.7564907918604,
+        295.17124129371814
+      ],
+      "size": [
+        400,
+        320
+      ],
+      "flags": {},
+      "order": 51,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "DNACardForger",
+        "ue_properties": {
+          "version": "8.0.1",
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "title_regex": null,
+          "input_regex": null,
+          "group_regex": null,
+          "title_regex_invert": false,
+          "input_regex_invert": false,
+          "group_regex_invert": false,
+          "apply_to_unrepeated": 0,
+          "send_to_any": 0,
+          "string_to_combo": 0,
+          "repeated_type_rule": 0,
+          "group_restricted": 0,
+          "color_restricted": 0
+        }
+      },
+      "inputs": [
+        {
+          "name": "artwork_image",
+          "type": "IMAGE",
+          "link": 164
+        },
+        {
+          "name": "active_dna",
+          "type": "STRING",
+          "link": 165
+        },
+        {
+          "name": "schema_override",
+          "shape": 7,
+          "type": "STRING",
+          "link": 167
+        }
+      ],
+      "outputs": [
+        {
+          "name": "single_card",
+          "type": "IMAGE",
+          "links": [
+            163
+          ]
+        },
+        {
+          "name": "print_sheet_3x3",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "name": "card_stats_summary",
+          "type": "STRING",
+          "links": [
+            173
+          ]
+        }
+      ],
+      "widgets_values": [
+        "fantasy_creatures.json",
+        "Aether Resource Card",
+        "Playable Game Rules",
+        "Relic (Antique Parchment)",
+        "AUTO",
+        "",
+        "AUTO",
+        true,
+        "A4 (210x297 mm @ 300 DPI)"
+      ],
+      "widgets_values_named": {
+        "schema_file": "fantasy_creatures.json",
+        "card_template": "Aether Resource Card",
+        "rules_display": "Playable Game Rules",
+        "affinity_theme": "Relic (Antique Parchment)",
+        "card_title": "AUTO",
+        "card_subtitle": "",
+        "custom_lore": "AUTO",
+        "show_dna_footer": true,
+        "print_page_format": "A4 (210x297 mm @ 300 DPI)"
+      }
+    },
+    {
+      "id": 93,
+      "type": "SaveImage",
+      "pos": [
+        3466.8790058829595,
+        295.17124129371814
+      ],
+      "size": [
+        607.4579100095076,
+        921.3323631697624
+      ],
+      "flags": {},
+      "order": 52,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SaveImage",
+        "ue_properties": {
+          "version": "8.0.1",
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "title_regex": null,
+          "input_regex": null,
+          "group_regex": null,
+          "title_regex_invert": false,
+          "input_regex_invert": false,
+          "group_regex_invert": false,
+          "apply_to_unrepeated": 0,
+          "send_to_any": 0,
+          "string_to_combo": 0,
+          "repeated_type_rule": 0,
+          "group_restricted": 0,
+          "color_restricted": 0
+        }
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 163
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "ComfyUI"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "ComfyUI"
+      }
+    },
+    {
+      "id": 94,
+      "type": "MarkdownNote",
+      "pos": [
+        2475.7564907918604,
+        758.9842380682737
+      ],
+      "size": [
+        412.53598245953,
+        617.838479680837
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [],
+      "widgets_values": [
+        "🃏 DNA CARD FORGER — QUICK START GUIDE\n\nWhat It Does: Transforms any generated specimen image and its active DNA string into a print-ready 750×1050 TCG, Tabletop RPG Codex, or Collector Lore card—deterministically calculating rarity, Aether cost, stats, playable abilities, procedural names, and trait-woven flavor lore.\n\n⚙️ Controls & Settings:\n• `schema_file`: Select the matching schema (or connect `schema_override` from `DNA Schema Builder`).\n\n• `card_template`:\n  \n• `Arcane TCG Card`: Displays Aether Cost orb, rules box, and bottom-right `Power / Defense` badge.\n  \n\n• `Tabletop Codex Card`: Displays a 5-stat RPG bar (`MIGHT`, `AGILITY`, `ARCANA`, `GUARD`, `VITALITY`) along the bottom.\n  \n• `Collector Lore Plaque`: Full-height lore and rules frame with no combat cost/stat badges.\n\n• `rules_display`:\n  \n• `Playable Game Rules`: Converts DNA genes into concrete, domain-matched TCG/RPG abilities with scaled numeric values.\n  \n• `Genetic Trait Readout`: Displays the raw active alleles, polygenic tiers, and visual trait descriptions for debugging.\n\n• `affinity_theme`: Picks the metallic frame and parchment color palette (`Ember`, `Tide`, `Verdant`, `Aether`, `Obsidian`, `Relic`).\n\n• `card_title` / `custom_lore`: Leave as `AUTO` to procedurally generate lore-friendly titles and trait-woven flavor text, or type custom overrides.\n\n• `show_dna_footer` / `print_page_format`: Toggles the genome strip at the bottom and sets `A4` or `US Letter` sizing for the 300 DPI 3×3 print sheet.\n\n🔌 Output Pins:\n\n• `single_card` → Wire to `Preview Image` or `Save Image` for individual digital cards.\n\n• `print_sheet_3x3` → Wire to `Save Image` for a 300 DPI 9-card printable sheet with corner trim guides.\n• `card_stats_summary` → Wire to a `Show Text` node to view full stats, rarity, and rules text."
+      ],
+      "widgets_values_named": {
+        "text": "🃏 DNA CARD FORGER — QUICK START GUIDE\n\nWhat It Does: Transforms any generated specimen image and its active DNA string into a print-ready 750×1050 TCG, Tabletop RPG Codex, or Collector Lore card—deterministically calculating rarity, Aether cost, stats, playable abilities, procedural names, and trait-woven flavor lore.\n\n⚙️ Controls & Settings:\n• `schema_file`: Select the matching schema (or connect `schema_override` from `DNA Schema Builder`).\n\n• `card_template`:\n  \n• `Arcane TCG Card`: Displays Aether Cost orb, rules box, and bottom-right `Power / Defense` badge.\n  \n\n• `Tabletop Codex Card`: Displays a 5-stat RPG bar (`MIGHT`, `AGILITY`, `ARCANA`, `GUARD`, `VITALITY`) along the bottom.\n  \n• `Collector Lore Plaque`: Full-height lore and rules frame with no combat cost/stat badges.\n\n• `rules_display`:\n  \n• `Playable Game Rules`: Converts DNA genes into concrete, domain-matched TCG/RPG abilities with scaled numeric values.\n  \n• `Genetic Trait Readout`: Displays the raw active alleles, polygenic tiers, and visual trait descriptions for debugging.\n\n• `affinity_theme`: Picks the metallic frame and parchment color palette (`Ember`, `Tide`, `Verdant`, `Aether`, `Obsidian`, `Relic`).\n\n• `card_title` / `custom_lore`: Leave as `AUTO` to procedurally generate lore-friendly titles and trait-woven flavor text, or type custom overrides.\n\n• `show_dna_footer` / `print_page_format`: Toggles the genome strip at the bottom and sets `A4` or `US Letter` sizing for the 300 DPI 3×3 print sheet.\n\n🔌 Output Pins:\n\n• `single_card` → Wire to `Preview Image` or `Save Image` for individual digital cards.\n\n• `print_sheet_3x3` → Wire to `Save Image` for a 300 DPI 9-card printable sheet with corner trim guides.\n• `card_stats_summary` → Wire to a `Show Text` node to view full stats, rarity, and rules text."
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 96,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        2994.091837444211,
+        432.8150154190481
+      ],
+      "size": [
+        392.1201783785828,
+        439.08610318573574
+      ],
+      "flags": {},
+      "order": 53,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "inputs": [
+        {
+          "name": "value",
+          "type": "STRING",
+          "widget": {
+            "name": "value"
+          },
+          "link": 173
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "value": ""
+      }
+    },
+    {
+      "id": 97,
+      "type": "DNADeckSheetComposer",
+      "pos": [
+        3756.273100240025,
+        -368.6913425249345
+      ],
+      "size": [
+        398.08359375,
+        358
+      ],
+      "flags": {},
+      "order": 36,
+      "mode": 2,
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "DNADeckSheetComposer"
+      },
+      "inputs": [
+        {
+          "name": "card_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 175
+        },
+        {
+          "name": "card_2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 176
+        },
+        {
+          "name": "card_3",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 177
+        },
+        {
+          "name": "card_4",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 178
+        },
+        {
+          "name": "card_5",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 179
+        },
+        {
+          "name": "card_6",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 180
+        },
+        {
+          "name": "card_7",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 181
+        },
+        {
+          "name": "card_8",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 182
+        },
+        {
+          "name": "card_9",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 183
+        },
+        {
+          "name": "card_back",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 185
+        }
+      ],
+      "outputs": [
+        {
+          "name": "front_sheets_3x3",
+          "type": "IMAGE",
+          "links": [
+            184
+          ]
+        },
+        {
+          "name": "back_sheet_3x3",
+          "type": "IMAGE",
+          "links": [
+            186
+          ]
+        },
+        {
+          "name": "deck_manifest",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "A4 (210x297 mm @ 300 DPI)",
+        "Leave Blank",
+        24,
+        true,
+        "White (Home Printer)",
+        ""
+      ],
+      "widgets_values_named": {
+        "print_page_format": "A4 (210x297 mm @ 300 DPI)",
+        "fill_empty_slots": "Leave Blank",
+        "card_gap_px": 24,
+        "show_trim_guides": true,
+        "sheet_background": "White (Home Printer)",
+        "deck_folder_path": ""
+      }
+    },
+    {
+      "id": 98,
+      "type": "LoadImage",
+      "pos": [
+        2220.865765251347,
+        -870.9593853366252
+      ],
+      "size": [
+        270,
+        102
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 2,
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "LoadImage"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            175
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "ComfyUI_01136_.png [output]",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "ComfyUI_01136_.png [output]",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 99,
+      "type": "LoadImage",
+      "pos": [
+        2501.583146511855,
+        -870.9593853366252
+      ],
+      "size": [
+        270,
+        102
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 2,
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "LoadImage"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            176
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "ComfyUI_01146_.png [output]",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "ComfyUI_01146_.png [output]",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 100,
+      "type": "LoadImage",
+      "pos": [
+        2782.3005277723637,
+        -870.9593853366252
+      ],
+      "size": [
+        270,
+        102
+      ],
+      "flags": {},
+      "order": 21,
+      "mode": 2,
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "LoadImage"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            177
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "ComfyUI_01144_.png [output]",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "ComfyUI_01144_.png [output]",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 101,
+      "type": "LoadImage",
+      "pos": [
+        2220.865765251347,
+        -518.9593853366252
+      ],
+      "size": [
+        270,
+        102
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 2,
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "LoadImage"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            178
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "ComfyUI_01132_.png [output]",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "ComfyUI_01132_.png [output]",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 102,
+      "type": "LoadImage",
+      "pos": [
+        2501.583146511855,
+        -518.9593853366252
+      ],
+      "size": [
+        270,
+        102
+      ],
+      "flags": {},
+      "order": 23,
+      "mode": 2,
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "LoadImage"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            179
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "ComfyUI_01155_.png [output]",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "ComfyUI_01155_.png [output]",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 103,
+      "type": "LoadImage",
+      "pos": [
+        2782.3005277723637,
+        -518.9593853366252
+      ],
+      "size": [
+        270,
+        102
+      ],
+      "flags": {},
+      "order": 24,
+      "mode": 2,
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "LoadImage"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            180
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "ComfyUI_01157_.png [output]",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "ComfyUI_01157_.png [output]",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 104,
+      "type": "LoadImage",
+      "pos": [
+        2220.865765251347,
+        -166.95938533662502
+      ],
+      "size": [
+        270,
+        102
+      ],
+      "flags": {},
+      "order": 25,
+      "mode": 2,
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "LoadImage"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            181
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "ComfyUI_00932_.png [output]",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "ComfyUI_00932_.png [output]",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 105,
+      "type": "LoadImage",
+      "pos": [
+        2501.583146511855,
+        -166.95938533662502
+      ],
+      "size": [
+        270,
+        102
+      ],
+      "flags": {},
+      "order": 26,
+      "mode": 2,
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "LoadImage"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            182
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "ComfyUI_00914_.png [output]",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "ComfyUI_00914_.png [output]",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 106,
+      "type": "LoadImage",
+      "pos": [
+        2782.3005277723637,
+        -166.95938533662502
+      ],
+      "size": [
+        270,
+        102
+      ],
+      "flags": {},
+      "order": 27,
+      "mode": 2,
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "LoadImage"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            183
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "ComfyUI_00910_.png [output]",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "ComfyUI_00910_.png [output]",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 107,
+      "type": "SaveImage",
+      "pos": [
+        5075.188331440844,
+        -1045.870709502331
+      ],
+      "size": [
+        840.3862546218176,
+        1200.911324165706
+      ],
+      "flags": {},
+      "order": 43,
+      "mode": 2,
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "SaveImage"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 184
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "ComfyUI"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "ComfyUI"
+      }
+    },
+    {
+      "id": 108,
+      "type": "LoadImage",
+      "pos": [
+        3213.2713842788794,
+        -166.95938533662502
+      ],
+      "size": [
+        270,
+        102
+      ],
+      "flags": {},
+      "order": 28,
+      "mode": 2,
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "LoadImage"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            185
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "comfy.compare.b_temp_xrfbe_00001_.png [temp]",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "comfy.compare.b_temp_xrfbe_00001_.png [temp]",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 109,
+      "type": "SaveImage",
+      "pos": [
+        4234.802076819027,
+        -1045.870709502331
+      ],
+      "size": [
+        840.386254621817,
+        1200.911324165706
+      ],
+      "flags": {},
+      "order": 44,
+      "mode": 2,
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "SaveImage"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 186
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "ComfyUI"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "ComfyUI"
+      }
+    }
+  ],
+  "links": [
+    [
+      19,
+      16,
+      0,
+      17,
+      0,
+      "LATENT"
+    ],
+    [
+      58,
+      30,
+      0,
+      16,
+      0,
+      "MODEL"
+    ],
+    [
+      60,
+      25,
+      0,
+      17,
+      1,
+      "VAE"
+    ],
+    [
+      62,
+      24,
+      0,
+      31,
+      0,
+      "MODEL"
+    ],
+    [
+      68,
+      17,
+      0,
+      37,
+      0,
+      "IMAGE"
+    ],
+    [
+      28,
+      19,
+      0,
+      16,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      40,
+      23,
+      0,
+      16,
+      3,
+      "CONDITIONING"
+    ],
+    [
+      64,
+      10,
+      0,
+      16,
+      4,
+      "LATENT"
+    ],
+    [
+      37,
+      22,
+      0,
+      19,
+      1,
+      "CLIP"
+    ],
+    [
+      39,
+      22,
+      0,
+      23,
+      1,
+      "CLIP"
+    ],
+    [
+      73,
+      40,
+      1,
+      41,
+      0,
+      "STRING"
+    ],
+    [
+      74,
+      39,
+      3,
+      42,
+      0,
+      "STRING"
+    ],
+    [
+      75,
+      39,
+      0,
+      19,
+      0,
+      "STRING"
+    ],
+    [
+      76,
+      39,
+      1,
+      23,
+      0,
+      "STRING"
+    ],
+    [
+      77,
+      39,
+      2,
+      16,
+      1,
+      "INT"
+    ],
+    [
+      86,
+      47,
+      1,
+      46,
+      0,
+      "STRING"
+    ],
+    [
+      88,
+      47,
+      2,
+      49,
+      0,
+      "STRING"
+    ],
+    [
+      102,
+      39,
+      4,
+      53,
+      0,
+      "STRING"
+    ],
+    [
+      130,
+      31,
+      0,
+      66,
+      0,
+      "MODEL"
+    ],
+    [
+      131,
+      66,
+      0,
+      30,
+      0,
+      "MODEL"
+    ],
+    [
+      132,
+      47,
+      0,
+      48,
+      0,
+      "STRING"
+    ],
+    [
+      141,
+      22,
+      0,
+      79,
+      1,
+      "CLIP"
+    ],
+    [
+      142,
+      82,
+      0,
+      81,
+      1,
+      "FL2MODEL"
+    ],
+    [
+      143,
+      80,
+      0,
+      81,
+      0,
+      "IMAGE"
+    ],
+    [
+      144,
+      81,
+      2,
+      79,
+      2,
+      "STRING"
+    ],
+    [
+      145,
+      79,
+      1,
+      83,
+      0,
+      "STRING"
+    ],
+    [
+      146,
+      79,
+      3,
+      84,
+      0,
+      "STRING"
+    ],
+    [
+      147,
+      80,
+      0,
+      79,
+      0,
+      "IMAGE"
+    ],
+    [
+      152,
+      50,
+      0,
+      39,
+      0,
+      "INT"
+    ],
+    [
+      163,
+      92,
+      0,
+      93,
+      0,
+      "IMAGE"
+    ],
+    [
+      164,
+      17,
+      0,
+      92,
+      0,
+      "IMAGE"
+    ],
+    [
+      165,
+      39,
+      4,
+      92,
+      1,
+      "STRING"
+    ],
+    [
+      169,
+      91,
+      0,
+      39,
+      1,
+      "STRING"
+    ],
+    [
+      170,
+      91,
+      1,
+      39,
+      2,
+      "STRING"
+    ],
+    [
+      167,
+      91,
+      1,
+      92,
+      2,
+      "STRING"
+    ],
+    [
+      173,
+      92,
+      2,
+      96,
+      0,
+      "STRING"
+    ],
+    [
+      175,
+      98,
+      0,
+      97,
+      0,
+      "IMAGE"
+    ],
+    [
+      176,
+      99,
+      0,
+      97,
+      1,
+      "IMAGE"
+    ],
+    [
+      177,
+      100,
+      0,
+      97,
+      2,
+      "IMAGE"
+    ],
+    [
+      178,
+      101,
+      0,
+      97,
+      3,
+      "IMAGE"
+    ],
+    [
+      179,
+      102,
+      0,
+      97,
+      4,
+      "IMAGE"
+    ],
+    [
+      180,
+      103,
+      0,
+      97,
+      5,
+      "IMAGE"
+    ],
+    [
+      181,
+      104,
+      0,
+      97,
+      6,
+      "IMAGE"
+    ],
+    [
+      182,
+      105,
+      0,
+      97,
+      7,
+      "IMAGE"
+    ],
+    [
+      183,
+      106,
+      0,
+      97,
+      8,
+      "IMAGE"
+    ],
+    [
+      184,
+      97,
+      0,
+      107,
+      0,
+      "IMAGE"
+    ],
+    [
+      185,
+      108,
+      0,
+      97,
+      9,
+      "IMAGE"
+    ],
+    [
+      186,
+      97,
+      1,
+      109,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 2,
+      "title": "Main Image Generation",
+      "bounding": [
+        542.2891385588837,
+        776.8006779299945,
+        681.1488633910149,
+        967.9279517208722
+      ],
+      "color": "#8A8",
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "Loras",
+      "bounding": [
+        1244.3418769312707,
+        777.6628757225604,
+        324.47659999999996,
+        497.26850000000013
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "New DNA Schema Builder",
+      "bounding": [
+        -1540.2100340809232,
+        225.38494511082854,
+        771,
+        686
+      ],
+      "color": "#A88",
+      "flags": {}
+    },
+    {
+      "id": 5,
+      "title": "DNA Sequence Decoder",
+      "bounding": [
+        542.2891385588837,
+        220.6095880566911,
+        1255.6513903687828,
+        542.1050457949651
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 6,
+      "title": "DNA Cross Breeder (optional)",
+      "bounding": [
+        -727.2214562375384,
+        220.6095880566911,
+        1050.21,
+        732.1455336971891
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 7,
+      "title": "Image to DNA (optional)",
+      "bounding": [
+        -697.8515476209664,
+        970.7452296508661,
+        1151.1650135400437,
+        773.9834000000005
+      ],
+      "color": "#88A",
+      "flags": {}
+    },
+    {
+      "id": 8,
+      "title": "interactive editor and TCG card generator",
+      "bounding": [
+        1850.8469522539428,
+        220.6095880566911,
+        1076.4272201075246,
+        1318.2561852947256
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 9,
+      "title": "Deck Builder",
+      "bounding": [
+        2173.1602384361777,
+        -1131.4709559049456,
+        3788.623683294592,
+        1318.2561852947256
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.2940834937055279,
+      "offset": [
+        1513.1618325766176,
+        1717.8173966734082
+      ]
+    },
+    "ue_links": [],
+    "links_added_by_ue": [],
+    "frontendVersion": "1.61.21",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4
+}

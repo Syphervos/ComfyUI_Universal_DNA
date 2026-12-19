@@ -1,8 +1,8 @@
 [project]
 name = "comfyui-universal-dna"
-description = "Deterministic Genetics, Cross-Breeding, 3D Asset Framing, and Playable Card Forge for ComfyUI."
-version = "2.0.0"
-license = { text = "LICENSE" }
+description = "Procedural genetics, Mendelian/Codominant trait breeding, AI schema generation, and Image-to-DNA reverse-engineering nodes for ComfyUI."
+version = "3.0.0"
+license = { text = "MIT" }
 dependencies = []
 
 [project.urls]

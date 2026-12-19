@@ -271,6 +271,66 @@ def _derive_game_abilities(schema: dict, active_dna: str, stats: dict) -> list[s
     return abilities
 
 
+def _derive_aether_resource_data(affinity_theme: str, active_dna: str, stats: dict):
+    """Generates affinity-matched titles, rules, yield, and lore for Aether Resource Cards."""
+    affinity_short = affinity_theme.split("(")[0].strip()
+    digest = hashlib.sha256((active_dna + "::aether::" + affinity_short).encode("utf-8")).digest()
+    is_high_tier = stats.get("rarity") in ("RARE", "MYTHIC")
+    aether_yield = 2 if is_high_tier else 1
+
+    resource_banks = {
+        "Ember": {
+            "titles": ["Crimson Hearth-Conduit", "Cinder Leyline", "Molten Prism Well", "Solar Forge Spire"],
+            "bonus": "Forge Surge: Exhaust — Target Weapon or Ember card gains +2 Power until end of turn.",
+            "lore": "Deep beneath volcanic fissures, molten veins channel raw Ember Aether into waiting hands.",
+        },
+        "Tide": {
+            "titles": ["Sapphire Tide-Well", "Abyssal Current", "Glacial Ley-Spring", "Moonlit Reservoir"],
+            "bonus": "Tidal Clarity: Exhaust — Scry 1 card from the top of your deck.",
+            "lore": "Where subterranean seas meet starlight, liquid Aether gathers in tranquil, endless currents.",
+        },
+        "Verdant": {
+            "titles": ["Verdant Heart-Root", "Emerald Canopy Well", "Living Spore-Conduit", "Wildwood Leyline"],
+            "bonus": "Vital Bloom: Exhaust — Restore 2 Vitality to yourself or an allied creature.",
+            "lore": "Ancient roots drink directly from the world's ley-veins, blooming with concentrated life Aether.",
+        },
+        "Aether": {
+            "titles": ["Starlight Nexus", "Astral Rift-Conduit", "Void-Crystal Spire", "Celestial Leyline"],
+            "bonus": "Astral Resonance: Your first Relic or Arcane ability each turn costs 1 less Aether.",
+            "lore": "Suspended between waking worlds, crystalline rifts hum with pure, unshaped starlight.",
+        },
+        "Obsidian": {
+            "titles": ["Obsidian Dynamo", "Iron-Vein Capacitor", "Subterranean Monolith", "Umbral Ley-Core"],
+            "bonus": "Bastion Charge: Exhaust — Target ally gains +2 Guard until your next turn.",
+            "lore": "Carved from dense volcanic glass, these ancient pylons store centuries of geomagnetic force.",
+        },
+        "Relic": {
+            "titles": ["Clockwork Ley-Capacitor", "Brass Aether-Orrery", "Sanctum Mana-Font", "Arcane Accumulator"],
+            "bonus": "Clockwork Efficiency: Exhaust — Refresh 1 exhausted Relic or Gear card.",
+            "lore": "Intricate brass gyroscopes harvest ambient magic from the air, storing it in pressurized vials.",
+        },
+    }
+
+    bank = resource_banks.get(affinity_short, resource_banks["Aether"])
+    title = bank["titles"][digest[0] % len(bank["titles"])]
+    subtitle = f"Aether Conduit • {affinity_short}"
+
+    if aether_yield == 2:
+        rules = [
+            f"• Channel Aether: Exhaust this card to add +2 {affinity_short} Aether to your pool.",
+            f"• {bank['bonus']}",
+            "• Conduit Limit: You may play 1 Aether Resource Card per turn.",
+        ]
+    else:
+        rules = [
+            f"• Channel Aether: Exhaust this card to add +1 {affinity_short} Aether to your pool.",
+            f"• {bank['bonus']}",
+            "• Conduit Limit: You may play 1 Aether Resource Card per turn.",
+        ]
+
+    return title, subtitle, rules, bank["lore"], aether_yield
+
+
 PALETTES = {
     "Ember (Crimson / Gold)": {"outer": (34, 14, 16), "frame": (158, 42, 34), "trim": (228, 178, 78), "panel": (246, 236, 224), "ink": (34, 22, 20), "accent": (176, 46, 36)},
     "Tide (Sapphire / Silver)": {"outer": (14, 24, 38), "frame": (34, 88, 148), "trim": (182, 208, 232), "panel": (232, 240, 248), "ink": (18, 28, 42), "accent": (36, 104, 172)},
@@ -289,7 +349,7 @@ RARITY_COLORS = {
 
 _NAME_BANKS = {
     "weapon": {
-        "prefixes": ["Ash", "Cinder", "Frost", "Void", "Solar", "Iron", "Blood", "Storm", "Star", "Dread", "Gilded", "Obsidian", "Rift", "Oath", "Runic", "wyrm"],
+        "prefixes": ["Ash", "Cinder", "Frost", "Void", "Solar", "Iron", "Blood", "Storm", "Star", "Dread", "Gilded", "Obsidian", "Rift", "Oath", "Runic", "Wyrm"],
         "roots": ["cleaver", "fang", "reaver", "edge", "brand", "spite", "breaker", "talon", "shard", "bane", "mourne", "spire", "thorn", "rend", "weaver", "forged"],
         "epithets": {
             "COMMON": ["of the Guard", "of Iron", "of the Foundry", "of Sparks"],
@@ -358,14 +418,51 @@ _LORE_TEMPLATES = {
     ],
 }
 
+_DANGLING_TAILS = (
+    "fitted with", "lined with", "covered in", "glowing with", "infused with",
+    "crowned with", "edged with", "wrapped in", "forged from", "made of",
+    "featuring", "with", "and", "or", "in", "on", "of", "for", "from", "by",
+    "to", "as", "a", "an", "the", "its", "their", "thick", "thin", "heavy",
+    "light", "large", "small", "twin", "dual", "glowing", "burning", "ancient",
+    "vertical", "horizontal", "articulated",
+)
 
 def _clean_trait_phrase(bullet: str) -> str:
     txt = re.sub(r"^•\s*[A-Za-z0-9_]+\s*(?:\[[^\]]+\]|\([^)]+\))?\s*:\s*", "", bullet).strip()
+    was_truncated = txt.endswith("…") or txt.endswith("...")
     txt = txt.rstrip("….,;: ")
+
+    if was_truncated:
+        words = txt.split()
+        while len(words) > 3:
+            tail_two = " ".join(words[-2:]).lower()
+            tail_one = words[-1].lower().rstrip(",;:")
+            if tail_two in _DANGLING_TAILS:
+                words = words[:-2]
+            elif tail_one in _DANGLING_TAILS:
+                words = words[:-1]
+            else:
+                break
+        txt = " ".join(words).rstrip(",;: ")
+
     if txt:
         txt = txt[0].lower() + txt[1:]
     return txt
 
+def _pick_non_colliding_epithet(ep_list: list[str], base_word: str, seed_byte: int) -> str:
+    """Prevents redundant names like 'Stormforged of Storms' or 'Briarbriar Briar'."""
+    if not ep_list:
+        return ""
+    base_low = base_word.lower()
+    valid = [
+        ep for ep in ep_list
+        if not any(
+            len(tok) >= 4 and tok.rstrip("s") in base_low
+            for tok in re.findall(r"[a-z]+", ep.lower())
+        )
+    ]
+    pool = valid if valid else ep_list
+    return pool[seed_byte % len(pool)]
 
 def _generate_procedural_name(schema: dict, active_dna: str, stats: dict) -> str:
     """Pulls custom naming pools from schema['card_naming'] if present, else falls back to domain banks."""
@@ -378,18 +475,19 @@ def _generate_procedural_name(schema: dict, active_dna: str, stats: dict) -> str
         p = prefixes[digest[0] % len(prefixes)]
         ep_map = custom_bank.get("epithets", {})
         ep_list = ep_map.get(rarity) or ep_map.get("COMMON") or []
-        ep = ep_list[digest[3] % len(ep_list)] if ep_list else ""
 
         if custom_bank.get("mids") and custom_bank.get("suffixes"):
             m = custom_bank["mids"][digest[1] % len(custom_bank["mids"])]
             s = custom_bank["suffixes"][digest[2] % len(custom_bank["suffixes"])]
             base = f"{p}{m}{s}"
+            ep = _pick_non_colliding_epithet(ep_list, base, digest[3])
             return f"{base}, {ep}" if ep else base
 
         roots = custom_bank.get("roots") or ["Relic"]
         r = roots[digest[1] % len(roots)]
         sep = custom_bank.get("joiner", " ")
         base = f"{p}{sep}{r}"
+        ep = _pick_non_colliding_epithet(ep_list, base, digest[2])
         if ep:
             return f"{base}, {ep}" if rarity == "MYTHIC" else f"{base} {ep}"
         return base
@@ -400,25 +498,28 @@ def _generate_procedural_name(schema: dict, active_dna: str, stats: dict) -> str
         bank = _NAME_BANKS["weapon"]
         p = bank["prefixes"][digest[0] % len(bank["prefixes"])].capitalize()
         r = bank["roots"][digest[1] % len(bank["roots"])]
+        base = f"{p}{r}"
         ep_list = bank["epithets"].get(rarity, bank["epithets"]["COMMON"])
-        ep = ep_list[digest[2] % len(ep_list)]
-        return f"{p}{r}, {ep}" if rarity == "MYTHIC" else f"{p}{r} {ep}"
+        ep = _pick_non_colliding_epithet(ep_list, base, digest[2])
+        return f"{base}, {ep}" if rarity == "MYTHIC" else f"{base} {ep}"
 
     if any(k in subj for k in ("plant", "flora", "tree", "flower", "botanical", "fungus", "mushroom")):
         bank = _NAME_BANKS["plant"]
         p = bank["prefixes"][digest[0] % len(bank["prefixes"])]
         r = bank["roots"][digest[1] % len(bank["roots"])]
+        base = f"{p}{r}"
         ep_list = bank["epithets"].get(rarity, bank["epithets"]["COMMON"])
-        ep = ep_list[digest[2] % len(ep_list)]
-        return f"{p}{r} {ep}"
+        ep = _pick_non_colliding_epithet(ep_list, base, digest[2])
+        return f"{base} {ep}"
 
     if any(k in subj for k in ("relic", "artifact", "talisman", "orb", "crown", "scroll", "idol", "totem", "monolith", "orrery")):
         bank = _NAME_BANKS["relic"]
         p = bank["prefixes"][digest[0] % len(bank["prefixes"])]
         r = bank["roots"][digest[1] % len(bank["roots"])]
+        base = f"{p} {r}"
         ep_list = bank["epithets"].get(rarity, bank["epithets"]["COMMON"])
-        ep = ep_list[digest[2] % len(ep_list)]
-        return f"{p} {r}, {ep}" if rarity == "MYTHIC" else f"{p} {r} {ep}"
+        ep = _pick_non_colliding_epithet(ep_list, base, digest[2])
+        return f"{base}, {ep}" if rarity == "MYTHIC" else f"{base} {ep}"
 
     bank = _NAME_BANKS["creature"]
     p = bank["prefixes"][digest[0] % len(bank["prefixes"])]
@@ -429,9 +530,8 @@ def _generate_procedural_name(schema: dict, active_dna: str, stats: dict) -> str
     proper_name = f"{p}{m}{s}"
     return f"{proper_name}, {ep}"
 
-
 def _generate_procedural_lore(schema: dict, active_dna: str, title: str, raw_traits: list[str], epistasis: list[str]) -> str:
-    """Pulls custom lore templates from schema['card_lore'] if present, else weaves active DNA traits into domain templates."""
+    """Pulls custom lore templates from schema['card_lore'] if present, else weaves physical DNA traits into domain templates."""
     subj = (schema.get("base_subject", "") + " " + schema.get("schema_name", "")).lower()
     digest = hashlib.sha256((active_dna + "::lore").encode("utf-8")).digest()
 
@@ -444,12 +544,16 @@ def _generate_procedural_lore(schema: dict, active_dna: str, title: str, raw_tra
     else:
         domain = "creature"
 
-    phrases = [_clean_trait_phrase(b) for b in raw_traits if _clean_trait_phrase(b)]
+    # Prefer physical/visual traits over numeric polygenic tier bullets like "• DRAW (1.30): ..."
+    physical_bullets = [b for b in raw_traits if not re.match(r"^•\s*[A-Za-z0-9_]+\s*\([0-9.\-]+\)\s*:", b)]
+    source_bullets = physical_bullets if len(physical_bullets) >= 2 else raw_traits
+
+    phrases = [_clean_trait_phrase(b) for b in source_bullets if _clean_trait_phrase(b)]
     t1 = phrases[0] if len(phrases) >= 1 else "ancient lineage"
     t2 = phrases[2] if len(phrases) >= 3 else (phrases[1] if len(phrases) >= 2 else "arcane resonance")
 
     if epistasis:
-        ep_clean = epistasis[0].rstrip(".,;: ")
+        ep_clean = epistasis[0].rstrip("….,;: ")
         if ep_clean:
             ep_clean = ep_clean[0].lower() + ep_clean[1:]
         t2 = ep_clean
@@ -459,8 +563,11 @@ def _generate_procedural_lore(schema: dict, active_dna: str, title: str, raw_tra
     templates = schema_templates if schema_templates else _LORE_TEMPLATES[domain]
     tmpl = templates[digest[0] % len(templates)]
     lore = tmpl.format(title=short_name, t1=t1, t2=t2)
-    return _truncate_words(lore, 145)
 
+    if len(lore) > 190:
+        cut = lore[:188].rsplit(" ", 1)[0].rstrip(",;:—- ")
+        lore = cut + "."
+    return lore
 
 def _render_single_card(
     art_pil: Image.Image,
@@ -472,6 +579,7 @@ def _render_single_card(
     active_dna: str,
     stats: dict,
     show_dna_footer: bool,
+    aether_yield: int = 1,
 ) -> Image.Image:
     W, H = 750, 1050
     pal = PALETTES.get(affinity_theme, PALETTES["Obsidian (Iron / Amber)"])
@@ -496,12 +604,12 @@ def _render_single_card(
     draw.rounded_rectangle([46, 44, W - 46, 104], radius=14, fill=pal["panel"], outline=pal["trim"], width=3)
     draw.text((64, 56), card_title[:30], fill=pal["ink"], font=font_title)
 
-    # Aether Cost Orb (top right)
+    # Aether Cost Orb (top right) — 0 for Aether Resource Card, hidden on Collector Lore Plaque
     if card_template != "Collector Lore Plaque":
         orb_r = 25
         cx, cy = W - 78, 74
         draw.ellipse([cx - orb_r, cy - orb_r, cx + orb_r, cy + orb_r], fill=pal["accent"], outline=pal["trim"], width=3)
-        cost_str = str(stats["aether_cost"])
+        cost_str = "0" if card_template == "Aether Resource Card" else str(stats["aether_cost"])
         draw.text((cx, cy), cost_str, fill=(255, 255, 255), font=font_title, anchor="mm")
 
     # Art Window
@@ -529,7 +637,7 @@ def _render_single_card(
     y_cursor = 650
     max_text_w = W - 124
 
-    if stats["epistasis"]:
+    if stats["epistasis"] and card_template != "Aether Resource Card":
         epi_txt = "★ AWAKENED ABILITY: " + stats["epistasis"][0][:84]
         for line in _wrap_text(draw, epi_txt, font_sub, max_text_w)[:2]:
             draw.text((64, y_cursor), line, fill=pal["accent"], font=font_sub)
@@ -562,6 +670,14 @@ def _render_single_card(
         draw.rounded_rectangle([bx0, by0, W - 46, by0 + badge_h], radius=14, fill=pal["frame"], outline=pal["trim"], width=3)
         pt_str = f"{stats['power']} / {stats['defense']}"
         draw.text((bx0 + badge_w // 2, by0 + badge_h // 2), pt_str, fill=(255, 255, 255), font=font_stat_lg, anchor="mm")
+
+    elif card_template == "Aether Resource Card":
+        badge_w, badge_h = 228, 54
+        bx0 = (W - badge_w) // 2
+        by0 = 938
+        draw.rounded_rectangle([bx0, by0, bx0 + badge_w, by0 + badge_h], radius=14, fill=pal["accent"], outline=pal["trim"], width=3)
+        yield_str = f"+{aether_yield} AETHER"
+        draw.text((bx0 + badge_w // 2, by0 + badge_h // 2), yield_str, fill=(255, 255, 255), font=font_stat_lg, anchor="mm")
 
     elif card_template == "Tabletop Codex Card":
         stat_items = [
@@ -638,6 +754,7 @@ class DNACardForger:
                 "active_dna": ("STRING", {"forceInput": True, "default": ""}),
                 "card_template": ([
                     "Arcane TCG Card",
+                    "Aether Resource Card",
                     "Tabletop Codex Card",
                     "Collector Lore Plaque",
                 ],),
@@ -707,22 +824,34 @@ class DNACardForger:
         raw_epistasis = list(stats["epistasis"])
 
         raw_title = card_title.strip()
-        if not raw_title or raw_title.upper() == "AUTO":
-            title = _generate_procedural_name(schema, active_dna, stats)
-        else:
-            title = raw_title
-        subtitle = card_subtitle.strip() or schema.get("schema_name", "Procedural Lineage").split("(")[0].strip()
-
         raw_lore = custom_lore.strip()
-        if not raw_lore or raw_lore.upper() == "AUTO":
-            lore_text = _generate_procedural_lore(schema, active_dna, title, raw_traits, raw_epistasis)
-        else:
-            lore_text = raw_lore
+        aether_yield = 1
 
-        if rules_display == "Playable Game Rules":
-            stats["traits"] = _derive_game_abilities(schema, active_dna, stats)
-            if stats["epistasis"]:
-                stats["epistasis"] = [
+        if card_template == "Aether Resource Card":
+            res_title, res_sub, res_rules, res_lore, aether_yield = _derive_aether_resource_data(
+                affinity_theme, active_dna, stats
+            )
+            title = res_title if (not raw_title or raw_title.upper() == "AUTO") else raw_title
+            subtitle = card_subtitle.strip() or res_sub
+            lore_text = res_lore if (not raw_lore or raw_lore.upper() == "AUTO") else raw_lore
+            if rules_display == "Playable Game Rules":
+                stats["traits"] = res_rules
+        else:
+            if not raw_title or raw_title.upper() == "AUTO":
+                title = _generate_procedural_name(schema, active_dna, stats)
+            else:
+                title = raw_title
+            subtitle = card_subtitle.strip() or schema.get("schema_name", "Procedural Lineage").split("(")[0].strip()
+
+            if not raw_lore or raw_lore.upper() == "AUTO":
+                lore_text = _generate_procedural_lore(schema, active_dna, title, raw_traits, raw_epistasis)
+            else:
+                lore_text = raw_lore
+
+            if rules_display == "Playable Game Rules":
+                stats["traits"] = _derive_game_abilities(schema, active_dna, stats)
+                if stats["epistasis"]:
+                    stats["epistasis"] = [
                     f"Overload — Deal {max(4, stats['power'] + 2)} arcane damage to all foes and refresh 2 Aether."
                 ]
 
@@ -739,6 +868,7 @@ class DNACardForger:
             active_dna=active_dna,
             stats=stats,
             show_dna_footer=show_dna_footer,
+            aether_yield=aether_yield,
         )
 
         sheet_pil = _build_print_sheet(card_pil, print_page_format)
@@ -746,11 +876,18 @@ class DNACardForger:
         card_tensor = torch.from_numpy(np.array(card_pil).astype(np.float32) / 255.0).unsqueeze(0)
         sheet_tensor = torch.from_numpy(np.array(sheet_pil).astype(np.float32) / 255.0).unsqueeze(0)
 
-        summary = (
-            f"Card: {title} ({subtitle}) | Rarity: {stats['rarity']}\n"
-            f"TCG Stats: Aether Cost {stats['aether_cost']} | PWR {stats['power']} / DEF {stats['defense']}\n"
-            f"Tabletop Codex: MIGHT {stats['might']} | AGILITY {stats['agility']} | ARCANA {stats['arcana']} | GUARD {stats['guard']} | VITALITY {stats['vitality']}\n"
-            + "\n".join(stats["traits"])
-        )
+        if card_template == "Aether Resource Card":
+            summary = (
+                f"Card: {title} ({subtitle}) | Rarity: {stats['rarity']}\n"
+                f"Resource Yield: +{aether_yield} Aether (Play Cost: 0)\n"
+                + "\n".join(stats["traits"])
+            )
+        else:
+            summary = (
+                f"Card: {title} ({subtitle}) | Rarity: {stats['rarity']}\n"
+                f"TCG Stats: Aether Cost {stats['aether_cost']} | PWR {stats['power']} / DEF {stats['defense']}\n"
+                f"Tabletop Codex: MIGHT {stats['might']} | AGILITY {stats['agility']} | ARCANA {stats['arcana']} | GUARD {stats['guard']} | VITALITY {stats['vitality']}\n"
+                + "\n".join(stats["traits"])
+            )
 
         return (card_tensor, sheet_tensor, summary)
